@@ -31,9 +31,17 @@
   "date": "2026-11-23",
   "decision": "rejeitado: fonte inacessível ou curta"
  },
+ "4ecfc0e976ec2160": {
+  "date": "2026-11-28",
+  "decision": "rejeitado: fonte inacessível ou curta"
+ },
  "549bd9e770946281": {
   "date": "2026-11-17",
   "decision": "rejeitado"
+ },
+ "5b12c980b981f3fd": {
+  "date": "2026-11-28",
+  "decision": "rever"
  },
  "6460fc2a78343ace": {
   "date": "2026-11-27",
@@ -87,6 +95,10 @@
   "date": "2026-11-19",
   "decision": "rejeitado: fonte inacessível ou curta"
  },
+ "c02d5750db958aa6": {
+  "date": "2026-11-28",
+  "decision": "rejeitado"
+ },
  "cbe0705e739b41e3": {
   "date": "2026-11-17",
   "decision": "rejeitado: fonte inacessível ou curta"
@@ -138,5 +150,9 @@
  "f6e312d51243dc6f": {
   "date": "2026-11-27",
   "decision": "rever"
+ },
+ "fb9fd00b138fc679": {
+  "date": "2026-11-28",
+  "decision": "rejeitado: fonte inacessível ou curta"
  }
 }
