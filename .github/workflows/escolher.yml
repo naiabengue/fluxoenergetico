@@ -108,7 +108,8 @@ jobs:
       - name: Resultado
         run: |
           case "${{ steps.escolha.outputs.result }}" in
-            rever|publicar|nada) echo "Feito: ${{ steps.escolha.outputs.result }}" ;;
+            # ja-escolhida: duplo clique; a primeira execução já tratou (e enviou o email).
+            rever|publicar|nada|ja-escolhida) echo "Feito: ${{ steps.escolha.outputs.result }}" ;;
             *) echo "::error::Não foi possível redigir: ${{ steps.escolha.outputs.result }} (ver out/choice.json no registo)"; cat out/choice.json; exit 1 ;;
           esac
   publicar:

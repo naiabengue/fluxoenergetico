@@ -137,6 +137,7 @@ validation:
   title_min_chars: 25
   title_max_chars: 110
   max_copied_words: 12          # nenhuma sequência ≥ 12 palavras igual à fonte
+  max_revisions: 2              # manchete escolhida recusada por algo corrigível: a IA reescreve até 2 vezes
   min_key_points: 3
   max_key_points: 5
   forbidden_phrases: [certamente, garantidamente, sem dúvida, vai disparar, explosão de preços, segundo fontes não identificadas, alegadamente]

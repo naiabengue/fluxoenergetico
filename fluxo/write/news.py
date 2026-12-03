@@ -76,3 +76,48 @@ def draft_news(item: dict[str, Any], source: Source, source_text: str, editorial
                         for f in data["facts"] if isinstance(f, dict)],
                  ai={"used": True, "provider": data["_provider"], "model": data["_model"], "reviewed": False},
                  event_date=data.get("event_date") or None)
+
+
+REVISE_PROMPT = """O teu rascunho para o Fluxo Energético foi recusado pela verificação automática. Corrige SÓ o que
+está indicado e mantém o resto igual (secções, factos, números, tom). Escreve em português europeu.
+
+PROBLEMAS:
+{problems}
+
+{copied}RASCUNHO ATUAL (JSON):
+{draft}
+
+TEXTO DA FONTE:
+\"\"\"
+{text}
+\"\"\"
+
+Responde com o mesmo JSON corrigido: "title", "lead", "body_markdown", "key_points" e "facts" (cada facto com
+"claim" e "evidence"; "evidence" tem de ser um excerto LITERAL da fonte, com 6 a 30 palavras). Regras: nenhuma
+sequência de 9 ou mais palavras igual à fonte (nomes longos de instituições contam: abrevia ou reformula, por
+exemplo «o centro de formação» em vez do nome completo, ou usa a sigla); cada número tem de existir na fonte com o
+mesmo valor."""
+
+
+def revise_news(draft: Draft, source_text: str, problems: list[str], copied: list[str], editorial: dict[str, Any],
+                env: Mapping[str, str] | None = None, post: Callable = requests.post) -> Draft | None:
+    """Pede à IA que corrija um rascunho recusado (excertos copiados, números, tamanho, evidências).
+    Devolve o rascunho corrigido (mesma fonte, mesmos metadados) ou None se a IA não responder."""
+    current = {"title": draft.title, "lead": draft.lead, "body_markdown": draft.body, "key_points": draft.key_points,
+               "facts": draft.facts}
+    lines = "\n".join(f"- {p}" for p in problems)
+    cp = ("TRECHOS COPIADOS DA FONTE (em minúsculas e sem acentos; reescreve as frases que os contêm com outras "
+          "palavras):\n" + "\n".join(f"- «{c}»" for c in copied) + "\n\n") if copied else ""
+    import json as _json
+    prompt = REVISE_PROMPT.format(problems=lines, copied=cp, draft=_json.dumps(current, ensure_ascii=False),
+                                  text=source_text[:12000])
+    data = generate_json(SYSTEM, prompt, editorial["llm"], env=env, post=post)
+    if not data or not all(k in data for k in ("title", "lead", "body_markdown", "key_points")):
+        return None
+    from dataclasses import replace
+
+    facts = [{"claim": str(f.get("claim", "")), "evidence": str(f.get("evidence", ""))}
+             for f in data.get("facts", []) if isinstance(f, dict)] or draft.facts
+    return replace(draft, title=str(data["title"]).strip(), lead=str(data["lead"]).strip(),
+                   body=str(data["body_markdown"]).strip(),
+                   key_points=[str(k).strip() for k in data["key_points"]][:5], facts=facts)
