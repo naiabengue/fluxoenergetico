@@ -84,12 +84,23 @@ def test_ai_label_and_escaping(project):
     assert "<script>alert(1)</script>" not in news
 
 
-def test_reviewed_label_for_pr_articles(project):
+def test_reviewed_articles_carry_no_ai_note(project):
+    """03/12: revisão humana + responsável editorial → o AI Act (art. 50.º, n.º 4) não pede aviso."""
     write_article(_news(title="Outra notícia revista pela redação sobre gás natural", review="pr"), project, WHEN)
     cfg = load_config(project)
     build_site(cfg, project / "_site")
     page = next((project / "_site").glob("artigos/2026/11/outra-*/index.html")).read_text()
-    assert cfg.editorial["policy"]["ai_label_reviewed"] in page
+    article = page[page.index("<article"):page.index("</article>")]
+    assert cfg.editorial["policy"]["ai_label"] not in article and "inteligência artificial" not in article
+
+
+def test_unreviewed_ai_note_is_one_line_next_to_the_date(project):
+    _, out = _build(project)
+    page = next(out.glob("artigos/2026/11/tarifas-*/index.html")).read_text()
+    article = page[page.index("<article"):page.index("</article>")]
+    label = load_config(project).editorial["policy"]["ai_label"]
+    assert article.count(label) == 1 and 'class="ai-note"' in article
+    assert 'class="notice notice-ai"' not in article
 
 
 def test_article_has_jsonld_and_canonical(project):

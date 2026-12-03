@@ -11,13 +11,12 @@
 {% block content %}
 <article class="article">
   <header>
-    <p class="entry-meta"><a href="{{ prefix }}/categoria/{{ a.category }}/">{{ a.category_name }}</a> <time datetime="{{ a.date }}">{{ a.date|data }}</time></p>
+    <p class="entry-meta"><a href="{{ prefix }}/categoria/{{ a.category }}/">{{ a.category_name }}</a> <time datetime="{{ a.date }}">{{ a.date|data }}</time>{% if a.ai_note %} <span class="ai-note">{{ a.ai_note }}</span>{% endif %}</p>
     <h1 class="article-title">{{ a.title }}</h1>
     <p class="article-lead">{{ a.lead }}</p>
   </header>
-  {% if a.image %}<figure class="hero"><img src="{{ prefix }}/{{ a.image }}" alt="Ilustração sobre: {{ a.title }}" width="1024" height="1024" fetchpriority="high"><figcaption>Imagem gerada por inteligência artificial (ilustração, não é uma fotografia).</figcaption></figure>{% endif %}
-  {% if a.ai_note %}<p class="notice notice-ai">{{ a.ai_note }} Os números foram verificados automaticamente contra a fonte.</p>{% endif %}
-  {% if a.type == 'dados' %}<p class="notice notice-data">Peça gerada automaticamente a partir de dados oficiais, sem inteligência artificial. Cada valor vem da fonte indicada no fim.</p>{% endif %}
+  {% if a.image %}<figure class="hero"><img src="{{ prefix }}/{{ a.image }}" alt="Ilustração sobre: {{ a.title }}" width="1024" height="1024" fetchpriority="high"></figure>{% endif %}
+  {% if a.type == 'dados' %}<p class="notice notice-data">Peça gerada automaticamente a partir de dados oficiais. Cada valor vem da fonte indicada no fim.</p>{% endif %}
   {% if a.key_points %}<section class="keypoints" aria-label="Pontos-chave"><h2>Em resumo</h2><ul>{% for k in a.key_points %}<li>{{ k }}</li>{% endfor %}</ul></section>{% endif %}
   {% if a.chart %}<figure class="chart"><img src="{{ prefix }}/{{ a.chart }}" alt="Gráfico: {{ a.title }}" loading="lazy"></figure>{% endif %}
   <div class="prose">{{ a.html|safe }}</div>

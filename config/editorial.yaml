@@ -36,9 +36,18 @@ non_core_penalty: 10
 # Temas que nunca entram na recolha editorial (bloqueio; comparação por palavra inteira, sem acentos).
 excluded_keywords: ["ENSE", "Entidade Nacional para o Setor Energético", "Entidade Nacional para o Sector Energético"]
 
+# Geografia: só conta Portugal ou a UE (decisão do proprietário a 03/12/2026: nada de fora da UE).
+# Os termos contam no início de uma palavra («europ» apanha «europeia» e «European»; «porto» não apanha «transporte»).
+# As siglas contam só em maiúsculas e como palavra inteira. Antes de 03/12, «ren », «ue » e «eu » estavam nas listas
+# com um espaço que o YAML retira: «fuel», «petroleum» e «different» davam pontos de Portugal/UE às notícias dos EUA.
 geo:
-  pt_keywords: [portugal, portuguesa, português, portugues, lisboa, porto, sines, madeira, açores, acores, erse, dgeg, ren , galp, edp, mibel, ibéric, iberian]
-  eu_keywords: [união europeia, uniao europeia, european union, ue , eu , euro area, área do euro, area do euro, eurozone, comissão europeia, european commission, eurostat, estados-membros, member states, europe, europa]
+  pt_keywords: [portugal, portugues, português, lisboa, porto, sines, madeira, açores, acores, erse, dgeg, galp, edp, mibel, ibéric, iberian]
+  pt_acronyms: [REN]
+  eu_keywords: [união europeia, uniao europeia, european union, euro area, área do euro, area do euro, zona euro, eurozone, comissão europeia, european commission, eurostat, estados-membros, europ]
+  eu_acronyms: [UE, EU, BCE, ECB, ACER, ENTSO-E, ENTSOG]
+
+# Títulos que nunca são notícia (avisos automáticos sem texto).
+excluded_title_patterns: ['dataset:\s*updated data']
 
 scoring:
   weights:            # pontos máximos por critério (soma = 100)
@@ -59,11 +68,12 @@ scoring:
   duplicate_window_days: 30
 
 policy:
+  require_pt_eu: true         # notícias só de Portugal ou da UE (03/12/2026); as peças de dados não passam por aqui
   max_news_per_day: 1
   auto_publish_news: false    # Fase 1: notícias com IA vão para revisão (pull request)
   auto_publish_data: true     # peças de dados (sem IA) publicam-se sozinhas se validarem
   business_day_min_score: 50   # dias úteis em Lisboa: se nada chegar a 65, aceita até 50 (sempre com revisão)
-  review_email_until: "2026-12-15"   # email diário às 8h30 com as notícias por rever (4 primeiras semanas)
+  review_email_until: "2026-12-27"   # email diário às 8h30 com as notícias por rever (prolongado a 27/11 por 1 mês)
   # Cópia do email de revisão (além do segredo REVIEW_EMAIL_TO): o email do trabalho filtrava os avisos sem devolver erro.
   review_email_cc: ["pedrocamiloramos@gmail.com"]
   # Aprovar pelo email (docs/MANUAL.md, 1.5.3). approve_url: página do site para onde aponta o botão do email
@@ -72,8 +82,8 @@ policy:
   approve_url: "https://naiabengue.com/fluxoenergetico/news/aprovar/"
   approve_api: "https://script.google.com/macros/s/AKfycbw2OutFlooMkDL79p2mTvAyLd3jaKQKB-CwzXFKH4i27fXovEvpzH_zu9eN1mjW_hGM/exec"
   approve_repo: "naiabengue/fluxoenergetico"
-  ai_label: "Texto redigido com apoio de inteligência artificial a partir das fontes indicadas."
-  ai_label_reviewed: "Texto redigido com apoio de inteligência artificial e revisto pela redação antes da publicação."
+  # Aviso de IA (só em notícias publicadas sem revisão humana; ver fluxo/labels.py e a decisão de 03/12/2026).
+  ai_label: "Texto gerado com IA a partir da fonte indicada."
 
 llm:
   max_calls_per_run: 6

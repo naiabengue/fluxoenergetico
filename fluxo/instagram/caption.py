@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from ..labels import AI_TEXT_NOTE_LONG, ai_text_unreviewed
+
 LIMIT = 2200
 
 
@@ -16,15 +18,13 @@ def make_caption(article: dict[str, Any], site_base: str, hashtags: list[str],
     points = "\n".join(f"• {k}" for k in article.get("key_points", [])[:4])
     sources = ", ".join(s["name"] for s in article.get("sources", []))
     cta = style.get("cta_caption", "")
+    # Avisos de IA: só o que a lei pede (labels.py). Notícia revista pelo Pedro: nenhum. Sem revisão: uma linha.
+    # Imagens: sem nota (ilustrações; metadados IPTC). ai_cover e ai_images ficam por compatibilidade.
     notes = []
-    if (article.get("ai") or {}).get("used"):
-        notes.append("Texto com apoio de inteligência artificial, verificado contra a fonte.")
+    if ai_text_unreviewed(article):
+        notes.append(AI_TEXT_NOTE_LONG)
     elif article.get("type") == "dados":
         notes.append("Peça gerada a partir de dados oficiais.")
-    if ai_images > 1:
-        notes.append("Imagens geradas por IA.")
-    elif ai_cover or ai_images == 1:
-        notes.append("Imagem de capa gerada por IA." if ai_cover else "Imagem gerada por IA.")
     link = f"{style.get('link_emoji', '')} Artigo completo em {domain} (ligação na bio).".strip()
     tail = [f"{style.get('cta_emoji', '')} {cta}".strip() if cta else "",
             "\n".join(x for x in [f"Fonte: {sources}." if sources else "", *notes] if x),

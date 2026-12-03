@@ -1,3 +1,4 @@
+import re
 from datetime import datetime, timezone
 
 from PIL import Image
@@ -34,10 +35,15 @@ def test_caption_under_2200_chars(project):
     assert sum(1 for w in cap.split() if w.startswith("#")) <= 8
 
 
-def test_caption_marks_ai_text(project):
-    cfg = load_config(project)
-    cap = make_caption(dict(ART, ai={"used": True}), "https://x.pt", cfg.editorial["instagram"]["hashtags"])
-    assert "inteligência artificial" in cap
+def test_caption_ai_note_only_when_text_was_not_reviewed(project):
+    """Decisão de 03/12: o mínimo legal. Revista pelo Pedro (PR) → nenhum aviso; sem revisão → uma linha."""
+    tags = load_config(project).editorial["instagram"]["hashtags"]
+    auto = make_caption(dict(ART, type="noticia", ai={"used": True, "review": "auto"}), "https://x.pt", tags,
+                        ai_images=5)
+    assert auto.count("IA") == 1 and "Texto gerado com IA a partir da fonte indicada." in auto
+    pr = make_caption(dict(ART, type="noticia", ai={"used": True, "review": "pr"}), "https://x.pt", tags,
+                      ai_cover=True, ai_images=5)
+    assert "IA" not in pr and "inteligência artificial" not in pr
 
 
 def test_pick_for_week_excludes_already_posted_and_old():
@@ -111,19 +117,22 @@ def test_caption_mixed_style(project):
     assert len(cap) <= 2200 and sum(1 for w in cap.split() if w.startswith("#")) <= 8
 
 
-def test_caption_mentions_ai_cover(project):
+def test_caption_has_no_ai_image_note(project):
     ig = load_config(project).editorial["instagram"]
-    cap = make_caption(ART, "https://x.pt", ig["hashtags"], style=ig, ai_cover=True)
-    assert "Imagem de capa gerada por IA" in cap
+    cap = make_caption(ART, "https://x.pt", ig["hashtags"], style=ig, ai_cover=True, ai_images=5)
+    assert "gerada por IA" not in cap and "geradas por IA" not in cap
 
 
 def test_closing_slide_has_cta_above_link_and_no_emoji(project):
     from fluxo.instagram.render import closing_lines
 
     ig = load_config(project).editorial["instagram"]
-    texts = [t for _, t in closing_lines(ART, "naiabengue.com/fluxoenergetico/news", ig["cta_slide"])]
+    news = dict(ART, type="noticia", ai={"used": True, "review": "auto"})
+    texts = [t for _, t in closing_lines(news, ig["cta_slide"])]
     assert texts[0] == ig["cta_slide"]
-    assert any("naiabengue.com/fluxoenergetico/news" in t for t in texts[1:])
+    assert "Ligação na bio" in texts                                  # sem o endereço (decisão de 03/12)
+    assert not any("naiabengue" in t or "http" in t for t in texts)
+    assert not any("IA" in t or "inteligência artificial" in t for t in texts)
     assert not _emojis(" ".join(texts))
 
 
@@ -187,3 +196,39 @@ def test_unified_login_token_is_not_refreshed(project, tmp_path, monkeypatch, ca
     rc = cli.main(["refresh-ig-token", "--root", str(project), "--out", str(out)])
     assert rc == 0 and not out.exists()
     assert "não expira" in capsys.readouterr().out
+
+
+def _drawn_texts(monkeypatch):
+    """Todo o texto que o código desenha nos diapositivos (verificar o que se escreve, não por OCR)."""
+    from PIL import ImageDraw
+    drawn = []
+    real = ImageDraw.ImageDraw.text
+
+    def spy(self, xy, text, *a, **k):
+        drawn.append(text)
+        return real(self, xy, text, *a, **k)
+    monkeypatch.setattr(ImageDraw.ImageDraw, "text", spy)
+    return drawn
+
+
+def test_slides_have_no_counter_url_or_ai_badge(tmp_path, monkeypatch):
+    """Decisões de 03/12: sem contador «1/5», sem endereço no rodapé, sem selo «Imagem gerada por IA»."""
+    drawn = _drawn_texts(monkeypatch)
+    pic = Image.new("RGB", (1024, 1024), (90, 90, 90))
+    news = dict(ART, type="noticia", ai={"used": True, "review": "pr"})
+    paths = render_carousel(news, tmp_path, 7, "naiabengue.com/fluxoenergetico/news",
+                            cover_image=pic, point_images=[pic] * 5)
+    assert drawn and not any(re.fullmatch(r"\d+/\d+", t.strip()) for t in drawn)
+    assert not any("naiabengue" in t or "fluxoenergetico" in t for t in drawn)
+    assert not any("IA" in t or "inteligência artificial" in t for t in drawn)
+    assert "Ligação na bio" in drawn
+    from fluxo.instagram.render import XMP_AI
+    with Image.open(paths[1]) as im:
+        assert im.info.get("xmp") == XMP_AI                          # a marca técnica (IPTC) mantém-se
+
+
+def test_unreviewed_ai_text_gets_one_short_note_on_the_cover_only(tmp_path, monkeypatch):
+    drawn = _drawn_texts(monkeypatch)
+    news = dict(ART, type="noticia", ai={"used": True, "review": "auto"})
+    render_carousel(news, tmp_path, 7, "x")
+    assert [t for t in drawn if "IA" in t] == ["Texto gerado com IA"]

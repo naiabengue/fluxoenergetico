@@ -7,7 +7,7 @@ from fluxo.config import load_config
 from fluxo.instagram.caption import make_caption
 from fluxo.instagram.images import (BANNED, BRIEF_SYSTEM, CHECK_SYSTEM, _clean_scene, fallback_scenes, generate_image,
                                     images_enabled, make_images, settings, visual_brief)
-from fluxo.instagram.render import AI_IMAGE_LABEL, XMP_AI, carousel_points, render_carousel
+from fluxo.instagram.render import XMP_AI, carousel_points, render_carousel
 from fluxo.llm import generate_json
 
 ENV = {"CF_ACCOUNT_ID": "acc123", "CF_API_TOKEN": "tok", "GEMINI_API_KEY": "g"}
@@ -247,7 +247,6 @@ def test_render_point_slides_with_images_label_and_metadata(tmp_path):
     with Image.open(paths[1]) as im:
         r, g, b = im.getpixel((540, 400))
         assert r > 150 and g < 90                       # imagem do ponto na faixa de cima
-    assert AI_IMAGE_LABEL == "Imagem gerada por IA"
 
 
 def test_long_point_still_fits_text_area(tmp_path):
@@ -271,11 +270,12 @@ def test_data_piece_gets_real_chart_slide(tmp_path):
         assert im.getpixel((540, 500))[1] > 100 and "xmp" not in im.info   # gráfico real, sem rótulo IA
 
 
-def test_caption_notes_ai_images():
+def test_caption_has_no_ai_image_notes():
+    """03/12: as ilustrações não levam aviso visível (metadados IPTC chegam)."""
     tags = ["#energia"]
-    assert "Imagens geradas por IA." in make_caption(ART, "https://x.pt", tags, ai_images=5)
-    assert "Imagem de capa gerada por IA." in make_caption(ART, "https://x.pt", tags, ai_cover=True, ai_images=1)
-    assert "gerada por IA" not in make_caption(ART, "https://x.pt", tags)
+    for kw in ({"ai_images": 5}, {"ai_cover": True, "ai_images": 1}, {}):
+        cap = make_caption(ART, "https://x.pt", tags, **kw)
+        assert "gerada por IA" not in cap and "geradas por IA" not in cap
 
 
 def test_cli_carousel_uses_generated_images_and_caption_note(project, monkeypatch, tmp_path):
@@ -290,7 +290,7 @@ def test_cli_carousel_uses_generated_images_and_caption_note(project, monkeypatc
     cfg = load_config(project)
     paths, caption, info = _build_carousel(cfg, ART, tmp_path / "c")
     assert len(paths) == 6 and info["ai_images"] == 5 and info["brief"] == "ia"
-    assert "Imagens geradas por IA." in caption
+    assert "geradas por IA" not in caption
     assert (tmp_path / "c" / "legenda.txt").read_text(encoding="utf-8") == caption
 
 

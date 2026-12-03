@@ -36,6 +36,31 @@ def excluded(text: str, keywords: list[str]) -> bool:
     return any(re.search(rf"\b{re.escape(strip_accents(k.lower()))}\b", norm) for k in keywords)
 
 
+def _starts_word(text: str, keywords: list[str]) -> int:
+    """Termos que começam uma palavra (sem acentos, minúsculas): «porto» apanha «portos», mas não «transporte»;
+    «europ» apanha «europeia»/«European». Nunca a meio de uma palavra («ue» em «fuel», «ren» em «different»)."""
+    norm = strip_accents(text.lower())
+    return sum(1 for k in keywords if re.search(rf"(?<!\w){re.escape(strip_accents(k.lower()).strip())}", norm))
+
+
+def _acronyms(text: str, acronyms: list[str]) -> int:
+    """Siglas em maiúsculas e como palavra inteira: «UE», «EU», «REN» (não o pronome «eu» nem «renewable»)."""
+    return sum(1 for a in acronyms if re.search(rf"(?<![\w-]){re.escape(a)}(?![\w-])", text))
+
+
+def geography(item: Item, source: Source, editorial: dict[str, Any]) -> str | None:
+    """«pt», «ue» ou None (fora de Portugal e da UE). Fonte portuguesa ou europeia, ou termos no título/resumo."""
+    geo_cfg = editorial["geo"]
+    raw = f"{item.title} {item.summary}"
+    if source.lang == "pt" or _starts_word(raw, geo_cfg["pt_keywords"]) \
+            or _acronyms(raw, geo_cfg.get("pt_acronyms", [])):
+        return "pt"
+    if source.id.startswith(EU_SOURCES) or _starts_word(raw, geo_cfg["eu_keywords"]) \
+            or _acronyms(raw, geo_cfg.get("eu_acronyms", [])):
+        return "ue"
+    return None
+
+
 def categorise(text: str, editorial: dict[str, Any]) -> tuple[str | None, int]:
     best, best_hits = None, 0
     for cid, cat in editorial["categories"].items():
@@ -83,13 +108,14 @@ def score(item: Item, source: Source, editorial: dict[str, Any], now: datetime) 
             novidade = pts
             break
 
-    geo_cfg = editorial["geo"]
-    if source.lang == "pt" or _hits(text, geo_cfg["pt_keywords"]):
-        geografia = w["geografia"]
-    elif source.id.startswith(EU_SOURCES) or _hits(text, geo_cfg["eu_keywords"]):
-        geografia = round(w["geografia"] * 2 / 3)
-    else:
-        geografia = 0
+    geo = geography(item, source, editorial)
+    geografia = w["geografia"] if geo == "pt" else (round(w["geografia"] * 2 / 3) if geo == "ue" else 0)
+    if geo is None and editorial.get("policy", {}).get("require_pt_eu"):
+        blocked.append("fora de Portugal e da UE")
+    for pattern in editorial.get("excluded_title_patterns", []):
+        if re.search(pattern, item.title, flags=re.IGNORECASE):
+            blocked.append("aviso de atualização de dados")
+            break
 
     verificabilidade = w["verificabilidade"] if not item.date_inferred else w["verificabilidade"] / 2
 

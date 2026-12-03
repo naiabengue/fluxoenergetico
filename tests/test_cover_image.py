@@ -5,7 +5,7 @@ from PIL import Image
 
 from fluxo.config import load_config
 from fluxo.instagram.cover_image import build_prompt, cover_enabled, generate_cover
-from fluxo.instagram.render import AI_IMAGE_LABEL, render_carousel
+from fluxo.instagram.render import render_carousel
 
 ART = {"title": "Armazenamento de gás: UE a 87,1% e Portugal a 94,5% da capacidade", "slug": "armazenamento-gas",
        "category": "eletricidade-gas", "category_name": "Eletricidade e gás", "lead": "Reservas acima de 87%.",
@@ -79,7 +79,6 @@ def test_cover_slide_uses_image_with_dark_overlay(tmp_path):
         r, g, bl = a.getpixel((1000, 200))
         assert r > g + 20 and r < 200            # imagem vermelha escurecida pelo véu
         assert b.getpixel((1000, 200)) == (255, 255, 255) or sum(b.getpixel((1000, 200))) > 740
-    assert AI_IMAGE_LABEL == "Imagem gerada por IA"
 
 
 def test_prompt_picks_motifs_from_title():
