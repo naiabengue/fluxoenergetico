@@ -1,0 +1,94 @@
+{
+ "date": "2026-12-03",
+ "built_at": "2026-12-03T11:47:45.068263+00:00",
+ "emailed_at": "2026-12-03T11:48:00.881665+00:00",
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": false,
+   "item_id": "f6b184db7a6648aa",
+   "source_id": "apren",
+   "source_name": "APREN — notícias",
+   "url": "https://sapo.pt/artigo/governo-retira-autonomia-ao-centro-de-formacao-para-a-transicao-energetica-de-santiago-do-cacem-e-decisao-gera-contestacao-6b101fd151c078463fc05b95",
+   "title": "Governo retira autonomia ao Centro de Formação para a Transição Energética – decisão gera contestação",
+   "title_pt": "Governo retira autonomia ao Centro de Formação para a Transição Energética – decisão gera contestação",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-03T10:10:35+00:00",
+   "lang": "pt",
+   "score": 93,
+   "layer": null,
+   "text_chars": 7088
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": true
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": true
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": false,
+   "item_id": "0163595e914fff8c",
+   "source_id": "ine-destaques",
+   "source_name": "Instituto Nacional de Estatística — INE — Destaques",
+   "url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=770364786&DESTAQUESmodo=2&xlang=pt",
+   "title": "Produto Interno Bruto em volume cresceu 2,4% em termos homólogos e 0,3% em cadeia",
+   "title_pt": "Produto Interno Bruto em volume cresceu 2,4% em termos homólogos e 0,3% em cadeia",
+   "summary": "O Produto Interno Bruto (PIB), em volume, registou uma variação homóloga de 2,4% no 3º trimestre de 2026, taxa inferior em 0,2 pontos percentuais (p.p.) à observada no trimestre precedente. O contributo positivo da procura interna para a variação homóloga do PIB diminuiu, passando de 4,1 p.p. no 2º…",
+   "summary_pt": "O Produto Interno Bruto (PIB), em volume, registou uma variação homóloga de 2,4% no 3º trimestre de 2026, taxa inferior em 0,2 pontos percentuais (p.p.) à observada no trimestre precedente. O contributo positivo da…",
+   "published": "2026-11-30T11:00:00+00:00",
+   "lang": "pt",
+   "score": 88,
+   "layer": "B",
+   "text_chars": 17621
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": false,
+   "item_id": "eb82c3f91aec5e57",
+   "source_id": "eurostat-se",
+   "source_name": "Eurostat — Statistics Explained (novos e atualizados)",
+   "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Part-time_and_full-time_employment_-_statistics",
+   "title": "Part-time and full-time employment - statistics",
+   "title_pt": "Emprego a tempo parcial e a tempo inteiro - estatísticas",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-11-30T12:00:00+00:00",
+   "lang": "en",
+   "score": 70,
+   "layer": "A",
+   "text_chars": 20000
+  }
+ ],
+ "hashes": {
+  "1": [
+   "fce58aea3f6526b7d98b86c779b1c7b24633ebd0e0e66c200d2039c061d2e6f2"
+  ],
+  "5": [
+   "aa08ddb809be4df756921697f89ecf2a3e1e939332baf4141d60deb4bf5b6d45"
+  ],
+  "6": [
+   "a7acae147d47a23823f9182fa583661e3836207ccd27e59420f60f51959d41e9"
+  ]
+ },
+ "chosen": {}
+}
