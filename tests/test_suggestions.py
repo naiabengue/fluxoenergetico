@@ -347,3 +347,9 @@ def test_new_eu_sources_fill_the_eu_slots(project):
     assert classify(acer, cfg.source("acer"), ed) == Theme("energia", "ue")
     ecb = _item("ecb-press", "Monetary policy decisions: key interest rates unchanged", "https://ecb.europa.eu/p")
     assert classify(ecb, cfg.source("ecb-press"), ed) == Theme("economia", "ue", "B")
+
+
+def test_email_summary_is_cut_at_a_word():
+    assert suggest.short("a " * 10) == ("a " * 10).strip()
+    cut = suggest.short("palavra " * 60, 50)
+    assert cut.endswith("…") and len(cut) <= 51 and cut[:-1].split()[-1] == "palavra"

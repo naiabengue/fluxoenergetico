@@ -88,13 +88,21 @@ def ranked_candidates(cfg: Config, store, now: datetime) -> dict[str, list[tuple
     return out
 
 
+def short(text: str, limit: int = 220) -> str:
+    """Resumo curto para o email: corta no fim de uma palavra, com «…» (nunca a meio de uma palavra)."""
+    text = " ".join((text or "").split())
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
+
+
 def _entry(n: int, theme: str, cand=None, text_chars: int = 0) -> dict[str, Any]:
     e: dict[str, Any] = {"n": n, "theme": theme, "label": THEMES.get(theme, theme), "empty": cand is None}
     if cand is None:
         return e
     total, th, it, src = cand
     e.update(item_id=it.id, source_id=src.id, source_name=source_label(src), url=it.url, title=it.title,
-             title_pt=it.title, summary=it.summary[:300], summary_pt=it.summary[:300], published=it.published,
+             title_pt=it.title, summary=short(it.summary, 300), summary_pt=short(it.summary), published=it.published,
              lang=src.lang, score=total, layer=th.layer, text_chars=text_chars)
     return e
 
