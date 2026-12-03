@@ -52,10 +52,10 @@ def geography(item: Item, source: Source, editorial: dict[str, Any]) -> str | No
     """«pt», «ue» ou None (fora de Portugal e da UE). Fonte portuguesa ou europeia, ou termos no título/resumo."""
     geo_cfg = editorial["geo"]
     raw = f"{item.title} {item.summary}"
-    if source.lang == "pt" or _starts_word(raw, geo_cfg["pt_keywords"]) \
+    if source.geo == "pt" or source.lang == "pt" or _starts_word(raw, geo_cfg["pt_keywords"]) \
             or _acronyms(raw, geo_cfg.get("pt_acronyms", [])):
         return "pt"
-    if source.id.startswith(EU_SOURCES) or _starts_word(raw, geo_cfg["eu_keywords"]) \
+    if source.geo == "ue" or source.id.startswith(EU_SOURCES) or _starts_word(raw, geo_cfg["eu_keywords"]) \
             or _acronyms(raw, geo_cfg.get("eu_acronyms", [])):
         return "ue"
     return None

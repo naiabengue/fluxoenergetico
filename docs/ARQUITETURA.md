@@ -20,6 +20,25 @@ Um só fornecedor (GitHub), um só idioma (Python), dados em ficheiros de texto 
 | Imagem de topo das notícias | `fluxo/pipeline.py` (`_article_image`) com `fluxo/instagram/images.py` | `content/media/AAAAMMDD-<slug>.jpg`, campo `image` do artigo |
 | Monitorização | `data/runs/AAAA-MM.jsonl`, `docs/ESTADO.md`, `docs/ESTADO-FONTES.md`, avisos (issues) | repositório |
 
+## Manchetes diárias e escolha (desde 03/12/2026)
+
+```
+06:15 diário ─ recolha + peças de dados (publicam-se) ──────────────────────────────┐
+08:30 email ─ notify-suggestions → data/sugestoes/AAAA-MM-DD.json → email           │
+        └─ «Escolher» → /escolher/ → Apps Script → escolher.yml (redige só o texto) │
+             ├─ até 27/12: PR revisao/escolha-… + email de validação                │
+             │     └─ «Aprovar» → /aprovar/ → Apps Script → aprovar.yml (merge) ─┐  │
+             └─ depois de 27/12: publica se validar ─────────────────────────────┤  │
+                                                                                   ▼  ▼
+                         instagram.yml (slugs): article-image → site → carrossel → Instagram
+09:40 instagram.yml sem slugs: recuperação (artigos já no site sem carrossel)
+12:00 reserva (seg–sex): escolher.yml --reserve se nada foi escolhido
+```
+
+Código: `fluxo/themes.py` (lugares PT/UE), `fluxo/suggest.py` (seleção, tradução, ligações), `fluxo/choose.py`
+(redação da escolha, registo, reserva), `fluxo/sourcetext.py` (página ou feed oficial), `fluxo/labels.py`
+(avisos de IA), `fluxo/notify.py` (emails).
+
 ## Regras que o código garante
 
 1. Uma fonte em baixo nunca para a recolha das outras; a falha fica registada.

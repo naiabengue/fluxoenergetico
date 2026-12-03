@@ -334,3 +334,16 @@ def test_pick_reserve_prefers_energy_and_skips_when_chosen_or_weekend(project):
 def test_needs_review_until_27_december(project):
     ed = load_config(project).editorial
     assert choose.needs_review(ed, date(2026, 12, 27)) and not choose.needs_review(ed, date(2026, 12, 28))
+
+
+def test_new_eu_sources_fill_the_eu_slots(project):
+    """03/12: Comissão Europeia (Energia), ACER e BCE por RSS oficial; contam como UE pela própria fonte."""
+    cfg = load_config(project)
+    ed = cfg.editorial
+    ce = _item("ce-energia", "Commission launches call for cross-border energy infrastructure projects",
+               "https://energy.ec.europa.eu/news/x", "Electricity grids and hydrogen networks.")
+    assert classify(ce, cfg.source("ce-energia"), ed) == Theme("energia", "ue")
+    acer = _item("acer", "Hydrogen and electricity growing in the market, not fast enough", "https://acer.europa.eu/n")
+    assert classify(acer, cfg.source("acer"), ed) == Theme("energia", "ue")
+    ecb = _item("ecb-press", "Monetary policy decisions: key interest rates unchanged", "https://ecb.europa.eu/p")
+    assert classify(ecb, cfg.source("ecb-press"), ed) == Theme("economia", "ue", "B")

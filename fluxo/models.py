@@ -29,6 +29,7 @@ class Source:
     verified: str = ""
     notes: str = ""
     duplicate_of: str | None = None
+    geo: str | None = None        # "pt" | "ue": instituição portuguesa ou europeia (manchetes PT/UE, 03/12/2026)
 
     @property
     def collectable(self) -> bool:

@@ -638,3 +638,56 @@ sources:
     licence: regras em agsi.gie.eu/data-usage (citar a fonte)
     verified: "plataforma com API e conta; regras de citação a confirmar"
     notes: Requer chave gratuita (AGSI_API_KEY).
+
+  # ---------------- Fontes adicionais para as manchetes PT/UE (03/12/2026) ----------------
+  # Só canais oficiais (feeds RSS que as próprias instituições publicam). Confirmados a 03/12/2026 na página de
+  # cada instituição; a auditoria semanal confirma que abrem a partir do GitHub (docs/ESTADO-FONTES.md).
+  - id: ce-energia
+    bee: null
+    extra: true
+    name: Comissão Europeia — Energia (notícias)
+    institution: Comissão Europeia (DG Energia)
+    url: https://energy.ec.europa.eu/news_en
+    group: primaria
+    method: rss
+    feeds:
+      - https://energy.ec.europa.eu/node/2/rss_en
+    tier: 25
+    geo: ue
+    frequency: diária
+    licence: reutilização autorizada com indicação da fonte (Decisão 2011/833/UE da Comissão)
+    verified: "feed RSS ligado na página de notícias (03/12/2026)"
+
+  - id: acer
+    bee: null
+    extra: true
+    name: ACER — notícias
+    institution: Agência da UE de Cooperação dos Reguladores da Energia (ACER)
+    url: https://www.acer.europa.eu/news-and-events/news
+    group: primaria
+    method: rss
+    feeds:
+      - https://www.acer.europa.eu/rss.xml
+    tier: 25
+    geo: ue
+    frequency: semanal
+    licence: reutilização com indicação da fonte (aviso legal da ACER)
+    verified: "feed RSS ligado no rodapé; notícias de 13 a 20/11/2026 na listagem (03/12/2026)"
+
+  - id: ecb-press
+    bee: null
+    extra: true
+    name: BCE — comunicados, discursos e entrevistas
+    institution: Banco Central Europeu
+    url: https://www.ecb.europa.eu/press/html/index.en.html
+    group: economica
+    method: rss
+    feeds:
+      - https://www.ecb.europa.eu/rss/press.xml
+    tier: 25
+    geo: ue
+    frequency: diária
+    licence: reutilização autorizada com indicação da fonte (política de direitos de autor do BCE)
+    verified: "feed RSS oficial listado em ecb.europa.eu/rss (03/12/2026)"
+    notes: Economia da energia · UE (juros, inflação). O Portal do Governo (Ambiente e Energia) foi testado e posto de parte por agora — a listagem é montada por JavaScript e não há RSS.
+
