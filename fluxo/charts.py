@@ -72,14 +72,16 @@ def line_chart(series: dict[str, list[tuple[str, float]]], path: Path, ylabel: s
 
 def _caption(fig, caption: str) -> None:
     if caption:
-        fig.text(0.01, 0.015, caption, fontsize=8, color=MUTED, wrap=True)
+        fig.text(0.01, 0.015, caption, fontsize=10, color=MUTED, wrap=True)
 
 
 def _finish(fig, path: Path, caption: str) -> Path:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     _caption(fig, caption)
-    fig.savefig(path, facecolor="white")
+    # bbox_inches="tight" corta a margem branca: no carrossel o gráfico tem de encher o diapositivo para ser
+    # legível no telemóvel, e no artigo não ganha nada com espaço morto à volta.
+    fig.savefig(path, facecolor="white", bbox_inches="tight", pad_inches=0.25)
     plt.close(fig)
     return path
 

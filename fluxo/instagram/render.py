@@ -143,7 +143,7 @@ def _chart_slide(chart_path: Path, sources: str) -> Image.Image:
     d.text((MARGIN, 260), "Em gráfico", font=_font(False, True, 34), fill=TEAL)
     with Image.open(chart_path) as ch:
         chart = ch.convert("RGB")
-    chart.thumbnail((W - 2 * MARGIN, 760), Image.LANCZOS)
+    chart.thumbnail((W - 2 * MARGIN, 900), Image.LANCZOS)
     im.paste(chart, ((W - chart.width) // 2, 340))
     if sources:
         _paragraph(d, f"Dados: {sources}", _font(False, False, 30), 340 + chart.height + 40, MUTED)
