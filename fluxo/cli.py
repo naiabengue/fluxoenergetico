@@ -184,6 +184,23 @@ def cmd_instagram(args) -> int:
     return 0
 
 
+def cmd_instagram_skip(args) -> int:
+    """Nunca publicar este artigo no Instagram (decisão do proprietário). Fica no estado com o motivo, por isso a
+    recuperação das 9h40 e o --slug passam-no à frente; o site não muda."""
+    from .store import Store
+
+    store = Store(args.root)
+    state = store.instagram_state()
+    for slug in [s.strip() for s in args.slug.split(",") if s.strip()]:
+        if state.get(slug, {}).get("media_id"):
+            print(f"{slug}: já está publicado no Instagram (media_id {state[slug]['media_id']}); nada a fazer.")
+            continue
+        state[slug] = {"skip": args.reason, "decided": _now().isoformat()}
+        print(f"{slug}: não vai ao Instagram ({args.reason}).")
+    store.save_instagram_state(state)
+    return 0
+
+
 def cmd_article_image(args) -> int:
     """Imagem do tema no topo das notícias indicadas, gerada depois de aprovadas/publicadas (03/12/2026).
     Peças de dados e artigos que já têm imagem ficam como estão; sem CF_* ou se falhar, segue sem imagem."""
@@ -270,7 +287,7 @@ def cmd_instagram_publish(args) -> int:
     state = store.instagram_state()
     base = public_base(cfg.site)
     for slug, info in state.items():
-        if info.get("media_id"):
+        if info.get("media_id") or info.get("skip"):
             continue
         urls = slide_urls(base, info["folder"], info["slides"])
         for _ in range(20):   # espera que o GitHub Pages sirva as imagens
@@ -712,6 +729,9 @@ def main(argv: list[str] | None = None) -> int:
              "preparar carrosséis: --slug (notícias acabadas de aprovar/publicar) ou recuperação das 9h40")
     ig.add_argument("--force", action="store_true", help="preparar mesmo num dia sem carrossel (instagram.weekdays)")
     ig.add_argument("--slug", default="", help="artigos (separados por vírgulas); vazio = recuperação")
+    sk = add("instagram-skip", cmd_instagram_skip, "nunca publicar estes artigos no Instagram")
+    sk.add_argument("--slug", required=True, help="artigos, separados por vírgulas")
+    sk.add_argument("--reason", default="decisão do proprietário")
     ai = add("article-image", cmd_article_image, "imagem do tema no topo das notícias indicadas (depois de aprovar)")
     ai.add_argument("--slug", required=True, help="artigos, separados por vírgulas")
     ns = add("notify-suggestions", cmd_notify_suggestions, "email das 8h30 com as manchetes do dia")

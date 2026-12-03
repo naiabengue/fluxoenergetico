@@ -200,3 +200,20 @@ def test_article_image_is_added_after_approval(project, monkeypatch):
     again = Store(project).published_articles()[0]
     assert again["image"].startswith("media/") and (project / "content" / again["image"]).exists()
     assert again["body"].strip() == art["body"].strip() and again["ai"] == art["ai"]
+
+
+def test_skipped_article_never_goes_to_instagram(project, monkeypatch):
+    """03/12: o Nevada (EUA) foi aprovado antes da mudança e não deve ir ao Instagram."""
+    store = Store(project)
+    store.save_instagram_state({"publicado": {"media_id": "1"}})
+    assert cli.main(["instagram-skip", "--root", str(project), "--slug", "nevada,publicado",
+                     "--reason", "fora da UE"]) == 0
+    state = Store(project).instagram_state()
+    assert state["nevada"]["skip"] == "fora da UE" and state["publicado"] == {"media_id": "1"}
+    arts = [{"slug": "nevada", "date": "2026-12-03"}, {"slug": "outra", "date": "2026-12-03"}]
+    assert [a["slug"] for a in recovery_picks(arts, date(2026, 12, 4), set(state))] == ["outra"]
+    monkeypatch.setenv("IG_ACCESS_TOKEN", "t")
+    monkeypatch.setenv("IG_USER_ID", "u")
+    import fluxo.instagram.publish as pub
+    monkeypatch.setattr(pub, "publish_carousel", lambda *a, **k: pytest.fail("não devia publicar"))
+    assert cli.main(["instagram-publish", "--root", str(project)]) == 0          # nem tenta o «skip»
