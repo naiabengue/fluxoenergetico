@@ -190,3 +190,59 @@ def test_geo_focus_needs_more_than_one_passing_mention(project):
 
 def test_institution_of_the_territory_establishes_focus(project):
     assert geo_focus(_item("Balanço mensal"), PT, _ed(project))
+
+
+# ---------------------------------------------------------------- visual a partir de valores verificados
+
+from fluxo.visuals import attach, problems, render   # noqa: E402
+
+EVID = ("A produção renovável abasteceu 66% do consumo, a produção não renovável 12% e o saldo importador os "
+        "restantes 22%, informou a REN em novembro de 2026.")
+SPEC = {"tipo": "composicao", "pergunta": "De que se compõe o abastecimento?", "unidade": "%",
+        "universo": "sistema nacional", "periodo": "novembro de 2026", "fonte": "REN",
+        "valores": [{"rotulo": "Renovável", "valor": 66}, {"rotulo": "Não renovável", "valor": 12},
+                    {"rotulo": "Saldo importador", "valor": 22}]}
+
+
+def test_visual_with_values_from_the_source_is_built(tmp_path):
+    assert problems(SPEC, EVID) == []
+    p = render(SPEC, tmp_path / "v.png")
+    assert p.exists() and p.stat().st_size > 5000
+
+
+def test_invented_value_discards_the_visual(tmp_path):
+    """Caso de aceitação 7: nenhum valor que a fonte não sustenta entra num gráfico."""
+    bad = {**SPEC, "valores": SPEC["valores"] + [{"rotulo": "Inventado", "valor": 99}]}
+    why = problems(bad, EVID)
+    assert why and "sem correspondência na fonte" in why[0], why
+
+
+def test_visual_needs_a_source(tmp_path):
+    assert problems({**SPEC, "fonte": ""}, EVID) == ["visual sem fonte identificada"]
+
+
+def test_unknown_visual_type_is_refused():
+    assert problems({**SPEC, "tipo": "nuvem de palavras"}, EVID)
+
+
+def test_attach_drops_the_visual_without_failing_the_piece(tmp_path):
+    """A falta de um gráfico não inviabiliza a peça; um gráfico inventado inviabilizaria."""
+    d = _draft(slug="teste", visual={**SPEC, "valores": [{"rotulo": "X", "valor": 99}]})
+    avisos = attach(d, EVID, tmp_path)
+    assert d.visual is None and d.chart is None
+    assert avisos and "visual descartado" in avisos[0]
+
+
+def test_attach_builds_and_points_the_article_at_the_chart(tmp_path):
+    d = _draft(slug="teste", visual=SPEC)
+    assert attach(d, EVID, tmp_path) == []
+    assert d.chart == "media/teste-visual.png"
+    assert (tmp_path / "content" / d.chart).exists()
+
+
+def test_regulatory_change_uses_a_table_not_a_chart(tmp_path):
+    spec = {"tipo": "antes_depois", "fonte": "Diário da República, 1.ª série, n.º 206",
+            "periodo": "24 de outubro de 2026", "cabecalho": ["", "Até 23/10", "Desde 24/10"],
+            "linhas": [["Entidade formadora", "CTE", "CINEL"], ["Diploma em vigor", "163/2023", "466/2026/1"]]}
+    assert problems(spec, "texto sem números") == []
+    assert render(spec, tmp_path / "t.png").exists()

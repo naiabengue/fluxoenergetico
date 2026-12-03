@@ -56,6 +56,15 @@ Produz um JSON com estas chaves:
   novembro de 2026", "3.º trimestre de 2026", "2024"); null se a fonte não indicar nenhum. Não é a data de divulgação;
 - "data_status": estatuto do que escreves — "observado", "provisório", "estimativa", "revisto", "definitivo",
   "previsão", "cenário", "meta" ou null se não se aplicar;
+- "visual": especificação do visual que ajuda a compreender a informação, ou null se os dados não o permitirem.
+  {{"tipo": "composicao"|"comparacao"|"cartao"|"antes_depois"|"cronologia", "pergunta": "a que responde",
+  "unidade": "%", "universo": "a que se refere", "periodo": "período dos dados", "fonte": "entidade",
+  "ressalva": "limite essencial", "valores": [{{"rotulo": "...", "valor": 66}}]}}.
+  "composicao" quando as parcelas somam um total; "comparacao" para comparar universos comparáveis; "cartao" para
+  poucos valores confirmados; "antes_depois" e "cronologia" quando o que muda é uma regra — nesses dois usa
+  "cabecalho" e "linhas" (listas de texto) em vez de "valores". TODOS os valores têm de estar no TEXTO DA FONTE com
+  o mesmo valor. Nunca inventes um valor, um ponto em falta ou uma série para completar um gráfico: se os dados não
+  chegarem, devolve null. Uma decisão sem série estatística pede "antes_depois" ou "cronologia", nunca um gráfico;
 - "suitable": false se a fonte não tiver informação suficiente para um artigo rigoroso, senão true;
 - "reason": se "suitable" for false, uma frase curta a explicar porquê; senão null."""
 
@@ -117,6 +126,7 @@ def draft_news(item: dict[str, Any], source: Source, source_text: str, editorial
                         for f in data["facts"] if isinstance(f, dict)],
                  ai={"used": True, "provider": data["_provider"], "model": data["_model"], "reviewed": False},
                  event_date=data.get("event_date") or None,
+                 visual=data.get("visual") if isinstance(data.get("visual"), dict) else None,
                  period=(str(data.get("period")).strip() or None) if data.get("period") else None,
                  data_status=(str(data.get("data_status")).strip() or None) if data.get("data_status") else None)
 
