@@ -176,6 +176,14 @@ def _fmt_day(iso: str | None) -> str:
         return ""
 
 
+def _origin(slot: dict[str, Any]) -> str:
+    """Documento consultado e, quando difere, o canal por onde foi descoberto («sapo.pt · via APREN — notícias»):
+    um feed institucional não torna o destino uma fonte primária (linha editorial, secção 6)."""
+    doc = slot.get("documento") or slot.get("source_name", "")
+    channel = slot.get("canal_descoberta")
+    return f"{doc} · via {channel}" if channel and channel != doc else doc
+
+
 def suggestion_blocks(sug: dict[str, Any], links: dict[int, str], only_available: bool = False) -> str:
     """Um bloco por manchete: tema, título em português (e o original), fonte, data, resumo e «Escolher»."""
     chosen = sug.get("chosen") or {}
@@ -185,14 +193,19 @@ def suggestion_blocks(sug: dict[str, Any], links: dict[int, str], only_available
             continue
         label = escape(s.get("label", ""))
         if s.get("empty"):
+            # Um lugar vazio diz sempre o motivo: menos propostas é um resultado normal, não uma falha silenciosa.
+            why = escape(s.get("motivo") or "sem candidato elegível")
+            code = escape(s.get("codigo_motivo") or "")
             out.append(f'<tr><td style="padding:12px 24px;font:14px {SANS};color:{MUTED}">'
                        f'<span style="font-size:12px;text-transform:uppercase;letter-spacing:.04em">{label}</span><br>'
-                       f'Sem manchete hoje.</td></tr>')
+                       f'Sem manchete hoje — {why}'
+                       + (f' <span style="font-size:11px">[{code}]</span>' if code else "")
+                       + '</td></tr>')
             continue
         orig = (f'<p style="margin:2px 0 6px;font-size:12px;color:{MUTED}">Original: {escape(s["title"])}</p>'
                 if s.get("title_pt") and s["title_pt"] != s["title"] else "")
         tag = (f' · <span style="color:{RED}">economia geral</span>' if s.get("layer") == "A" else "")
-        meta = " · ".join(x for x in [escape(s.get("source_name", "")), _fmt_day(s.get("published")),
+        meta = " · ".join(x for x in [escape(_origin(s)), _fmt_day(s.get("published")),
                                       f"pontuação {s['score']:g}" if s.get("score") is not None else ""] if x)
         done = chosen.get(str(s["n"]))
         action = (f'<p style="margin:8px 0 0;font-size:13px;color:{MUTED}">Já escolhida.</p>' if done else
@@ -219,10 +232,13 @@ def suggestion_text(sug: dict[str, Any], links: dict[int, str], only_available: 
         if only_available and (s.get("empty") or str(s["n"]) in chosen):
             continue
         if s.get("empty"):
-            lines.append(f"{s['n']}. {s.get('label', '')}: sem manchete hoje.")
+            why = s.get("motivo") or "sem candidato elegível"
+            code = s.get("codigo_motivo") or ""
+            lines.append(f"{s['n']}. {s.get('label', '')}: sem manchete hoje — {why}"
+                         + (f" [{code}]" if code else ""))
             continue
         lines.append(f"{s['n']}. {s.get('label', '')}: {s.get('title_pt') or s['title']}")
-        lines.append(f"   {s.get('source_name', '')} · {s.get('url', '')}")
+        lines.append(f"   {_origin(s)} · {s.get('url', '')}")
         if s["n"] in links:
             lines.append(f"   Escolher: {links[s['n']]}")
         lines.append("")

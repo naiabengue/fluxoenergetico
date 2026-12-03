@@ -22,12 +22,13 @@ import requests
 from .calendar_pt import lisbon_date
 from .config import Config
 from .dedup import cluster
+from .gates import admissible
 from .llm import generate_json
 from .review import token_hash
 from .scoring import score
 from .sourcetext import source_text
 from .themes import THEMES, classify, slots
-from .write.news import source_label
+from .write.news import document_label, source_label
 
 KEEP_HASHES = 20
 
@@ -55,9 +56,15 @@ def _shown_not_chosen(previous: dict[str, Any] | None) -> set[str]:
     return {s["item_id"] for s in previous.get("slots", []) if not s.get("empty") and s["item_id"] not in chosen}
 
 
-def ranked_candidates(cfg: Config, store, now: datetime) -> dict[str, list[tuple[float, Any, Any, Any]]]:
+def ranked_candidates(cfg: Config, store, now: datetime,
+                      refused: dict[str, list[dict[str, Any]]] | None = None,
+                      ) -> dict[str, list[tuple[float, Any, Any, Any]]]:
     """Por tema: [(pontuação, Theme, Item, Source)], o melhor de cada acontecimento, do mais forte para o mais fraco
-    (camada B de economia antes da A)."""
+    (camada B de economia antes da A).
+
+    Só entram candidatos **admissíveis** (fluxo/gates.py): a pontuação não compensa a falta de âmbito, de novidade ou
+    de evidência. Quando `refused` é dado, os inadmissíveis ficam lá registados por tema, para o lugar vazio poder
+    dizer o motivo."""
     ed = cfg.editorial
     sug_cfg = ed.get("suggestions", {})
     processed = store.processed()
@@ -76,6 +83,13 @@ def ranked_candidates(cfg: Config, store, now: datetime) -> dict[str, list[tuple
             continue
         sc = score(it, src, ed, now, theme=th)
         if sc.blocked:
+            continue
+        verdict = admissible(it, src, ed)
+        if not verdict.ok:
+            if refused is not None:
+                refused.setdefault(th.key, []).append(
+                    {"item_id": it.id, "title": it.title, "codigo": verdict.determinant,
+                     "codigos": list(verdict.codes), "motivo": verdict.reason, "score": sc.total})
             continue
         pool.append((sc.total, th, it, src))
     pool.sort(key=lambda t: t[0], reverse=True)
@@ -96,14 +110,26 @@ def short(text: str, limit: int = 220) -> str:
     return text[:limit].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
 
 
-def _entry(n: int, theme: str, cand=None, text_chars: int = 0) -> dict[str, Any]:
+def _entry(n: int, theme: str, cand=None, text_chars: int = 0,
+           refusal: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Uma entrada da ficha da proposta. Um lugar vazio leva sempre o motivo: código da porta que falhou, quando
+    houve candidatos inadmissíveis, ou «sem candidato» quando não havia nenhum."""
     e: dict[str, Any] = {"n": n, "theme": theme, "label": THEMES.get(theme, theme), "empty": cand is None}
     if cand is None:
+        e["codigo_motivo"] = (refusal or {}).get("codigo") or "SEM-CANDIDATO"
+        e["motivo"] = (refusal or {}).get("motivo") or "sem candidato elegível nos últimos dias"
+        if refusal:
+            e["recusado"] = {k: refusal[k] for k in ("title", "codigos") if k in refusal}
         return e
     total, th, it, src = cand
+    label, channel = document_label(src, it.url)
     e.update(item_id=it.id, source_id=src.id, source_name=source_label(src), url=it.url, title=it.title,
              title_pt=it.title, summary=short(it.summary, 300), summary_pt=short(it.summary), published=it.published,
-             lang=src.lang, score=total, layer=th.layer, text_chars=text_chars)
+             lang=src.lang, score=total, layer=th.layer, text_chars=text_chars,
+             estado="pronta",
+             # Canal de descoberta, documento consultado e entidade responsável são três coisas distintas
+             # (linha editorial, secção 6): o feed não torna o destino uma fonte primária.
+             canal_descoberta=channel or source_label(src), documento=label, entidade=src.institution)
     return e
 
 
@@ -116,13 +142,15 @@ def build_suggestions(cfg: Config, store, fetcher, now: datetime,
     min_chars = sug_cfg.get("min_source_chars", 600)
     max_checks = sug_cfg.get("max_checks_per_slot", 4)
     stale = _shown_not_chosen(previous)
-    ranked = ranked_candidates(cfg, store, now)
+    refused: dict[str, list[dict[str, Any]]] = {}
+    ranked = ranked_candidates(cfg, store, now, refused)
     for k in ranked:
         ranked[k].sort(key=lambda t: t[2].id in stale)          # estável: mantém a ordem dentro de cada grupo
     used: set[str] = set()
     entries = []
     for n, theme in enumerate(slots(ed), start=1):
         chosen, chars, checks = None, 0, 0
+        thin: dict[str, Any] | None = None
         for cand in ranked.get(theme, []):
             it, src = cand[2], cand[3]
             if it.id in used:
@@ -135,7 +163,11 @@ def build_suggestions(cfg: Config, store, fetcher, now: datetime,
             if chars >= min_chars:
                 chosen = cand
                 break
-        entries.append(_entry(n, theme, chosen, chars if chosen else 0))
+            thin = {"title": it.title, "codigo": "SEM-EVIDÊNCIA", "codigos": ["SEM-EVIDÊNCIA"],
+                    "motivo": f"texto da fonte insuficiente ({chars} caracteres)"}
+        # Lugar vazio: o motivo é o do candidato mais forte que foi recusado, ou «sem candidato».
+        reason = thin or next(iter(sorted(refused.get(theme, []), key=lambda r: -(r.get("score") or 0))), None)
+        entries.append(_entry(n, theme, chosen, chars if chosen else 0, reason))
     return {"date": lisbon_date(now).isoformat(), "built_at": now.isoformat(), "emailed_at": None,
             "slots": entries, "hashes": {}, "chosen": {}}
 

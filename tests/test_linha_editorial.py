@@ -115,3 +115,78 @@ def test_label_ignores_subdomains_and_www():
                  method="rss", geo="pt", lang="pt")
     label, channel = document_label(src, "https://datahub.ren.pt/media/x.pdf")
     assert channel is None and label == source_label(src)
+
+
+# ---------------------------------------------------------------- portas de admissibilidade na seleção
+
+from fluxo.gates import admissible, geo_focus          # noqa: E402
+from fluxo.models import Item                          # noqa: E402
+
+PT = Source(id="apren", name="notícias", institution="APREN", url="https://apren.pt", method="rss",
+            geo="pt", lang="pt")
+INTL = Source(id="iea", name="news", institution="AIE", url="https://iea.org", method="rss", lang="en")
+
+
+def _item(title, summary="", source=PT):
+    return Item(source_id=source.id, title=title, url="https://exemplo.pt/x", summary=summary, id="i1")
+
+
+def test_webinar_without_material_consequence_is_out_of_scope(project):
+    """Peça real do arquivo (20/11/2026): anúncio de evento não entra por mencionar energia."""
+    v = admissible(_item("Webinar debate flexibilidade do sistema elétrico e mercados"), PT, _ed(project))
+    assert not v.ok and v.determinant == "FORA-ÂMBITO", v
+
+
+def test_event_with_material_consequence_is_admissible(project):
+    v = admissible(_item("Webinar da ERSE apresenta a deliberação que aprova as tarifas de acesso às redes",
+                         "A deliberação entra em vigor a 1 de janeiro."), PT, _ed(project))
+    assert v.ok, v
+
+
+def test_world_total_without_pt_eu_focus_is_out_of_scope(project):
+    """Peça real do arquivo (28/11/2026): um total mundial não é notícia europeia."""
+    v = admissible(_item("A produção mundial de eletricidade duplicou entre 2000 e 2025",
+                         "A produção global de eletricidade mais do que duplicou no período.", INTL),
+                   INTL, _ed(project))
+    assert not v.ok and v.determinant == "FORA-ÂMBITO", v
+
+
+def test_world_report_with_a_portuguese_result_is_admissible(project):
+    v = admissible(_item("Relatório mundial da AIE aponta Portugal como quarto maior incorporador de renováveis",
+                         "O relatório global dedica um capítulo a Portugal.", INTL), INTL, _ed(project))
+    assert v.ok, v
+
+
+def test_methodological_note_has_no_new_fact(project):
+    """Peças reais do arquivo (18 e 25/11/2026): notas metodológicas, não notícias."""
+    for titulo in ("Como a EIA padroniza a comparação entre diferentes fontes de energia",
+                   "Como a EIA gere as discrepâncias nos dados de oferta e procura de energia"):
+        v = admissible(_item(titulo, source=INTL), INTL, _ed(project))
+        assert not v.ok and v.determinant == "SEM-NOVIDADE", (titulo, v)
+
+
+def test_monthly_release_is_admissible(project):
+    """Divulgação mensal da REN de 03/12/2026: é isto que a pauta deve acompanhar."""
+    ren = Source(id="ren", name="comunicados", institution="REN", url="https://ren.pt", method="rss",
+                 geo="pt", lang="pt")
+    v = admissible(_item("Consumo de energia elétrica sobe e renováveis abastecem 66%",
+                         "Informação mensal do sistema, novembro de 2026.", ren), ren, _ed(project))
+    assert v.ok, v
+
+
+def test_thin_source_text_is_refused_when_measured(project):
+    v = admissible(_item("Balanço mensal de eletricidade renovável"), PT, _ed(project), text_chars=120)
+    assert not v.ok and v.determinant == "SEM-EVIDÊNCIA", v
+
+
+def test_geo_focus_needs_more_than_one_passing_mention(project):
+    ed = _ed(project)
+    uma = _item("Global hydrogen review 2026", "O relatório refere a Europa numa passagem.", INTL)
+    assert not geo_focus(uma, INTL, ed)
+    duas = _item("Global hydrogen review 2026",
+                 "O relatório refere a Europa e dedica um capítulo a Portugal.", INTL)
+    assert geo_focus(duas, INTL, ed)
+
+
+def test_institution_of_the_territory_establishes_focus(project):
+    assert geo_focus(_item("Balanço mensal"), PT, _ed(project))
