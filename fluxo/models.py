@@ -71,6 +71,10 @@ class Draft:
     ai: dict[str, Any] = field(default_factory=lambda: {"used": False})
     score: float | None = None
     event_date: str | None = None
+    period: str | None = None     # período de referência dos dados ("novembro de 2026", "2024"): distingue
+                                  # uma nova divulgação da mesma série de uma repetição do mesmo facto
+    data_status: str | None = None  # observado | provisório | estimativa | revisto | definitivo | previsão |
+                                    # cenário | meta — nunca intercambiáveis (linha editorial, secção 7)
     chart: str | None = None      # caminho relativo de um gráfico gerado
     image: str | None = None      # imagem de topo gerada por IA (caminho relativo a content/)
     slug: str = ""

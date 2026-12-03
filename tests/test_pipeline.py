@@ -63,16 +63,18 @@ def _valid_llm_post(url, **kw):
         "euros por mês. A ERSE explica a subida com o custo de compra de gás nos mercados grossistas. O ano gás começa "
         "a 1 de outubro e termina a 30 de setembro do ano seguinte, pelo que as novas tarifas cobrem todo o inverno, "
         "a época em que o consumo doméstico de gás é mais elevado.\n\n"
-        "## Porque importa para Portugal e a UE\n\nA decisão abrange cerca de 30 mil clientes que continuam no mercado "
-        "regulado. Os restantes consumidores têm contratos em mercado livre, com preços fixados por cada comercializador, "
-        "e não são abrangidos diretamente, embora as condições grossistas também pesem nas ofertas comerciais.")
+        "## Porque importa para Portugal e a UE\n\nSegundo a ERSE, a decisão abrange cerca de 30 mil clientes que "
+        "continuam no mercado regulado. Os restantes consumidores têm contratos em mercado livre, com preços fixados "
+        "por cada comercializador, e não são abrangidos diretamente, embora as condições grossistas também pesem nas "
+        "ofertas comerciais que lhes são apresentadas ao longo do ano gás.")
     payload = {"title": "Tarifas reguladas de gás natural sobem 6,4% desde outubro",
                "lead": "A ERSE aprovou uma subida média de 6,4% nas tarifas de gás natural para os clientes que permanecem no mercado regulado.",
                "body_markdown": body, "key_points": ["Subida média de 6,4%", "Cerca de 1,30 euros por mês", "Cerca de 30 mil clientes"],
                "category": "eletricidade-gas", "tags": ["gás natural", "tarifas"],
                "facts": [{"claim": "6,4%", "evidence": "a variação média das tarifas de venda a clientes finais é de 6,4%"},
                          {"claim": "30 mil", "evidence": "Cerca de 30 mil clientes permanecem no mercado regulado"}],
-               "event_date": "2026-10-01", "suitable": True}
+               "event_date": "2026-10-01", "period": "ano gás 2026-2027", "data_status": "definitivo",
+               "suitable": True}
 
     class R:
         status_code = 200

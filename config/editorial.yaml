@@ -141,6 +141,14 @@ validation:
   min_key_points: 3
   max_key_points: 5
   forbidden_phrases: [certamente, garantidamente, sem dúvida, vai disparar, explosão de preços, segundo fontes não identificadas, alegadamente]
+  # Secções que uma notícia tem sempre. A terceira secção deixou de ser obrigatória a 03/12/2026: ver abaixo.
+  required_sections: ["O que aconteceu", "Contexto"]
+  # «Porque importa» é opcional. Se existir, tem de atribuir a relevância a quem a sustenta — um cabeçalho
+  # obrigatório obrigava a produzir relevância houvesse ou não evidência (linha editorial, secção 8.3).
+  relevance_heading: "Porque importa"
+  attribution_markers: [segundo, de acordo com, conforme, como indica, como refere, afirma, refere, indica,
+                        considera, estima, aponta, sustenta, defende, nota, adverte, conclui, lê-se, citado,
+                        na proposta, no comunicado, no relatório, no preâmbulo, na portaria, no diploma]
 
 data_pieces:
   gas_storage:
