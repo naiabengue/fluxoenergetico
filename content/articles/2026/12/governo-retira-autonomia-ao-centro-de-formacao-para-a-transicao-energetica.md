@@ -36,7 +36,7 @@ ai:
   review: pr
 score: 93
 chart: null
-image: null
+image: media/20261203-governo-retira-autonomia-ao-centro-de-formacao-para-a-transi.jpg
 ---
 
 ## O que aconteceu
