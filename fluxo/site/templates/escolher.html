@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Escolher notícia | {{ site.title }}{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">{% endblock %}
+{% block content %}
+<h1 class="page-title">Escolher notícia</h1>
+<div id="escolha" class="ap" data-api="{{ policy.approve_api }}" data-repo="{{ policy.approve_repo }}"
+     data-site="{{ base }}/" data-ate="{{ policy.review_email_until }}">
+  <p class="small" id="es-estado">A carregar…</p>
+  <div id="es-manchete" hidden>
+    <p class="entry-meta" id="es-tema"></p>
+    <h2 class="ap-titulo" id="es-titulo"></h2>
+    <p class="small" id="es-original"></p>
+    <p id="es-resumo"></p>
+    <p class="small" id="es-fonte"></p>
+    <p class="notice notice-ai" id="es-nota"></p>
+    <div class="ap-acoes">
+      <button type="button" class="ap-ok" id="es-confirmar">Confirmar e redigir</button>
+      <p class="ap-msg" id="es-msg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <noscript><p>Esta página precisa de JavaScript.</p></noscript>
+</div>
+<script src="{{ prefix }}/static/escolher.js"></script>
+{% endblock %}

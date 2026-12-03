@@ -8,7 +8,7 @@
  *   2. Definições do projeto → Propriedades do script → GITHUB_TOKEN = token «fine-grained» só do repositório
  *      naiabengue/fluxoenergetico, permissão Actions: Read and write.
  *   3. Executar «testar» (confirma o token sem lançar nada) e depois «instalar» (cria os acionadores).
- *   4. Aprovação pelo email: Implantar → Nova implantação → App da Web, Executar como: eu;
+ *   4. Aprovação e escolha pelo email: Implantar → Nova implantação → App da Web, Executar como: eu;
  *      Quem pode acessar: Qualquer pessoa. O URL /exec vai para policy.approve_api em config/editorial.yaml.
  *      Depois de mudar o código: Implantar → Gerenciar implantações → editar → Versão: nova versão (o URL mantém-se).
  */
@@ -29,6 +29,7 @@ function instalar() {
   at('emailRevisao', 8, 30);
   at('instagram', 9, 40);
   at('diarioExtra', 11, 15);
+  at('reserva', 12, 0);
   console.log('Acionadores: ' + ScriptApp.getProjectTriggers().length);
 }
 
@@ -81,7 +82,7 @@ function weekday_() {
   return new Date().getDay();   // 0 = domingo … 6 = sábado, no fuso horário do projeto (Lisboa)
 }
 
-/** Diário completo: recolha, peças de dados e notícia. */
+/** Diário completo: recolha e peças de dados (desde 03/12/2026 a notícia é escolhida no email das 8h30). */
 function diario() {
   dispatch_('diario.yml', {});
 }
@@ -92,14 +93,22 @@ function diarioExtra() {
   if (d >= 1 && d <= 5) dispatch_('diario.yml', { catch_up: 'true' });
 }
 
-/** Email com as notícias por rever (o código só envia até policy.review_email_until e se houver notícias). */
+/** Email das 8h30: manchetes do dia (com «Escolher») e notícias por validar. Um por dia. */
 function emailRevisao() {
   dispatch_('email-revisao.yml', { teste: 'false' });
 }
 
-/** Carrossel do Instagram: lançado todos os dias; os dias com carrossel decidem-se no GitHub (instagram.weekdays). */
+/** Instagram, recuperação das 9h40: publica os artigos já no site ainda sem carrossel (peças de dados; carrosséis
+ *  que falharam por quota). As notícias aprovadas/escolhidas saem logo, lançadas pela aprovação ou pela escolha. */
 function instagram() {
   dispatch_('instagram.yml', {});
+}
+
+/** Reserva do meio-dia (dias de semana; feriados tratados no GitHub): se nada foi escolhido hoje, a IA redige a
+ *  melhor manchete de energia e segue o mesmo caminho de uma escolha. */
+function reserva() {
+  const d = weekday_();
+  if (d >= 1 && d <= 5) dispatch_('escolher.yml', { dia: '', n: '0', token: '', reserva: 'true' });
 }
 
 // ── Aprovação pelo email ──────────────────────────────────────────────────────────────────────────────────
@@ -107,17 +116,20 @@ function instagram() {
 // Os pedidos chegam sem cookies, por isso não caem no erro do Google com várias contas abertas no browser.
 // O código da ligação é confirmado contra o hash guardado no pedido; o workflow «Aprovar notícia» volta a confirmar.
 
-/** GET ?op=estado&pr=…&acao=…&desde=… — como correu a execução do workflow. Sem op: só diz que está ativo. */
+/** GET ?op=estado&pr=…&acao=…&desde=… ou ?op=estado-escolha&d=…&n=…&desde=… — como correu a execução do
+ *  workflow. Sem op: só diz que está ativo. */
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.op === 'estado') return json_(estado(String(p.pr || ''), String(p.acao || ''), String(p.desde || '')));
-  return json_({ ok: true, servico: 'Fluxo Energético — aprovação pelo email' });
+  if (p.op === 'estado-escolha') return json_(estadoEscolha(String(p.d || ''), String(p.n || ''), String(p.desde || '')));
+  return json_({ ok: true, servico: 'Fluxo Energético — aprovação e escolha pelo email' });
 }
 
-/** POST {op: 'decidir', pr, t, acao, edicao?} (corpo em texto simples). acao: aprovar | modificar | rejeitar. */
+/** POST {op: 'decidir', pr, t, acao, edicao?} ou {op: 'escolher', d, n, t} (corpo em texto simples). */
 function doPost(e) {
   try {
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (d.op === 'escolher') return json_(escolher(String(d.d || ''), String(d.n || ''), String(d.t || '')));
     if (d.op !== 'decidir') return json_({ ok: false, msg: 'Pedido desconhecido.' });
     return json_(decidir(String(d.pr || ''), String(d.t || ''), String(d.acao || ''), d.edicao));
   } catch (err) {
@@ -155,9 +167,9 @@ function estado(pr, acao, desde) {
     .sort(function (a, b) { return a.created_at < b.created_at ? -1 : 1; })[0];
   if (!run || run.status !== 'completed') return { fim: false };
   if (run.conclusion === 'success') {
-    return { fim: true, ok: true, msg: { aprovar: 'Publicada. Já está no site.',
-      modificar: 'Alterada e publicada. Já está no site.',
-      rejeitar: 'Rejeitada: o pedido foi fechado e nada foi publicado.' }[acao] };
+    return { fim: true, ok: true, msg: { aprovar: 'Publicada no site e no Instagram.',
+      modificar: 'Alterada e publicada no site e no Instagram.',
+      rejeitar: 'Rejeitada: nada foi publicado. Para escolher outra, usa os botões «Escolher» do email.' }[acao] };
   }
   return { fim: true, ok: false, msg: 'Não foi possível (' + run.conclusion + '). Detalhe: ' + run.html_url };
 }
@@ -183,4 +195,51 @@ function verificar_(pr, t) {
     return { erro: 'Esta ligação não corresponde a esta notícia. Usa a ligação do email.' };
   }
   return {};
+}
+
+// ── Escolha pelo email das manchetes (desenho de 30/11, revisto a 03/12/2026) ─────────────────────────────────
+// A página fica no site (/escolher/, fluxo/site/static/escolher.js). O código da ligação é confirmado contra os
+// hashes de data/sugestoes/<dia>.json; o workflow «Redigir escolhida» volta a confirmar.
+
+function escolher(d, n, t) {
+  if (!/^\d{4}-\d\d-\d\d$/.test(d) || !/^[1-6]$/.test(n) || !/^[A-Za-z0-9_-]{20,64}$/.test(t)) {
+    return { ok: false, msg: 'Ligação inválida ou incompleta. Abre a ligação a partir do email.' };
+  }
+  const r = gh_('/contents/data/sugestoes/' + d + '.json?ref=main', {
+    headers: { Authorization: 'Bearer ' + PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN'),
+               Accept: 'application/vnd.github.raw+json', 'X-GitHub-Api-Version': '2022-11-28' }
+  });
+  if (r.getResponseCode() === 200) {        // sem leitura do ficheiro: o workflow confirma
+    const sug = JSON.parse(r.getContentText());
+    const s = (sug.slots || [])[Number(n) - 1];
+    if (!s || s.empty) return { ok: false, msg: 'Esta manchete não existe.' };
+    if (((sug.hashes || {})[n] || []).indexOf(sha256hex_(t)) < 0) {
+      return { ok: false, msg: 'Esta ligação não corresponde a esta manchete. Usa a ligação do email.' };
+    }
+    const feito = (sug.chosen || {})[n];
+    if (feito) return { ok: false, msg: 'Já escolhida' + (feito.at ? ' às ' + horaLisboa_(feito.at) : '') + '.' };
+  }
+  const desde = new Date(Date.now() - 5000).toISOString();
+  dispatch_('escolher.yml', { dia: d, n: n, token: t, reserva: 'false' });
+  return { ok: true, desde: desde, msg: 'A redigir (2 a 5 minutos)…' };
+}
+
+function horaLisboa_(iso) {
+  return Utilities.formatDate(new Date(iso), 'Europe/Lisbon', 'HH:mm');
+}
+
+function estadoEscolha(d, n, desde) {
+  if (!/^\d{4}-\d\d-\d\d$/.test(d) || !/^[1-6]$/.test(n) || !/^\d{4}-\d\d-\d\dT/.test(desde)) {
+    return { fim: true, ok: false, msg: 'Pedido inválido.' };
+  }
+  const r = gh_('/actions/workflows/escolher.yml/runs?event=workflow_dispatch&per_page=20');
+  if (r.getResponseCode() !== 200) return { fim: false };
+  const nome = 'escolher ' + d + ' #' + n;
+  const run = JSON.parse(r.getContentText()).workflow_runs
+    .filter(function (w) { return w.display_title === nome && w.created_at >= desde.slice(0, 19); })
+    .sort(function (a, b) { return a.created_at < b.created_at ? -1 : 1; })[0];
+  if (!run || run.status !== 'completed') return { fim: false };
+  if (run.conclusion === 'success') return { fim: true, ok: true, msg: 'Feito: vê o teu email (pode demorar um minuto a chegar).' };
+  return { fim: true, ok: false,
+           msg: 'Não foi possível redigir esta notícia. Enviei-te um email com o motivo e as outras manchetes do dia.' };
 }

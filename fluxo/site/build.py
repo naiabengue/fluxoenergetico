@@ -15,6 +15,7 @@ import markdown
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from ..config import Config
+from ..labels import ai_text_unreviewed
 from ..store import Store
 
 HERE = Path(__file__).parent
@@ -102,9 +103,8 @@ def build_site(cfg: Config, out: Path) -> dict[str, Any]:
         a["category_name"] = cats.get(a.get("category"), {}).get("name", a.get("category", ""))
         a["html"] = _render_md(a.get("body", ""))
         a["image_url"] = f"{base}/{a['image']}" if a.get("image") else ""
-        ai = a.get("ai") or {}
-        a["ai_note"] = (policy["ai_label_reviewed"] if ai.get("review") == "pr" else policy["ai_label"]) \
-            if ai.get("used") else ""
+        # Aviso de IA só quando a lei o pede: texto com IA publicado sem revisão (labels.py, decisão de 03/12).
+        a["ai_note"] = policy["ai_label"] if ai_text_unreviewed(a) else ""
         articles.append(a)
 
     env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(["html"]))
@@ -137,6 +137,8 @@ def build_site(cfg: Config, out: Path) -> dict[str, Any]:
     page("privacy.html", "privacidade/index.html", canonical=f"{base}/privacidade/")
     # Página de aprovação do email de revisão (fora do sitemap e com noindex).
     page("aprovar.html", "aprovar/index.html", policy=policy, canonical=f"{base}/aprovar/")
+    # Página «Escolher» do email das manchetes (03/12/2026), também fora do sitemap e com noindex.
+    page("escolher.html", "escolher/index.html", policy=policy, canonical=f"{base}/escolher/")
     page("404.html", "404.html", canonical=base + "/")
 
     # Pesquisa, RSS, sitemap, robots

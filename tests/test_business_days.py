@@ -1,3 +1,4 @@
+import pytest
 """Uma notícia por dia útil em Lisboa: calendário, limiar de recurso e tentativas extra sem duplicar."""
 from datetime import date, datetime, timezone
 
@@ -5,6 +6,13 @@ from fluxo.calendar_pt import is_business_day
 from fluxo.config import load_config
 from fluxo.pipeline import run_daily
 from tests.test_pipeline import MONDAY, FakeFetcher, _only, _valid_llm_post
+
+@pytest.fixture(autouse=True)
+def _modo_antigo(project):
+    """Estes testes cobrem a redação automática do diário (policy.daily_suggestions: false)."""
+    from conftest import legacy_daily
+    legacy_daily(project)
+
 
 SATURDAY = datetime(2026, 11, 21, 6, 23, tzinfo=timezone.utc)
 

@@ -20,14 +20,38 @@ Um só fornecedor (GitHub), um só idioma (Python), dados em ficheiros de texto 
 | Imagem de topo das notícias | `fluxo/pipeline.py` (`_article_image`) com `fluxo/instagram/images.py` | `content/media/AAAAMMDD-<slug>.jpg`, campo `image` do artigo |
 | Monitorização | `data/runs/AAAA-MM.jsonl`, `docs/ESTADO.md`, `docs/ESTADO-FONTES.md`, avisos (issues) | repositório |
 
+## Manchetes diárias e escolha (desde 03/12/2026)
+
+```
+06:15 diário ─ recolha + peças de dados (publicam-se) ──────────────────────────────┐
+08:30 email ─ notify-suggestions → data/sugestoes/AAAA-MM-DD.json → email           │
+        └─ «Escolher» → /escolher/ → Apps Script → escolher.yml (redige só o texto) │
+             ├─ até 27/12: PR revisao/escolha-… + email de validação                │
+             │     └─ «Aprovar» → /aprovar/ → Apps Script → aprovar.yml (merge) ─┐  │
+             └─ depois de 27/12: publica se validar ─────────────────────────────┤  │
+                                                                                   ▼  ▼
+                         instagram.yml (slugs): article-image → site → carrossel → Instagram
+09:40 instagram.yml sem slugs: recuperação (artigos já no site sem carrossel)
+12:00 reserva (seg–sex): escolher.yml --reserve se nada foi escolhido
+```
+
+Código: `fluxo/themes.py` (lugares PT/UE), `fluxo/suggest.py` (seleção, tradução, ligações), `fluxo/choose.py`
+(redação da escolha, registo, reserva), `fluxo/sourcetext.py` (página ou feed oficial), `fluxo/labels.py`
+(avisos de IA), `fluxo/notify.py` (emails).
+
 ## Regras que o código garante
 
 1. Uma fonte em baixo nunca para a recolha das outras; a falha fica registada.
 2. `robots.txt` é respeitado em todas as páginas; as APIs oficiais de dados são usadas com chave própria.
 3. Nenhum artigo sai sem: fonte com ligação, texto da fonte recuperado (≥ 200 caracteres), todos os números presentes na fonte, nenhuma sequência de 12 palavras copiada, factos com evidência literal, título e corpo dentro dos limites, e sem repetir um artigo dos últimos 30 dias.
 4. Sem chave de IA, o sistema continua: publica peças de dados e não publica notícias.
-5. Texto com IA leva sempre rótulo visível; diz "revisto" apenas quando entrou por pull request aprovado.
-   Imagem gerada por IA leva rótulo no próprio diapositivo, nota na legenda e metadados IPTC; o texto dos diapositivos é sempre escrito pelo código, nunca pelo modelo de imagem.
+5. Avisos de IA no mínimo legal (AI Act, art. 50.º, n.º 4; decisão de 03/12/2026; `fluxo/labels.py`): texto revisto
+   pelo Pedro (pull request aprovado) não leva aviso; texto publicado sem revisão leva uma linha curta (na linha da data
+   no site; na capa, em letra pequena, e na legenda do Instagram). As imagens são ilustrações, sem aviso visível, com
+   metadados IPTC. O texto dos diapositivos é sempre escrito pelo código, nunca pelo modelo de imagem. Diapositivos sem
+   contador e sem endereço; o último diz «Ligação na bio».
+6. Notícias só de Portugal ou da UE (`policy.require_pt_eu`, 03/12/2026). Os termos de geografia contam no início de
+   uma palavra e as siglas («UE», «EU», «REN») só em maiúsculas e como palavra inteira.
 6. No máximo 1 notícia por dia e 6 pedidos de IA por execução (configurável).
 
 ## Decisões e alternativas

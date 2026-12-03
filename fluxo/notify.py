@@ -91,9 +91,9 @@ def _body_html(md: str) -> str:
                 .replace("<p>", '<p style="margin:0 0 12px">'))
 
 
-def review_html(prs: Iterable[dict[str, Any]], today: date, links: dict[int, str],
-                articles: dict[int, list[dict[str, Any]]]) -> str:
-    """Email em HTML: cada notícia com título, entrada, pontos-chave, texto, fonte e os três botões."""
+def review_blocks(prs: Iterable[dict[str, Any]], links: dict[int, str],
+                  articles: dict[int, list[dict[str, Any]]]) -> tuple[str, int]:
+    """Blocos HTML das notícias por validar (título, entrada, pontos-chave, texto, fonte e os três botões)."""
     blocks, n = [], 0
     for pr in review_prs(prs):
         link = links.get(pr["number"])
@@ -110,13 +110,12 @@ def review_html(prs: Iterable[dict[str, Any]], today: date, links: dict[int, str
             blocks.append(
                 f'<tr><td style="padding:24px 24px 4px;font:15px/1.6 {SANS};color:#24323d">'
                 f'<p style="margin:0 0 6px;font:12px {SANS};color:{MUTED};text-transform:uppercase;letter-spacing:.04em">'
-                f'Por rever · pedido #{pr["number"]}{score}</p>'
+                f'Por validar · pedido #{pr["number"]}{score}</p>'
                 f'<h2 style="margin:0 0 10px;font:bold 22px/1.25 {SERIF};color:{INK}">{escape(a["title"])}</h2>'
                 + (f'<p style="margin:0 0 14px;font-size:16px;line-height:1.5;color:{INK}">{escape(a["lead"])}</p>' if a.get("lead") else "")
                 + (f'<img src="{escape(a["image_url"])}" width="552" alt="Imagem gerada por IA para esta notícia" '
-                   f'style="display:block;width:100%;max-width:552px;height:auto;margin:0 0 4px;border:0">'
-                   f'<p style="margin:0 0 14px;font-size:12px;color:{MUTED}">Imagem gerada por IA, publicada com a notícia '
-                   f'(no site e na capa do Instagram).</p>' if a.get("image_url") else "")
+                   f'style="display:block;width:100%;max-width:552px;height:auto;margin:0 0 14px;border:0">'
+                   if a.get("image_url") else "")
                 + actions
                 + (f'<div style="background:{PANEL};border-left:3px solid {AMBER};padding:10px 14px;margin:0 0 16px">'
                    f'<p style="margin:0 0 4px;font-weight:bold;font-size:14px;color:{INK}">Pontos-chave</p>'
@@ -126,7 +125,18 @@ def review_html(prs: Iterable[dict[str, Any]], today: date, links: dict[int, str
                 + (actions if link and a.get("body") else "")
                 + f'<p style="margin:0 0 8px;font-size:12px"><a href="{escape(pr["html_url"])}/files" style="color:{MUTED}">Ver no GitHub</a></p>'
                 + f'</td></tr><tr><td style="padding:0 24px"><div style="border-top:1px solid {LINE}"></div></td></tr>')
-    head = f"{n} notícia{'s' if n != 1 else ''} à espera da tua revisão · {today:%d/%m/%Y}"
+    return "".join(blocks), n
+
+
+REVIEW_FOOTER = ("«Aprovar» e «Rejeitar» abrem uma página para confirmares com um clique (assim, os antivírus que "
+                 "abrem as ligações dos emails não decidem por ti). «Modificar» abre o título, a entrada, os pontos-chave "
+                 "e o texto para corrigires antes de publicar. Ao aprovar, a notícia é publicada no site e no "
+                 "Instagram, com as imagens geradas nessa altura. Antes de aprovar: os números e as datas batem certo "
+                 "com a fonte?")
+
+
+def page_html(head: str, blocks: str, footer: str) -> str:
+    """Moldura comum dos emails (marca, linha de resumo, blocos, rodapé)."""
     return (f'<!doctype html><html lang="pt-PT"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1"></head>'
             f'<body style="margin:0;padding:0;background:#f3f5f4">'
@@ -138,13 +148,182 @@ def review_html(prs: Iterable[dict[str, Any]], today: date, links: dict[int, str
             f'<tr><td style="padding:20px 24px 4px;font:bold 22px {SERIF};color:{INK}">Fluxo Energético</td></tr>'
             f'<tr><td style="padding:0 24px 16px;font:14px {SANS};color:{MUTED}">{escape(head)}</td></tr>'
             f'<tr><td style="height:3px;background:{AMBER};font-size:0;line-height:0">&nbsp;</td></tr>'
-            + "".join(blocks)
-            + f'<tr><td style="padding:16px 24px 24px;font:12px/1.5 {SANS};color:{MUTED}">«Aprovar» e «Rejeitar» abrem '
-              f'uma página para confirmares com um clique (assim, os antivírus que abrem as ligações dos emails não '
-              f'decidem por ti). «Modificar» abre o título, a entrada, os pontos-chave e o texto para corrigires antes '
-              f'de publicar. Antes de aprovar: os números e as datas batem certo com a fonte?<br><br>'
+            + blocks
+            + f'<tr><td style="padding:16px 24px 24px;font:12px/1.5 {SANS};color:{MUTED}">{footer}<br><br>'
               f'— Fluxo Energético (mensagem automática)</td></tr>'
             f'</table></td></tr></table></body></html>')
+
+
+def review_html(prs: Iterable[dict[str, Any]], today: date, links: dict[int, str],
+                articles: dict[int, list[dict[str, Any]]]) -> str:
+    """Email em HTML: cada notícia com título, entrada, pontos-chave, texto, fonte e os três botões."""
+    blocks, n = review_blocks(prs, links, articles)
+    head = f"{n} notícia{'s' if n != 1 else ''} à espera da tua revisão · {today:%d/%m/%Y}"
+    return page_html(head, blocks, escape(REVIEW_FOOTER))
+
+
+# ── Manchetes diárias (desenho de 30/11, revisto a 03/12/2026) ─────────────────────────────────────────────────
+
+def _section(title: str) -> str:
+    return (f'<tr><td style="padding:22px 24px 2px;font:bold 13px {SANS};color:{LINK};text-transform:uppercase;'
+            f'letter-spacing:.05em">{escape(title)}</td></tr>')
+
+
+def _fmt_day(iso: str | None) -> str:
+    try:
+        return date.fromisoformat(str(iso)[:10]).strftime("%d/%m/%Y")
+    except ValueError:
+        return ""
+
+
+def suggestion_blocks(sug: dict[str, Any], links: dict[int, str], only_available: bool = False) -> str:
+    """Um bloco por manchete: tema, título em português (e o original), fonte, data, resumo e «Escolher»."""
+    chosen = sug.get("chosen") or {}
+    out = []
+    for s in sug.get("slots", []):
+        if only_available and (s.get("empty") or str(s["n"]) in chosen):
+            continue
+        label = escape(s.get("label", ""))
+        if s.get("empty"):
+            out.append(f'<tr><td style="padding:12px 24px;font:14px {SANS};color:{MUTED}">'
+                       f'<span style="font-size:12px;text-transform:uppercase;letter-spacing:.04em">{label}</span><br>'
+                       f'Sem manchete hoje.</td></tr>')
+            continue
+        orig = (f'<p style="margin:2px 0 6px;font-size:12px;color:{MUTED}">Original: {escape(s["title"])}</p>'
+                if s.get("title_pt") and s["title_pt"] != s["title"] else "")
+        tag = (f' · <span style="color:{RED}">economia geral</span>' if s.get("layer") == "A" else "")
+        meta = " · ".join(x for x in [escape(s.get("source_name", "")), _fmt_day(s.get("published")),
+                                      f"pontuação {s['score']:g}" if s.get("score") is not None else ""] if x)
+        done = chosen.get(str(s["n"]))
+        action = (f'<p style="margin:8px 0 0;font-size:13px;color:{MUTED}">Já escolhida.</p>' if done else
+                  ('<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 0"><tr>'
+                   + _button(links[s["n"]], "Escolher", "#ffffff", LINK, LINK) + "</tr></table>")
+                  if s["n"] in links else "")
+        out.append(
+            f'<tr><td style="padding:14px 24px;font:15px/1.5 {SANS};color:#24323d;border-bottom:1px solid {LINE}">'
+            f'<p style="margin:0 0 4px;font-size:12px;color:{MUTED};text-transform:uppercase;letter-spacing:.04em">'
+            f'{label}{tag}</p>'
+            f'<p style="margin:0;font:bold 18px/1.3 {SERIF};color:{INK}">'
+            f'<a href="{escape(s["url"])}" style="color:{INK};text-decoration:none">{escape(s.get("title_pt") or s["title"])}</a></p>'
+            + orig
+            + (f'<p style="margin:4px 0 0">{escape(s.get("summary_pt") or "")}</p>' if s.get("summary_pt") else "")
+            + f'<p style="margin:4px 0 0;font-size:12px;color:{MUTED}">{meta}</p>'
+            + action + "</td></tr>")
+    return "".join(out)
+
+
+def suggestion_text(sug: dict[str, Any], links: dict[int, str], only_available: bool = False) -> list[str]:
+    chosen = sug.get("chosen") or {}
+    lines = []
+    for s in sug.get("slots", []):
+        if only_available and (s.get("empty") or str(s["n"]) in chosen):
+            continue
+        if s.get("empty"):
+            lines.append(f"{s['n']}. {s.get('label', '')}: sem manchete hoje.")
+            continue
+        lines.append(f"{s['n']}. {s.get('label', '')}: {s.get('title_pt') or s['title']}")
+        lines.append(f"   {s.get('source_name', '')} · {s.get('url', '')}")
+        if s["n"] in links:
+            lines.append(f"   Escolher: {links[s['n']]}")
+        lines.append("")
+    return lines
+
+
+SUGGESTIONS_FOOTER = ("«Escolher» abre uma página para confirmares com um clique (os antivírus dos emails abrem as "
+                      "ligações sozinhos). A IA redige a notícia e recebes logo o email para a validar. Podes escolher "
+                      "mais do que uma. As ligações valem 3 dias.")
+
+
+def suggestions_email(sug: dict[str, Any], today: date, links: dict[int, str],
+                      prs: list[dict[str, Any]] | None = None, review_links: dict[int, str] | None = None,
+                      articles: dict[int, list[dict[str, Any]]] | None = None,
+                      warn_until: date | None = None) -> tuple[str, str, str]:
+    """Email das 8h30: as manchetes do dia e, por baixo, as notícias que ainda esperam validação."""
+    shown = sum(1 for s in sug.get("slots", []) if not s.get("empty"))
+    rblocks, pending = review_blocks(prs or [], review_links or {}, articles or {}) if prs else ("", 0)
+    subject = f"Fluxo Energético: manchetes de hoje ({today:%d/%m/%Y})"
+    if pending:
+        subject += f" · {pending} por validar"
+    head = (f"{shown} manchete{'s' if shown != 1 else ''} de Portugal e da UE · escolhe uma"
+            + (f" · {pending} notícia{'s' if pending != 1 else ''} por validar" if pending else ""))
+    warn = ""
+    if warn_until:
+        warn_txt = (f"A validação por email termina a {warn_until:%d/%m/%Y}. A partir do dia seguinte, escolher uma "
+                    f"manchete publica-a logo no site e no Instagram (se passar a verificação automática).")
+        warn = (f'<tr><td style="padding:14px 24px 0"><p style="margin:0;background:{PANEL};border-left:3px solid '
+                f'{AMBER};padding:10px 14px;font:14px/1.5 {SANS};color:{INK}">{escape(warn_txt)}</p></td></tr>')
+    blocks = warn + _section("Manchetes de hoje") + suggestion_blocks(sug, links)
+    if pending:
+        blocks += _section("À espera da tua validação") + rblocks
+    html = page_html(head, blocks, escape(SUGGESTIONS_FOOTER))
+    lines = ["Bom dia,", "", "Manchetes de hoje (Portugal e UE). Escolhe uma:", ""] + suggestion_text(sug, links)
+    if warn_until:
+        lines += [f"Atenção: a validação por email termina a {warn_until:%d/%m/%Y}.", ""]
+    if pending:
+        lines += [f"Há {pending} notícia{'s' if pending != 1 else ''} à espera da tua validação (ver a versão HTML "
+                  "deste email ou o GitHub).", ""]
+    lines += ["— Fluxo Energético (mensagem automática)"]
+    return subject, "\n".join(lines), html
+
+
+def no_suggestions_email(today: date) -> tuple[str, str]:
+    return (f"Fluxo Energético: sem manchetes hoje ({today:%d/%m/%Y})",
+            "Bom dia,\n\nHoje não houve nenhuma manchete de Portugal ou da UE com texto legível na fonte. "
+            "A recolha das 11:15 volta a procurar; amanhã às 8h30 chegam as manchetes seguintes.\n\n"
+            "— Fluxo Energético (mensagem automática)")
+
+
+def others_section(sug: dict[str, Any] | None, links: dict[int, str]) -> tuple[str, list[str]]:
+    """«Outras manchetes de hoje», com «Escolher» (vai nos emails de validação, publicação e recusa)."""
+    if not sug or not links:
+        return "", []
+    html = _section("Outras manchetes de hoje") + suggestion_blocks(sug, links, only_available=True)
+    text = ["Outras manchetes de hoje:", ""] + suggestion_text(sug, links, only_available=True)
+    return html, text
+
+
+def choice_email(result: dict[str, Any], today: date, sug: dict[str, Any] | None, links: dict[int, str],
+                 pr: dict[str, Any] | None = None, review_link: str | None = None,
+                 article: dict[str, Any] | None = None, article_url: str = "") -> tuple[str, str, str]:
+    """Email que se segue a uma escolha: validar (até 27/12), publicada (depois), ou não foi possível redigir."""
+    kind = result.get("result")
+    title = result.get("title") or "manchete escolhida"
+    others_html, others_text = others_section(sug, links)
+    if kind == "rever" and pr is not None:
+        blocks, _ = review_blocks([pr], {pr["number"]: review_link} if review_link else {},
+                                  {pr["number"]: [article]} if article else {})
+        subject = f"Fluxo Energético: valida a notícia — {title}"
+        html = page_html("Notícia redigida a partir da tua escolha · valida-a", blocks + others_html,
+                         escape(REVIEW_FOOTER))
+        lines = ["Notícia redigida a partir da tua escolha:", "", f"• {title}"]
+        if review_link:
+            lines += [f"  Aprovar: {review_link}&acao=aprovar", f"  Modificar: {review_link}&modo=editar",
+                      f"  Rejeitar: {review_link}&acao=rejeitar"]
+        lines += [f"  No GitHub: {pr['html_url']}/files", ""]
+    elif kind == "publicar":
+        subject = f"Fluxo Energético: publicada — {title}"
+        msg = ("A notícia escolhida passou a verificação automática e foi publicada no site. O carrossel do "
+               "Instagram sai a seguir, com as imagens geradas agora.")
+        link = (f'<p style="margin:10px 0 0"><a href="{escape(article_url)}" style="color:{LINK}">Abrir no site</a></p>'
+                if article_url else "")
+        blocks = (f'<tr><td style="padding:20px 24px;font:15px/1.6 {SANS};color:#24323d">'
+                  f'<h2 style="margin:0 0 8px;font:bold 22px/1.25 {SERIF};color:{INK}">{escape(title)}</h2>'
+                  f'<p style="margin:0">{escape(msg)}</p>{link}</td></tr>')
+        html = page_html("Publicada no site · o Instagram segue-se", blocks + others_html, "")
+        lines = [msg, "", f"• {title}"] + ([f"  {article_url}"] if article_url else []) + [""]
+    else:
+        subject = f"Fluxo Energético: não foi possível redigir — {title}"
+        why = "; ".join(result.get("errors") or []) or "sem detalhe"
+        again = ("Podes voltar a escolhê-la mais tarde (a IA não respondeu)." if kind == "falhou"
+                 else "Nada foi publicado. Escolhe outra manchete:")
+        blocks = (f'<tr><td style="padding:20px 24px;font:15px/1.6 {SANS};color:#24323d">'
+                  f'<h2 style="margin:0 0 8px;font:bold 20px/1.25 {SERIF};color:{INK}">{escape(title)}</h2>'
+                  f'<p style="margin:0 0 6px"><b>Motivo:</b> {escape(why)}</p>'
+                  f'<p style="margin:0">{escape(again)}</p></td></tr>')
+        html = page_html("Não foi possível redigir a manchete escolhida", blocks + others_html, "")
+        lines = [f"Não foi possível redigir: {title}", f"Motivo: {why}", again, ""]
+    lines += others_text + ["— Fluxo Energético (mensagem automática)"]
+    return subject, "\n".join(lines), html
 
 
 def _lisbon_hhmm(iso: str) -> str:

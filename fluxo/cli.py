@@ -133,23 +133,8 @@ def instagram_due(editorial: dict, today) -> tuple[bool, str]:
     return True, ""
 
 
-def cmd_instagram(args) -> int:
-    from .calendar_pt import lisbon_date
-    from .instagram.select import pick_for_week
-    from .store import Store
-
-    cfg = load_config(args.root)
-    due, why = instagram_due(cfg.editorial, lisbon_date(_now()))
-    if not due and not args.force:
-        print(f"Hoje não há carrossel: {why}. Para publicar na mesma, usar --force (caixa «forçar» no workflow).")
-        return 0
-    store = Store(cfg.root)
-    state = store.instagram_state()
-    picks = pick_for_week(store.published_articles(), _now(), n=1, already_posted=set(state))
-    if not picks:
-        print("Nenhum artigo novo para o Instagram.")
-        return 0
-    a = _article_for_ig(cfg, picks[0])
+def _prepare_carousel(cfg, store, state, a) -> None:
+    a = _article_for_ig(cfg, a)
     folder = f"instagram/{_now():%Y-%m-%d}/{a['slug']}"
     paths, _, info = _build_carousel(cfg, a, cfg.root / "content" / folder)
     state[a["slug"]] = {"prepared": _now().isoformat(), "folder": folder, "slides": len(paths), "media_id": None,
@@ -158,6 +143,98 @@ def cmd_instagram(args) -> int:
     for line in info["log"]:
         print(f"  imagens: {line}")
     print(f"Carrossel preparado: content/{folder} ({len(paths)} imagens, {info['ai_images']} com imagem IA)")
+
+
+def cmd_instagram(args) -> int:
+    """Com --slug: o carrossel das notícias acabadas de aprovar/publicar (lançado pelo workflow da aprovação ou da
+    escolha). Sem --slug: recuperação das 9h40 — artigos publicados nos últimos dias ainda sem carrossel (peças de
+    dados, carrosséis que falharam por quota). Desde 03/12/2026 nunca escolhe uma notícia por pontuação."""
+    from .calendar_pt import lisbon_date
+    from .instagram.select import recovery_picks
+    from .store import Store
+
+    cfg = load_config(args.root)
+    store = Store(cfg.root)
+    state = store.instagram_state()
+    ig = cfg.editorial["instagram"]
+    published = store.published_articles()
+    if args.slug:
+        wanted = [s for s in args.slug.split(",") if s.strip()]
+        picks = [a for s in wanted for a in published if a.get("slug") == s.strip()]
+        for s in wanted:
+            if not any(a.get("slug") == s for a in picks):
+                print(f"::warning::Artigo não encontrado no site: {s}")
+        picks = [a for a in picks if a["slug"] not in state]
+    else:
+        today = lisbon_date(_now())
+        due, why = instagram_due(cfg.editorial, today)
+        if not due and not args.force:
+            print(f"Hoje não há carrossel: {why}. Para publicar na mesma, usar --force (caixa «forçar» no workflow).")
+            return 0
+        picks = recovery_picks(published, today, set(state), days=ig.get("recovery_days", 3),
+                               limit=ig.get("max_per_run", 2))
+    if not picks:
+        print("Nenhum artigo novo para o Instagram.")
+        return 0
+    for a in picks:
+        try:
+            _prepare_carousel(cfg, store, state, a)
+        except Exception as e:      # um carrossel que falha não impede os outros nem a publicação do site
+            print(f"::warning::Carrossel de {a.get('slug')} não preparado: {e.__class__.__name__}: {e}")
+    return 0
+
+
+def cmd_instagram_skip(args) -> int:
+    """Nunca publicar este artigo no Instagram (decisão do proprietário). Fica no estado com o motivo, por isso a
+    recuperação das 9h40 e o --slug passam-no à frente; o site não muda."""
+    from .store import Store
+
+    store = Store(args.root)
+    state = store.instagram_state()
+    for slug in [s.strip() for s in args.slug.split(",") if s.strip()]:
+        if state.get(slug, {}).get("media_id"):
+            print(f"{slug}: já está publicado no Instagram (media_id {state[slug]['media_id']}); nada a fazer.")
+            continue
+        state[slug] = {"skip": args.reason, "decided": _now().isoformat()}
+        print(f"{slug}: não vai ao Instagram ({args.reason}).")
+    store.save_instagram_state(state)
+    return 0
+
+
+def cmd_article_image(args) -> int:
+    """Imagem do tema no topo das notícias indicadas, gerada depois de aprovadas/publicadas (03/12/2026).
+    Peças de dados e artigos que já têm imagem ficam como estão; sem CF_* ou se falhar, segue sem imagem."""
+    from .instagram.images import article_images_enabled, make_article_image, save_article_image
+    from .publish import update_front_matter
+    from .store import Store
+
+    cfg = load_config(args.root)
+    if not article_images_enabled(cfg.editorial, os.environ):
+        print("Imagens dos artigos desligadas ou sem CF_*: nada a fazer.")
+        return 0
+    arts = {a.get("slug"): a for a in Store(cfg.root).published_articles()}
+    for slug in [s.strip() for s in args.slug.split(",") if s.strip()]:
+        a = arts.get(slug)
+        if a is None:
+            print(f"::warning::Artigo não encontrado: {slug}")
+            continue
+        if a.get("type") not in cfg.editorial.get("article_images", {}).get("kinds", ["noticia"]) or a.get("image"):
+            print(f"Sem imagem nova para {slug} (peça de dados ou já tem imagem).")
+            continue
+        art = _article_for_ig(cfg, a)
+        try:
+            im, log = make_article_image(art, cfg.editorial, os.environ)
+        except Exception as e:      # nunca impede a publicação
+            im, log = None, [f"erro inesperado ({e.__class__.__name__})"]
+        for line in log:
+            print(f"  imagem: {line}")
+        if im is None:
+            print(f"Sem imagem para {slug}: segue sem imagem.")
+            continue
+        rel = f"media/{str(a.get('date', ''))[:10].replace('-', '')}-{slug[:60]}.jpg"
+        save_article_image(im, cfg.root / "content" / rel)
+        update_front_matter(cfg.root / a["path"], image=rel)
+        print(f"Imagem gerada: content/{rel}")
     return 0
 
 
@@ -210,7 +287,7 @@ def cmd_instagram_publish(args) -> int:
     state = store.instagram_state()
     base = public_base(cfg.site)
     for slug, info in state.items():
-        if info.get("media_id"):
+        if info.get("media_id") or info.get("skip"):
             continue
         urls = slide_urls(base, info["folder"], info["slides"])
         for _ in range(20):   # espera que o GitHub Pages sirva as imagens
@@ -319,6 +396,14 @@ def cmd_review_decision(args) -> int:
         except (ValueError, KeyError, TypeError) as e:
             print(f"::error::Pedido #{args.pr} não alterado: alteração ilegível ({e})")
             return 1
+    slugs: list[str] = []
+    if args.action in ("aprovar", "modificar"):
+        from .review import article_paths
+
+        try:
+            slugs = [Path(p).stem for p in article_paths(repo, int(args.pr), headers)]
+        except (requests.RequestException, ValueError) as e:
+            print(f"::warning::Não foi possível ler os artigos do pedido #{args.pr}: {e}")
     try:
         result = decide(repo, int(args.pr), token, args.action, headers, edits=edits)
     except (Refused, ValueError) as e:
@@ -329,6 +414,7 @@ def cmd_review_decision(args) -> int:
     if out := os.environ.get("GITHUB_OUTPUT"):
         with open(out, "a", encoding="utf-8") as f:
             f.write(f"merged={'true' if result == 'merged' else 'false'}\n")
+            f.write(f"slugs={','.join(slugs) if result == 'merged' else ''}\n")
     return 0
 
 
@@ -393,6 +479,232 @@ def cmd_status(args) -> int:
     return 0
 
 
+# ── Manchetes diárias e escolha (desenho de 30/11, revisto a 03/12/2026) ──────────────────────────────────────
+
+def _gh() -> tuple[str, dict[str, str]] | None:
+    repo, tok = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
+    if not repo or not tok:
+        return None
+    return repo, {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}
+
+
+def _output(**kw) -> None:
+    for k, v in kw.items():
+        print(f"{k}={v}")
+    if out := os.environ.get("GITHUB_OUTPUT"):
+        with open(out, "a", encoding="utf-8") as f:
+            for k, v in kw.items():
+                f.write(f"{k}={v}\n")
+
+
+def _warn_until(editorial: dict, today):
+    from datetime import date as _date
+
+    policy = editorial["policy"]
+    until = policy.get("review_email_until")
+    if not until or policy.get("auto_publish_news"):
+        return None
+    until = _date.fromisoformat(str(until))
+    days = int(policy.get("review_email_warn_days", 7))
+    return until if 0 <= (until - today).days <= days else None
+
+
+def cmd_notify_suggestions(args) -> int:
+    """Email das 8h30: até 6 manchetes PT/UE com «Escolher» e as notícias que ainda esperam validação."""
+    from datetime import timedelta
+
+    from . import notify, suggest
+    from .calendar_pt import is_business_day, lisbon_date
+    from .http import Fetcher
+    from .notify import email_due
+    from .store import Store
+
+    cfg = load_config(args.root)
+    ed, policy = cfg.editorial, cfg.editorial["policy"]
+    now = _now()
+    today = lisbon_date(now)
+    day = today.isoformat()
+    need = ["SMTP_USER", "SMTP_PASSWORD", "REVIEW_EMAIL_TO"]
+    if missing := [k for k in need if not os.environ.get(k)]:
+        print("Sem configuração de email (" + ", ".join(missing) + "): nada a enviar.")
+        return 0
+    sug = suggest.load(cfg.root, day)
+    if sug and sug.get("emailed_at") and not args.test:
+        print(f"As manchetes de hoje já foram enviadas ({sug['emailed_at'][11:16]} UTC): nada a fazer.")
+        return 0
+    if sug is None:
+        previous = suggest.load(cfg.root, (today - timedelta(days=1)).isoformat())
+        sug = suggest.build_suggestions(cfg, Store(cfg.root), Fetcher(), now, previous)
+        suggest.translate(sug, ed, os.environ)
+    links = suggest.issue_choice_links(sug, policy["choose_url"]) if policy.get("choose_url") else {}
+    prs, review_links, articles = [], {}, {}
+    gh = _gh()
+    if gh and email_due(ed, today):
+        repo, headers = gh
+        r = requests.get(f"https://api.github.com/repos/{repo}/pulls", params={"state": "open", "per_page": 50},
+                         timeout=30, headers=headers)
+        r.raise_for_status()
+        prs = notify.review_prs(r.json())
+        if prs and policy.get("approve_url"):
+            from .review import fetch_articles, issue_links
+
+            review_links = issue_links(prs, policy["approve_url"], repo, headers)
+            articles = fetch_articles(prs, repo, headers)
+    to = notify.recipients(os.environ["REVIEW_EMAIL_TO"], policy.get("review_email_cc"))
+    if not suggest.available(sug) and not prs:
+        suggest.save(cfg.root, sug)
+        if not is_business_day(today) and not args.test:
+            print("Sem manchetes nem notícias por validar (fim de semana ou feriado): sem email.")
+            return 0
+        subject, text = notify.no_suggestions_email(today)
+        html = None
+    else:
+        subject, text, html = notify.suggestions_email(sug, today, links, prs, review_links, articles,
+                                                       _warn_until(ed, today))
+    if args.test:
+        subject = "[teste] " + subject
+    if not args.test or not sug.get("emailed_at"):
+        sug["emailed_at"] = _now().isoformat()
+    suggest.save(cfg.root, sug)
+    if args.out:     # o workflow grava primeiro as manchetes (com os hashes das ligações) e só depois envia
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(json.dumps({"subject": subject, "text": text, "html": html}, ensure_ascii=False),
+                                  encoding="utf-8")
+        print(f"Email preparado: {subject} | {len(links)} manchete(s) para escolher"
+              + (f", {len(prs)} pedido(s) por validar" if prs else ""))
+        return 0
+    notify.send_email(subject, text, os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"], to, html=html)
+    print(f"Email enviado para {len(to)} endereço(s): {subject} | {len(links)} manchete(s) para escolher"
+          + (f", {len(prs)} pedido(s) por validar" if prs else ""))
+    return 0
+
+
+def cmd_choose(args) -> int:
+    """Lançado pela página «Escolher» (Apps Script) ou pela reserva do meio-dia: redige a manchete escolhida."""
+    from . import llm, suggest
+    from .calendar_pt import lisbon_date
+    from .choose import Refused, check_choice, draft_choice, pick_reserve, write_result
+    from .http import Fetcher
+    from .store import Store
+
+    cfg = load_config(args.root)
+    now = _now()
+    today = lisbon_date(now)
+    day = args.day or today.isoformat()
+    sug = suggest.load(cfg.root, day)
+    token = None if args.reserve else os.environ.get("CHOICE_TOKEN", "")
+    if token:
+        print(f"::add-mask::{token}")
+    n = int(args.n or 0)
+    if args.reserve:
+        n = pick_reserve(sug, today) or 0
+        if not n:
+            print("Reserva: nada a fazer (fim de semana, feriado, já houve escolha hoje ou sem manchetes).")
+            write_result(args.out, {"result": "nada", "day": day, "n": 0})
+            _output(result="nada", n=0, slug="")
+            return 0
+        print(f"Reserva do meio-dia: manchete {n} ({sug['slots'][n - 1].get('title_pt')})")
+    try:
+        check_choice(sug, n, token, today, int(cfg.editorial["policy"].get("choice_link_days", 3)))
+    except Refused as e:
+        kind = "ja-escolhida" if "já escolhida" in str(e) else "invalida"
+        print(f"::error::Escolha recusada: {e}")
+        write_result(args.out, {"result": kind, "day": day, "n": n, "errors": [str(e)]})
+        _output(result=kind, n=n, slug="")
+        return 0
+    llm.reset_usage()
+    result = draft_choice(cfg, Store(cfg.root), Fetcher(), now, os.environ, sug, n, Path(args.drafts))
+    result.update(day=day, n=n, reserve=bool(args.reserve))
+    write_result(args.out, result)
+    print(f"Manchete {n}: {result['result']} — {result['title']}"
+          + (f" ({'; '.join(result['errors'])})" if result.get("errors") else ""))
+    _output(result=result["result"], n=n, slug=result.get("slug") or "")
+    return 0
+
+
+def _draft_article(drafts: Path, rel: str | None) -> dict | None:
+    from .store import split_front_matter
+
+    if not rel or not (drafts / rel).exists():
+        return None
+    meta, body = split_front_matter((drafts / rel).read_text(encoding="utf-8"))
+    return {"title": str(meta.get("title", "")), "lead": str(meta.get("lead", "")),
+            "key_points": [str(k) for k in meta.get("key_points") or []], "body": body,
+            "sources": meta.get("sources") or [], "score": meta.get("score"), "image_url": ""}
+
+
+def cmd_prepare_choice_email(args) -> int:
+    """Email que se segue a uma escolha (validar / publicada / não foi possível), com as outras manchetes."""
+    from . import notify, suggest
+    from .calendar_pt import lisbon_date
+    from .site.build import public_base
+
+    cfg = load_config(args.root)
+    policy = cfg.editorial["policy"]
+    result = json.loads(Path(args.choice).read_text(encoding="utf-8"))
+    day, n = result.get("day"), int(result.get("n") or 0)
+    sug = suggest.load(cfg.root, day) if day else None
+    links: dict[int, str] = {}
+    if sug is not None:
+        if result["result"] in ("rever", "publicar", "recusada"):
+            sug.setdefault("chosen", {})[str(n)] = {"status": result["result"]}   # não se oferece outra vez
+        if policy.get("choose_url"):
+            links = suggest.issue_choice_links(sug, policy["choose_url"])
+    pr, review_link, article = None, None, _draft_article(Path(args.drafts), result.get("path"))
+    gh = _gh()
+    if result["result"] == "rever" and args.pr and gh:
+        from .review import issue_links
+
+        repo, headers = gh
+        r = requests.get(f"https://api.github.com/repos/{repo}/pulls/{args.pr}", headers=headers, timeout=30)
+        r.raise_for_status()
+        pr = r.json()
+        if policy.get("approve_url"):
+            review_link = issue_links([pr], policy["approve_url"], repo, headers).get(pr["number"])
+    url = ""
+    if result["result"] == "publicar" and result.get("slug"):
+        d = lisbon_date(_now())
+        url = f"{public_base(cfg.site)}/artigos/{d:%Y}/{d:%m}/{result['slug']}/"
+    subject, text, html = notify.choice_email(result, lisbon_date(_now()), sug, links, pr, review_link, article, url)
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.out).write_text(json.dumps({"subject": subject, "text": text, "html": html,
+                                          "hashes": (sug or {}).get("hashes", {})}, ensure_ascii=False),
+                              encoding="utf-8")
+    print(f"Email preparado: {subject}")
+    return 0
+
+
+def cmd_choice_record(args) -> int:
+    from .choose import record_choice
+
+    result = json.loads(Path(args.choice).read_text(encoding="utf-8"))
+    if result.get("result") not in ("rever", "publicar", "recusada", "falhou"):
+        print(f"Nada a registar ({result.get('result')}).")
+        return 0
+    email = json.loads(Path(args.email).read_text(encoding="utf-8")) if args.email and Path(args.email).exists() else {}
+    record_choice(args.root, result["day"], int(result["n"]), result["result"], _now().isoformat(),
+                  pr=int(args.pr) if args.pr else None, title=result.get("title", ""), item_id=result.get("item_id"),
+                  slug=result.get("slug"), hashes=email.get("hashes"))
+    print(f"Escolha registada: {result['day']} #{result['n']} → {result['result']}")
+    return 0
+
+
+def cmd_send_email(args) -> int:
+    from . import notify
+
+    cfg = load_config(args.root)
+    need = ["SMTP_USER", "SMTP_PASSWORD", "REVIEW_EMAIL_TO"]
+    if missing := [k for k in need if not os.environ.get(k)]:
+        print("Sem configuração de email (" + ", ".join(missing) + "): nada a enviar.")
+        return 0
+    mail = json.loads(Path(args.file).read_text(encoding="utf-8"))
+    to = notify.recipients(os.environ["REVIEW_EMAIL_TO"], cfg.editorial["policy"].get("review_email_cc"))
+    notify.send_email(mail["subject"], mail["text"], os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"], to,
+                      html=mail.get("html"))
+    print(f"Email enviado para {len(to)} endereço(s): {mail['subject']}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="fluxo", description="Fluxo Energético — pipeline editorial")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -413,8 +725,35 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--out", default="_site")
     b.add_argument("--subdir", default="", help="gerar em <out>/<subdir> com redirecionamento na raiz (ex.: news)")
     add("audit", cmd_audit, "testar todas as fontes")
-    ig = add("instagram", cmd_instagram, "preparar o carrossel do dia (dias em instagram.weekdays)")
+    ig = add("instagram", cmd_instagram,
+             "preparar carrosséis: --slug (notícias acabadas de aprovar/publicar) ou recuperação das 9h40")
     ig.add_argument("--force", action="store_true", help="preparar mesmo num dia sem carrossel (instagram.weekdays)")
+    ig.add_argument("--slug", default="", help="artigos (separados por vírgulas); vazio = recuperação")
+    sk = add("instagram-skip", cmd_instagram_skip, "nunca publicar estes artigos no Instagram")
+    sk.add_argument("--slug", required=True, help="artigos, separados por vírgulas")
+    sk.add_argument("--reason", default="decisão do proprietário")
+    ai = add("article-image", cmd_article_image, "imagem do tema no topo das notícias indicadas (depois de aprovar)")
+    ai.add_argument("--slug", required=True, help="artigos, separados por vírgulas")
+    ns = add("notify-suggestions", cmd_notify_suggestions, "email das 8h30 com as manchetes do dia")
+    ns.add_argument("--test", action="store_true", help="enviar mesmo que o email de hoje já tenha saído")
+    ns.add_argument("--out", default="", help="preparar o email neste ficheiro em vez de o enviar (send-email)")
+    ch = add("choose", cmd_choose, "redigir a manchete escolhida (código em CHOICE_TOKEN) ou a da reserva")
+    ch.add_argument("--day", default="")
+    ch.add_argument("--n", default="0")
+    ch.add_argument("--reserve", action="store_true", help="reserva do meio-dia (sem código)")
+    ch.add_argument("--drafts", default="drafts")
+    ch.add_argument("--out", default="out/choice.json")
+    pe = add("prepare-choice-email", cmd_prepare_choice_email, "email que se segue a uma escolha")
+    pe.add_argument("--choice", default="out/choice.json")
+    pe.add_argument("--drafts", default="drafts")
+    pe.add_argument("--pr", default="")
+    pe.add_argument("--out", default="out/email.json")
+    cr = add("choice-record", cmd_choice_record, "registar a escolha no ficheiro do dia")
+    cr.add_argument("--choice", default="out/choice.json")
+    cr.add_argument("--email", default="out/email.json")
+    cr.add_argument("--pr", default="")
+    se = add("send-email", cmd_send_email, "enviar um email preparado (JSON com subject, text, html)")
+    se.add_argument("--file", default="out/email.json")
     pv = add("instagram-preview", cmd_instagram_preview,
              "gerar um carrossel de teste noutra pasta (não publica nem mexe no estado)")
     pv.add_argument("--slug", default="", help="artigo; vazio = o melhor dos últimos 30 dias")

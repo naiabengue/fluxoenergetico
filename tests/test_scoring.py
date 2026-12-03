@@ -101,3 +101,51 @@ def test_energy_policy_still_counts(project):
               url="https://www.ecb.europa.eu/pub/x.pdf", published=NOW.isoformat(), collected_at=NOW.isoformat(),
               summary="How the surge in natural gas and electricity prices shaped inflation.")
     assert "sem relação com energia" not in score(it, src, cfg.editorial, NOW).blocked
+
+
+# --- Geografia (correção de 03/12/2026) -------------------------------------------------------------------
+# «ren », «ue » e «eu » estavam escritos com espaço no YAML, que o retira: «fuel» dava UE, «petroleum» dava UE e
+# «different» dava Portugal. As notícias dos EUA ganhavam pontos de geografia e venciam as portuguesas.
+
+def test_geo_does_not_match_inside_words(project):
+    cfg = load_config(project)
+    it = _it("eia", "Nevada relies on neighboring states for its transport fuels",
+             summary="Different petroleum products reach Nevada by pipeline; the value of fuel imports aren't small.")
+    s = score(it, cfg.source("eia"), cfg.editorial, NOW)
+    assert s.parts["geografia"] == 0
+
+
+def test_news_outside_portugal_and_eu_is_blocked(project):
+    cfg = load_config(project)
+    it = _it("eia", "Hawaii imports fuel to supplement its lone oil refinery",
+             summary="Hawaii relies on crude oil and petroleum product imports.")
+    s = score(it, cfg.source("eia"), cfg.editorial, NOW)
+    assert "fora de Portugal e da UE" in s.blocked and s.decision == "rejeitar"
+
+
+def test_world_news_that_mentions_europe_counts_as_eu(project):
+    cfg = load_config(project)
+    it = _it("eia", "LNG exports to Europe reach record as EU storage refills",
+             summary="Liquefied natural gas shipments to European buyers rose in October.")
+    s = score(it, cfg.source("eia"), cfg.editorial, NOW)
+    assert s.parts["geografia"] == 10 and "fora de Portugal e da UE" not in s.blocked
+
+
+def test_acronyms_only_count_uppercase_and_whole_word(project):
+    cfg = load_config(project)
+    src = cfg.source("eia")   # fonte em inglês, sem geografia própria
+    ue = score(_it("eia", "A UE aprova novas regras para o mercado do gás natural"), src, cfg.editorial, NOW)
+    assert ue.parts["geografia"] == 10
+    ren = score(_it("eia", "REN reforça a rede elétrica nacional com novas interligações"), src, cfg.editorial, NOW)
+    assert ren.parts["geografia"] == 15
+    # «eu» (pronome) e «ren» dentro de palavras não contam
+    eu = score(_it("eia", "Renewable electricity: eu acho que a tarifa vai subir"), src, cfg.editorial, NOW)
+    assert eu.parts["geografia"] == 0
+
+
+def test_eurostat_dataset_notices_are_not_news(project):
+    cfg = load_config(project)
+    it = _it("eurostat-data-updates", 'NRG_STK_OAM - "Dataset: updated data"',
+             summary="Oil stocks - monthly data, energy statistics in the EU")
+    s = score(it, cfg.source("eurostat-data-updates"), cfg.editorial, NOW)
+    assert "aviso de atualização de dados" in s.blocked and s.decision == "rejeitar"

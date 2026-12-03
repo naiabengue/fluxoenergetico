@@ -36,6 +36,31 @@ def excluded(text: str, keywords: list[str]) -> bool:
     return any(re.search(rf"\b{re.escape(strip_accents(k.lower()))}\b", norm) for k in keywords)
 
 
+def _starts_word(text: str, keywords: list[str]) -> int:
+    """Termos que começam uma palavra (sem acentos, minúsculas): «porto» apanha «portos», mas não «transporte»;
+    «europ» apanha «europeia»/«European». Nunca a meio de uma palavra («ue» em «fuel», «ren» em «different»)."""
+    norm = strip_accents(text.lower())
+    return sum(1 for k in keywords if re.search(rf"(?<!\w){re.escape(strip_accents(k.lower()).strip())}", norm))
+
+
+def _acronyms(text: str, acronyms: list[str]) -> int:
+    """Siglas em maiúsculas e como palavra inteira: «UE», «EU», «REN» (não o pronome «eu» nem «renewable»)."""
+    return sum(1 for a in acronyms if re.search(rf"(?<![\w-]){re.escape(a)}(?![\w-])", text))
+
+
+def geography(item: Item, source: Source, editorial: dict[str, Any]) -> str | None:
+    """«pt», «ue» ou None (fora de Portugal e da UE). Fonte portuguesa ou europeia, ou termos no título/resumo."""
+    geo_cfg = editorial["geo"]
+    raw = f"{item.title} {item.summary}"
+    if source.geo == "pt" or source.lang == "pt" or _starts_word(raw, geo_cfg["pt_keywords"]) \
+            or _acronyms(raw, geo_cfg.get("pt_acronyms", [])):
+        return "pt"
+    if source.geo == "ue" or source.id.startswith(EU_SOURCES) or _starts_word(raw, geo_cfg["eu_keywords"]) \
+            or _acronyms(raw, geo_cfg.get("eu_acronyms", [])):
+        return "ue"
+    return None
+
+
 def categorise(text: str, editorial: dict[str, Any]) -> tuple[str | None, int]:
     best, best_hits = None, 0
     for cid, cat in editorial["categories"].items():
@@ -55,7 +80,9 @@ def energy_terms(editorial: dict[str, Any]) -> list[str]:
     return terms
 
 
-def score(item: Item, source: Source, editorial: dict[str, Any], now: datetime) -> Score:
+def score(item: Item, source: Source, editorial: dict[str, Any], now: datetime, theme=None) -> Score:
+    """theme (themes.Theme): com um tema de economia, a parte «energia» passa a medir a ligação à economia da
+    energia (camada B = peso total; A = um terço) e não há bloqueio «sem relação com energia»."""
     sc = editorial["scoring"]
     w = sc["weights"]
     text = _norm(f"{item.title} {item.summary}")
@@ -72,6 +99,9 @@ def score(item: Item, source: Source, editorial: dict[str, Any], now: datetime) 
     category, _ = categorise(text, editorial)
     hits = _hits(text, energy_terms(editorial))
     energia = w["energia"] if hits >= 2 else (w["energia"] * 2 / 3 if hits == 1 else 0)
+    economy = theme is not None and getattr(theme, "subject", "") == "economia"
+    if economy:
+        energia = w["energia"] if theme.layer == "B" else round(w["energia"] / 3)
 
     credibilidade = min(source.tier, w["credibilidade"])
 
@@ -83,22 +113,23 @@ def score(item: Item, source: Source, editorial: dict[str, Any], now: datetime) 
             novidade = pts
             break
 
-    geo_cfg = editorial["geo"]
-    if source.lang == "pt" or _hits(text, geo_cfg["pt_keywords"]):
-        geografia = w["geografia"]
-    elif source.id.startswith(EU_SOURCES) or _hits(text, geo_cfg["eu_keywords"]):
-        geografia = round(w["geografia"] * 2 / 3)
-    else:
-        geografia = 0
+    geo = geography(item, source, editorial)
+    geografia = w["geografia"] if geo == "pt" else (round(w["geografia"] * 2 / 3) if geo == "ue" else 0)
+    if geo is None and editorial.get("policy", {}).get("require_pt_eu"):
+        blocked.append("fora de Portugal e da UE")
+    for pattern in editorial.get("excluded_title_patterns", []):
+        if re.search(pattern, item.title, flags=re.IGNORECASE):
+            blocked.append("aviso de atualização de dados")
+            break
 
     verificabilidade = w["verificabilidade"] if not item.date_inferred else w["verificabilidade"] / 2
 
     parts = {"energia": energia, "credibilidade": credibilidade, "novidade": novidade,
              "geografia": geografia, "verificabilidade": verificabilidade}
     total = sum(parts.values())
-    if category and category not in editorial.get("core_categories", []):
+    if category and category not in editorial.get("core_categories", []) and not economy:
         total -= editorial.get("non_core_penalty", 0)
-    if hits == 0:
+    if hits == 0 and not economy:
         blocked.append("sem relação com energia")
 
     th = sc["thresholds"]

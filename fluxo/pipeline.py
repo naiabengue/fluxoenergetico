@@ -157,7 +157,11 @@ def run_daily(cfg: Config, fetcher, now: datetime, env: Mapping[str, str], draft
     already = _news_today(store, now.date().isoformat())
     has_llm = any(env.get(p.get("key_env", "")) for p in ed["llm"]["providers"])
     remaining = max(0, ed["policy"]["max_news_per_day"] - already)
-    if not remaining:                 # tentativa extra ou agendamento atrasado: o limite do dia já foi cumprido
+    suggestions_mode = bool(ed["policy"].get("daily_suggestions"))
+    if suggestions_mode:              # 03/12/2026: o Pedro escolhe a notícia no email das 8h30 (fluxo/suggest.py)
+        summary["news"]["skipped"] = "manchetes diárias: a notícia é escolhida no email"
+        candidates = []
+    elif not remaining:                 # tentativa extra ou agendamento atrasado: o limite do dia já foi cumprido
         summary["news"]["skipped"] = "já há notícia hoje"
         candidates = []
     elif not has_llm:
@@ -194,8 +198,7 @@ def run_daily(cfg: Config, fetcher, now: datetime, env: Mapping[str, str], draft
         v = validate(draft, text, ed, published, today=now.date())
         decision = decide(draft, v, sc.decision, ed)
         store.mark_processed(it.id, decision, now.isoformat())
-        if decision in ("publicar", "rever"):
-            _article_image(draft, cfg, env, now, cfg.root if decision == "publicar" else drafts_dir, summary, post)
+        # Imagens só depois de aprovada/publicada (03/12/2026): instagram.yml chama `fluxo article-image`.
         if decision == "publicar":
             draft.ai["review"] = "auto"
             write_article(draft, cfg.root, now)
@@ -212,7 +215,7 @@ def run_daily(cfg: Config, fetcher, now: datetime, env: Mapping[str, str], draft
             store.log_rejected({"date": now.isoformat(), "kind": "noticia", "title": draft.title,
                                 "source": it.url, "errors": v.errors})
 
-    if business and not produced and not already:
+    if business and not produced and not already and not suggestions_mode:
         summary["errors"].append(
             f"Dia útil sem notícia ({summary['news']['candidates']} candidatos, {summary['news']['attempted']} tentados"
             + (f", {summary['news']['skipped']}" if summary["news"]["skipped"] else "") + ")")

@@ -152,8 +152,10 @@ def test_cli_decision_writes_output_for_publishing(monkeypatch, tmp_path):
                  "GITHUB_OUTPUT": str(out)}.items():
         monkeypatch.setenv(k, v)
     monkeypatch.setattr(review, "decide", lambda repo, n, t, a, h, **k: decide(repo, n, t, a, h, http=FakeHTTP(_pr()), **k))
+    monkeypatch.setattr(review, "article_paths", lambda repo, n, h, http=None: ["content/articles/2026/12/eolica-bate-recorde.md"])
     assert cli.main(["review-decision", "--pr", "7", "--action", "aprovar"]) == 0
-    assert out.read_text() == "merged=true\n"
+    # os slugs seguem para o workflow: imagem do tema, site e Instagram dessa notícia (03/12/2026)
+    assert out.read_text() == "merged=true\nslugs=eolica-bate-recorde\n"
     monkeypatch.setenv("APPROVE_TOKEN", "errado_errado_errado_errado")
     assert cli.main(["review-decision", "--pr", "7"]) == 1
 

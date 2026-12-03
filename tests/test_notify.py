@@ -29,9 +29,9 @@ def test_digest_is_none_without_review_prs():
 
 def test_email_only_until_end_of_review_period(project):
     ed = load_config(project).editorial
-    assert ed["policy"]["review_email_until"] == "2026-12-15"
-    assert email_due(ed, date(2026, 12, 15)) is True
-    assert email_due(ed, date(2026, 12, 16)) is False
+    assert ed["policy"]["review_email_until"] == "2026-12-27"   # prolongado a 27/11 por mais um mês
+    assert email_due(ed, date(2026, 12, 27)) is True
+    assert email_due(ed, date(2026, 12, 28)) is False
     ed["policy"]["auto_publish_news"] = True                   # notícias já automáticas: nada para rever
     assert email_due(ed, date(2026, 11, 20)) is False
 

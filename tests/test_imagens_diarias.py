@@ -118,7 +118,7 @@ def test_site_shows_image_with_ai_caption_and_og_image(project):
     cfg = load_config(project)
     build_site(cfg, project / "_site")
     html = next((project / "_site").rglob("energia-eolica-lidera-producao-renovavel*/index.html")).read_text()
-    assert 'class="hero"' in html and "Imagem gerada por inteligência artificial" in html
+    assert 'class="hero"' in html and "<figcaption>" not in html     # 03/12: sem legenda de IA visível
     assert '<meta property="og:image"' in html and "media/20261127-eolica.jpg" in html
 
 

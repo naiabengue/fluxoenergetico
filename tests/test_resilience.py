@@ -1,3 +1,4 @@
+import pytest
 """Falhas reais da primeira execução em produção (17/11/2026): modelo indisponível, recusa da IA e corrida de git."""
 import json
 from pathlib import Path
@@ -10,6 +11,13 @@ from fluxo.config import load_config
 from fluxo.pipeline import run_daily
 from fluxo.store import Store
 from tests.test_pipeline import MONDAY, FakeFetcher, _only
+
+@pytest.fixture(autouse=True)
+def _modo_antigo(project):
+    """Estes testes cobrem a redação automática do diário (policy.daily_suggestions: false)."""
+    from conftest import legacy_daily
+    legacy_daily(project)
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
