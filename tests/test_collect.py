@@ -122,3 +122,30 @@ def test_rss_link_drops_fragment():
             '<pubDate>Thu, 12 Nov 2026 10:00:00 +0000</pubDate></item></channel></rss>')
     items = parse_feed(feed, _src(id="apren", method="rss"), NOW)
     assert items[0].url == "https://www.apren.pt/wp-content/uploads/2026/11/Outubro.pdf"
+
+
+ACER_FEED = """<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>ACER</title>
+<link>https://www.acer.europa.eu/</link>
+<item>
+<title>&lt;a href="/news/hydrogen-electricity-growing-eu-not-fast-enough" hreflang="en"&gt;Hydrogen and electricity growing in the EU, not fast enough&lt;/a&gt;</title>
+<link>https://www.acer.europa.eu/%3Ca%20href%3D%22/news/hydrogen-electricity-growing-eu-not-fast-enough%22%20hreflang%3D%22en%22%3EHydrogen%3C/a%3E</link>
+<description>ACER finds that hydrogen and electricity markets are growing.</description>
+<pubDate>Fri, 11/13/2026 - 10:05</pubDate>
+<dc:creator>&lt;time datetime="2026-11-13T10:05:00+01:00"&gt;Fri, 11/13/2026 - 10:05&lt;/time&gt;</dc:creator>
+</item></channel></rss>"""
+
+
+def test_drupal_feed_with_html_in_title_and_link_and_us_date():
+    """ACER (03/12/2026): título com <a href>, ligação com o mesmo HTML codificado, data «mm/dd/aaaa - hh:mm»."""
+    from datetime import datetime, timezone
+
+    from fluxo.collect.rss import parse_feed
+    from fluxo.models import Source
+
+    src = Source(id="acer", name="ACER", institution="ACER", url="https://www.acer.europa.eu/news-and-events/news",
+                 method="rss")
+    it = parse_feed(ACER_FEED, src, datetime(2026, 12, 3, tzinfo=timezone.utc))[0]
+    assert it.title == "Hydrogen and electricity growing in the EU, not fast enough"
+    assert it.url == "https://www.acer.europa.eu/news/hydrogen-electricity-growing-eu-not-fast-enough"
+    assert it.published.startswith("2026-11-13T10:05") and not it.date_inferred
