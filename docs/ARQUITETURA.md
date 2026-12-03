@@ -6,18 +6,18 @@ Um só fornecedor (GitHub), um só idioma (Python), dados em ficheiros de texto 
 
 | Etapa | Ferramenta | Onde ficam os dados |
 | --- | --- | --- |
-| Agendamento | GitHub Actions (cron) — `.github/workflows/diario.yml` | — |
-| Recolha | `fluxo/collect` (RSS com feedparser; páginas HTML por padrão de URL; deteção de alteração de página) | `data/items/AAAA-MM.jsonl`, `data/state/seen.json` |
+| Agendamento | Relógio externo no Google Apps Script (`apps-script/relogio.gs`, 7 acionadores, hora de Lisboa); no GitHub fica só o cron de reserva do diário (`.github/workflows/diario.yml`) | — |
+| Recolha | `fluxo/collect` (RSS com feedparser — títulos com HTML e datas «mm/dd/aaaa - hh:mm», como os da ACER, são limpos; páginas HTML por padrão de URL; deteção de alteração de página) | `data/items/AAAA-MM.jsonl`, `data/state/seen.json` |
 | Deduplicação | `fluxo/dedup.py` (URL canónico + semelhança de títulos) | `data/state/seen.json`, `data/state/processed.json` |
 | Pontuação | `fluxo/scoring.py` (5 critérios, 100 pontos, bloqueios) | em memória; decisão registada em `processed.json` |
 | Investigação | `fluxo/extract.py` (texto integral da página ou PDF da fonte) | em memória |
 | Redação | Peças de dados: `fluxo/write/data_pieces.py` (regras). Notícias: `fluxo/write/news.py` + `fluxo/llm.py` (Gemini → compatível OpenAI → nenhum) | — |
-| Validação | `fluxo/validate.py` | rejeições em `data/rejected/AAAA-MM.jsonl` |
+| Validação | `fluxo/validate.py`; numa manchete escolhida, recusa corrigível → a IA reescreve só isso até 2 vezes (`fluxo/choose.py`, `news.revise_news`, `validation.max_revisions`) | rejeições em `data/rejected/AAAA-MM.jsonl` |
 | Publicação | `fluxo/publish.py` | `content/articles/AAAA/MM/<slug>.md`, gráficos em `content/media/` |
-| Revisão humana | pull request diário `revisao/AAAA-MM-DD` | ramo do pull request |
+| Revisão humana | um pull request por manchete escolhida, `revisao/escolha-AAAA-MM-DD-K` (até 27/12/2026) | ramo do pull request |
 | Site | `fluxo/site/build.py` + Jinja2 → GitHub Pages (`publicar.yml`) | `_site/` (gerado, não versionado) |
-| Instagram | `fluxo/instagram` (seleção, legenda, imagens IA por tema em `images.py`, carrossel JPEG, API) | `content/instagram/`, `data/state/instagram.json` |
-| Imagem de topo das notícias | `fluxo/pipeline.py` (`_article_image`) com `fluxo/instagram/images.py` | `content/media/AAAAMMDD-<slug>.jpg`, campo `image` do artigo |
+| Instagram | `fluxo/instagram` (legenda, imagens IA por tema em `images.py`, carrossel JPEG, API); `instagram --slug` para a notícia aprovada, `select.recovery_picks` às 9h40, `instagram-skip` para nunca publicar | `content/instagram/`, `data/state/instagram.json` |
+| Imagem de topo das notícias | `python -m fluxo article-image --slug …` (`fluxo/cli.py`) com `fluxo/instagram/images.py`, só depois de aprovar | `content/media/AAAAMMDD-<slug>.jpg`, campo `image` do artigo |
 | Monitorização | `data/runs/AAAA-MM.jsonl`, `docs/ESTADO.md`, `docs/ESTADO-FONTES.md`, avisos (issues) | repositório |
 
 ## Manchetes diárias e escolha (desde 03/12/2026)
@@ -52,7 +52,10 @@ Código: `fluxo/themes.py` (lugares PT/UE), `fluxo/suggest.py` (seleção, tradu
    contador e sem endereço; o último diz «Ligação na bio».
 6. Notícias só de Portugal ou da UE (`policy.require_pt_eu`, 03/12/2026). Os termos de geografia contam no início de
    uma palavra e as siglas («UE», «EU», «REN») só em maiúsculas e como palavra inteira.
-6. No máximo 1 notícia por dia e 6 pedidos de IA por execução (configurável).
+7. Uma notícia por manchete escolhida (pode escolher várias); a reserva das 12:00 só redige se nada foi escolhido. No modo
+   antigo (`policy.daily_suggestions: false`): no máximo 1 notícia por dia e 6 pedidos de IA por execução (configurável).
+8. Escolher duas vezes a mesma manchete não a redige de novo; aprovar X publica X no site e no Instagram e nunca outra;
+   nenhuma imagem é gerada antes de aprovar.
 
 ## Decisões e alternativas
 
