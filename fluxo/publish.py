@@ -58,3 +58,14 @@ def decide(draft: Draft, validation, score_decision: str, editorial: dict[str, A
     if policy.get("auto_publish_news") and score_decision == "candidato":
         return "publicar"
     return "rever"
+
+
+def update_front_matter(path: Path, **fields: Any) -> None:
+    """Altera campos do cabeçalho de um artigo já escrito (ex.: image depois da aprovação), sem mexer no texto."""
+    from .store import split_front_matter
+
+    path = Path(path)
+    meta, body = split_front_matter(path.read_text(encoding="utf-8"))
+    meta.update(fields)
+    fm = yaml.safe_dump(meta, allow_unicode=True, sort_keys=False)
+    path.write_text(f"---\n{fm}---\n\n{body.strip()}\n", encoding="utf-8")
