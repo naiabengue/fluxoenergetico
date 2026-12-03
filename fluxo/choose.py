@@ -18,6 +18,7 @@ from . import suggest
 from .calendar_pt import is_business_day, lisbon_date
 from .config import Config
 from .publish import slugify, write_article
+from .visuals import attach as attach_visual
 from .review import RE_TOKEN, token_hash
 from .scoring import score
 from .sourcetext import source_text
@@ -151,6 +152,11 @@ def draft_choice(cfg: Config, store, fetcher, now: datetime, env: Mapping[str, s
         return out
     review = needs_review(ed, lisbon_date(now))
     draft.ai["review"] = "pr" if review else "auto"
+    # Visual informativo a partir dos valores verificados. Se a especificação não se sustentar, é descartada e a
+    # peça segue sem gráfico: a falta de um visual não inviabiliza a peça, um visual inventado inviabilizaria.
+    avisos = attach_visual(draft, text, drafts_dir)
+    if avisos:
+        out["avisos"] = avisos
     path = write_article(draft, drafts_dir, now)
     out.update(result="rever" if review else "publicar", slug=draft.slug,
                path=str(path.relative_to(drafts_dir)))

@@ -53,6 +53,21 @@ suggestions:
   min_source_chars: 600        # só se sugere o que tem texto da fonte legível (página ou feed oficial)
   max_checks_per_slot: 4       # quantos candidatos se testam por lugar antes de o deixar vazio
   exclude_sources: [eia]       # a EIA continua para os dados do Brent, mas não dá manchetes
+  # Portas de admissibilidade (linha editorial v3, secção 5.4; fluxo/gates.py). Uma proposta que falhe uma porta não
+  # é apresentada: o lugar fica vazio com o código do motivo. «Até seis» é teto, não quota.
+  # Porta 1 — âmbito mundial sem foco em PT/UE («mundial» exige o território no título ou 2 marcas no texto).
+  global_scope_patterns: ['\bmundial', '\bmundo\b', '\bglobal', '\bworldwide\b', '\bworld\b']
+  # Porta 1 — temas secundários: só sobem de prioridade com consequência material descrita.
+  secondary_title_patterns: ['\bwebinar', '\bconferência', '\bconferencia\b', '\bseminário', '\bseminario\b',
+                             '\bworkshop', '\bcolóquio', '\bcoloquio\b', '\bjornadas\b', '\bprémio', '\bpremio\b',
+                             '\bnomea', '\btomada de posse\b', '\bvisita\b', '\baniversário', '\baniversario\b',
+                             '\bcampanha de sensibiliza', '\bassinatura de protocolo\b', '\bcelebra']
+  material_markers: ['aprov', 'decid', 'entra em vigor', 'entrou em vigor', 'publicad', 'portaria', 'decreto',
+                     'deliberação', 'deliberacao', 'em vigor', 'passa a', 'fica obrigad', 'tarifa', 'coima',
+                     'sanção', 'sancao', 'suspend', 'extingu', 'revoga', 'fusão por incorporação', 'adjudic']
+  # Porta 2 — notas metodológicas e explicadores: não identificam um facto novo.
+  explainer_title_patterns: ['^\s*como\s', '^\s*o que (é|e|são|sao)\b', '^\s*porque\b', '^\s*guia\b',
+                             '\bexplicador\b', '\bperguntas e respostas\b']
   # Economia que mexe com a energia (camada B, prioritária) e economia em geral (camada A, só sem B).
   economy_b_keywords: [inflação, inflacao, inflation, ipc, hicp, ihpc, preços no consumidor, preços na produção,
                        consumer prices, producer prices, taxa de juro, taxas de juro, interest rate, câmbio, cambio,
@@ -141,6 +156,14 @@ validation:
   min_key_points: 3
   max_key_points: 5
   forbidden_phrases: [certamente, garantidamente, sem dúvida, vai disparar, explosão de preços, segundo fontes não identificadas, alegadamente]
+  # Secções que uma notícia tem sempre. A terceira secção deixou de ser obrigatória a 03/12/2026: ver abaixo.
+  required_sections: ["O que aconteceu", "Contexto"]
+  # «Porque importa» é opcional. Se existir, tem de atribuir a relevância a quem a sustenta — um cabeçalho
+  # obrigatório obrigava a produzir relevância houvesse ou não evidência (linha editorial, secção 8.3).
+  relevance_heading: "Porque importa"
+  attribution_markers: [segundo, de acordo com, conforme, como indica, como refere, afirma, refere, indica,
+                        considera, estima, aponta, sustenta, defende, nota, adverte, conclui, lê-se, citado,
+                        na proposta, no comunicado, no relatório, no preâmbulo, na portaria, no diploma]
 
 data_pieces:
   gas_storage:

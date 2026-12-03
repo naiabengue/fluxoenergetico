@@ -20,7 +20,7 @@
   {% if a.key_points %}<section class="keypoints" aria-label="Pontos-chave"><h2>Em resumo</h2><ul>{% for k in a.key_points %}<li>{{ k }}</li>{% endfor %}</ul></section>{% endif %}
   {% if a.chart %}<figure class="chart"><img src="{{ prefix }}/{{ a.chart }}" alt="Gráfico: {{ a.title }}" loading="lazy"></figure>{% endif %}
   <div class="prose">{{ a.html|safe }}</div>
-  <section class="sources"><h2>Fontes</h2><ul>{% for s in a.sources %}<li><a href="{{ s.url }}" rel="noopener">{{ s.name }}</a>{% if s.date %}, publicado em {{ s.date|data }}{% endif %}</li>{% endfor %}</ul>
+  <section class="sources"><h2>Fontes</h2><ul>{% for s in a.sources %}<li><a href="{{ s.url }}" rel="noopener">{{ s.name }}</a>{% if s.date %}, publicado em {{ s.date|data }}{% endif %}{% if s.channel %} <span class="muted">(encontrado em {{ s.channel }})</span>{% endif %}</li>{% endfor %}</ul>
   <p class="small">Encontrou um erro? Escreva para {{ site.owner.email }} indicando o endereço desta página.</p></section>
 </article>
 {% endblock %}

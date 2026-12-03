@@ -97,8 +97,41 @@ def visible_text(draft: Draft) -> str:
     return "\n".join([draft.title, draft.lead, draft.body, *draft.key_points])
 
 
+def headings(body: str) -> list[str]:
+    return [ln.strip().lstrip("#").strip() for ln in body.splitlines() if ln.strip().startswith("#")]
+
+
+def section_text(body: str, heading: str) -> str | None:
+    """Texto da secção cujo cabeçalho começa por `heading`; None se a secção não existir."""
+    want = _norm_text(heading)
+    inside, out = False, []
+    for ln in body.splitlines():
+        if ln.strip().startswith("#"):
+            if inside:
+                break
+            inside = bool(want) and _norm_text(ln.lstrip("#")).startswith(want)
+            continue
+        if inside:
+            out.append(ln)
+    return "\n".join(out).strip() if inside else None
+
+
+def _same_period(a: str | None, b: Any) -> bool:
+    """False só quando os dois períodos são conhecidos e diferentes.
+
+    Acompanhar o mesmo indicador num período novo não é repetição (decisão de 03/12/2026). Quando um dos períodos é
+    desconhecido — artigos antigos não o registam — mantém-se a recusa anterior, por prudência."""
+    x, y = _norm_text(a or ""), _norm_text(str(b or ""))
+    return not (x and y and x != y)
+
+
 def _norm_text(text: str) -> str:
     return " ".join(_norm_words(text))
+
+
+def _hits_any(text: str, terms: list[str]) -> bool:
+    norm = _norm_text(text)
+    return any(_norm_text(t) in norm for t in terms if str(t).strip())
 
 
 def _grounded(token: str, source_values: set[float], allowed_years: set[int]) -> bool:
@@ -162,6 +195,18 @@ def validate(draft: Draft, evidence: str, editorial: dict[str, Any], published: 
 
     # 5. Factos com evidência literal na fonte (notícias)
     if draft.kind == "noticia":
+        # 5a. Secções obrigatórias e relevância atribuída (linha editorial, secção 8.3).
+        found = [_norm_text(h) for h in headings(draft.body)]
+        for required in cfg.get("required_sections", []):
+            if not any(h.startswith(_norm_text(required)) for h in found):
+                errors.append(f"falta a secção obrigatória «{required}»")
+        relevance = section_text(draft.body, cfg.get("relevance_heading", "Porque importa"))
+        if relevance:
+            markers = cfg.get("attribution_markers", [])
+            if markers and not _hits_any(relevance, markers):
+                errors.append("relevância sem atribuição: a secção «"
+                              + cfg.get("relevance_heading", "Porque importa")
+                              + "» afirma relevância sem indicar quem a sustenta (retirar a secção ou atribuí-la)")
         if len(draft.facts) < 2:
             errors.append("menos de 2 factos com evidência")
         norm_src = _norm_text(evidence)
@@ -183,7 +228,8 @@ def validate(draft: Draft, evidence: str, editorial: dict[str, Any], published: 
             d = date.fromisoformat(str(art.get("date", ""))[:10])
         except ValueError:
             continue
-        if today - d <= window and similarity(art.get("title", ""), draft.title) >= 0.6:
+        if (today - d <= window and similarity(art.get("title", ""), draft.title) >= 0.6
+                and _same_period(draft.period, art.get("period"))):
             errors.append(f"artigo repetido de \"{art['title']}\" ({d.isoformat()})")
 
     if draft.ai.get("used") and not draft.ai.get("model"):

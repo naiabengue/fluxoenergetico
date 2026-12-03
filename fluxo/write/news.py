@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from typing import Any, Callable, Mapping
+from urllib.parse import urlsplit
 
 import requests
 
@@ -14,8 +15,19 @@ Regras obrigatórias:
 1. Usa APENAS factos que estejam no TEXTO DA FONTE. Não acrescentes números, datas, nomes ou citações que não estejam lá.
 2. Escreve com palavras tuas. Nunca copies mais de 8 palavras seguidas da fonte.
 3. Cada número que escreveres tem de aparecer na fonte com o mesmo valor (podes arredondar a 1 casa decimal).
-4. Distingue factos de interpretação: a secção "Porque importa" pode interpretar, mas sem previsões nem certezas.
-5. Não uses adjetivos sensacionalistas.
+4. Nenhuma afirmação de relevância, causa ou consequência sem fonte que a sustente. A secção "Porque importa para
+   Portugal e a UE" NÃO é obrigatória: só a escreves se a fonte sustentar a afirmação, e então atribui-a
+   expressamente a quem a faz ("segundo…", "de acordo com…", "a ERSE considera…"). Se o resultado, a comparação e o
+   contexto já estiverem explicados, termina sem essa secção. Nunca inventes causas, impactos ou intenções para
+   preencher uma estrutura, e nunca feches com fórmulas do tipo "demonstra o compromisso com a sustentabilidade".
+5. Não uses adjetivos sensacionalistas. O título nasce do facto lido na fonte, nunca do ângulo de uma manchete alheia.
+6. Não troques previsão por observação, anúncio por realização, proposta ou parecer por decisão, nem percentagem por
+   pontos percentuais. Uma proposta não está em vigor; um parecer não é uma decisão.
+7. Quando a fonte dá um valor observado e um valor corrigido do mesmo indicador, apresenta os dois e diz o que a
+   correção cobre. Não atribuas efeitos separadamente a fatores que a fonte corrige em conjunto, nem classifiques o
+   resultado como habitual ou invulgar sem uma série que o sustente.
+8. Não compares indicadores de universos diferentes (produção e consumo; Portugal e Portugal continental; UE e zona
+   euro; mercado regulado e liberalizado; tarifa de acesso e preço final). Não formam série nem variação.
 Responde só com JSON válido."""
 
 PROMPT = """FONTE: {institution} — {source_name}
@@ -31,12 +43,28 @@ TEXTO DA FONTE:
 Produz um JSON com estas chaves:
 - "title": título informativo em português, 40 a 100 caracteres;
 - "lead": uma frase de 20 a 45 palavras com o essencial;
-- "body_markdown": 180 a 450 palavras em Markdown com exatamente estas secções: "## O que aconteceu", "## Contexto", "## Porque importa para Portugal e a UE";
+- "body_markdown": 180 a 450 palavras em Markdown. Secções obrigatórias: "## O que aconteceu" e "## Contexto".
+  Acrescenta "## Porque importa para Portugal e a UE" APENAS se a fonte sustentar essa relevância e se a atribuíres
+  expressamente a quem a afirma; na dúvida, não escrevas essa secção. Para uma decisão regulatória, a secção
+  "## O que aconteceu" diz o que muda, face a quê, para quem e a partir de quando;
 - "key_points": lista de 3 a 5 frases curtas;
 - "category": uma de {categories};
 - "tags": até 5 etiquetas em minúsculas;
 - "facts": 2 a 5 objetos {{"claim": "afirmação do teu texto", "evidence": "excerto LITERAL da fonte, com 6 a 30 palavras, que a prova"}};
 - "event_date": data do acontecimento (AAAA-MM-DD) se a fonte a indicar, senão null;
+- "period": período de referência dos dados ou da decisão, como a fonte o escreve ("novembro de 2026", "janeiro a
+  novembro de 2026", "3.º trimestre de 2026", "2024"); null se a fonte não indicar nenhum. Não é a data de divulgação;
+- "data_status": estatuto do que escreves — "observado", "provisório", "estimativa", "revisto", "definitivo",
+  "previsão", "cenário", "meta" ou null se não se aplicar;
+- "visual": especificação do visual que ajuda a compreender a informação, ou null se os dados não o permitirem.
+  {{"tipo": "composicao"|"comparacao"|"cartao"|"antes_depois"|"cronologia", "pergunta": "a que responde",
+  "unidade": "%", "universo": "a que se refere", "periodo": "período dos dados", "fonte": "entidade",
+  "ressalva": "limite essencial", "valores": [{{"rotulo": "...", "valor": 66}}]}}.
+  "composicao" quando as parcelas somam um total; "comparacao" para comparar universos comparáveis; "cartao" para
+  poucos valores confirmados; "antes_depois" e "cronologia" quando o que muda é uma regra — nesses dois usa
+  "cabecalho" e "linhas" (listas de texto) em vez de "valores". TODOS os valores têm de estar no TEXTO DA FONTE com
+  o mesmo valor. Nunca inventes um valor, um ponto em falta ou uma série para completar um gráfico: se os dados não
+  chegarem, devolve null. Uma decisão sem série estatística pede "antes_depois" ou "cronologia", nunca um gráfico;
 - "suitable": false se a fonte não tiver informação suficiente para um artigo rigoroso, senão true;
 - "reason": se "suitable" for false, uma frase curta a explicar porquê; senão null."""
 
@@ -45,6 +73,25 @@ def source_label(source: Source) -> str:
     if source.name.lower().startswith(source.institution.lower()):
         return source.name
     return f"{source.institution} — {source.name}"
+
+
+def _registrable(url: str) -> str:
+    """Domínio comparável de um endereço ("www.apren.pt/noticias" → "apren.pt")."""
+    host = (urlsplit(url).hostname or "").lower().removeprefix("www.")
+    parts = host.split(".")
+    return ".".join(parts[-2:]) if len(parts) >= 2 else host
+
+
+def document_label(source: Source, url: str) -> tuple[str, str | None]:
+    """(rótulo do documento consultado, canal de descoberta).
+
+    O rótulo identifica o documento que foi efetivamente lido. Vários feeds oficiais reencaminham para peças de
+    imprensa: nesse caso o rótulo nomeia o sítio da ligação e a instituição fica como canal de descoberta, em vez de
+    aparecer como origem de um artigo que não é dela (linha editorial, secção 6)."""
+    site, document = _registrable(source.url), _registrable(url)
+    if not document or site == document:
+        return source_label(source), None
+    return document, source_label(source)
 
 
 class Refused(Exception):
@@ -66,16 +113,22 @@ def draft_news(item: dict[str, Any], source: Source, source_text: str, editorial
     missing = [k for k in required if k not in data]
     if missing:
         raise Refused("resposta da IA incompleta (faltam: " + ", ".join(missing) + ")")
+    label, channel = document_label(source, item["url"])
+    entry = {"name": label, "url": item["url"], "date": (item.get("published") or "")[:10]}
+    if channel:
+        entry["channel"] = channel
     return Draft(kind="noticia", title=str(data["title"]).strip(), lead=str(data["lead"]).strip(),
                  body=str(data["body_markdown"]).strip(), category=str(data["category"]).strip(),
                  key_points=[str(k).strip() for k in data["key_points"]][:5],
                  tags=[str(t).strip().lower() for t in data.get("tags", [])][:5],
-                 sources=[{"name": source_label(source), "url": item["url"],
-                           "date": (item.get("published") or "")[:10]}],
+                 sources=[entry],
                  facts=[{"claim": str(f.get("claim", "")), "evidence": str(f.get("evidence", ""))}
                         for f in data["facts"] if isinstance(f, dict)],
                  ai={"used": True, "provider": data["_provider"], "model": data["_model"], "reviewed": False},
-                 event_date=data.get("event_date") or None)
+                 event_date=data.get("event_date") or None,
+                 visual=data.get("visual") if isinstance(data.get("visual"), dict) else None,
+                 period=(str(data.get("period")).strip() or None) if data.get("period") else None,
+                 data_status=(str(data.get("data_status")).strip() or None) if data.get("data_status") else None)
 
 
 REVISE_PROMPT = """O teu rascunho para o Fluxo Energético foi recusado pela verificação automática. Corrige SÓ o que

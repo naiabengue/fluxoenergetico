@@ -98,7 +98,9 @@ def _build_carousel(cfg, a, out_dir: Path, model: str | None = None) -> tuple[li
 
     ig = cfg.editorial["instagram"]
     base = public_base(cfg.site)
-    chart = cfg.root / "content" / a["chart"] if a.get("type") == "dados" and a.get("chart") else None
+    # Desde 03/12/2026 também as notícias podem ter um gráfico construído a partir de valores verificados
+    # (fluxo/visuals.py), e não só as peças de dados: se existe, entra no carrossel.
+    chart = cfg.root / "content" / a["chart"] if a.get("chart") else None
     chart = chart if chart and chart.is_file() else None
     n_points = len(carousel_points(a, ig.get("max_slides", 7), chart=chart is not None))
     cover = None
