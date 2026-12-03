@@ -93,22 +93,5 @@
    "52136a8a9591c55773fec674f6ccb976cb9473fbd76d128bf28456774b7ff70a"
   ]
  },
- "chosen": {
-  "1": {
-   "at": "2026-12-03T11:50:17.185414+00:00",
-   "status": "recusada",
-   "pr": null,
-   "title": "Governo retira autonomia ao Centro de Formação para a Transição Energética",
-   "item_id": "f6b184db7a6648aa",
-   "slug": null
-  },
-  "5": {
-   "at": "2026-12-03T11:52:35.889182+00:00",
-   "status": "recusada",
-   "pr": null,
-   "title": "PIB português cresceu 2,4% em termos homólogos no terceiro trimestre de 2026",
-   "item_id": "0163595e914fff8c",
-   "slug": null
-  }
- }
+ "chosen": {}
 }

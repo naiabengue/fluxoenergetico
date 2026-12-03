@@ -353,3 +353,79 @@ def test_email_summary_is_cut_at_a_word():
     assert suggest.short("a " * 10) == ("a " * 10).strip()
     cut = suggest.short("palavra " * 60, 50)
     assert cut.endswith("…") and len(cut) <= 51 and cut[:-1].split()[-1] == "palavra"
+
+
+# ── Reescrever quando a verificação recusa (03/12/2026: 2 escolhas recusadas por frases copiadas) ─────────────
+
+COPIED = ("A ERSE refere que a evolução resulta sobretudo do aumento dos custos de aquisição de gás natural "
+          "nos mercados grossistas.")
+
+
+def _llm_sequence(*bodies_with_copy):
+    """post falso: devolve, por ordem, rascunhos com (True) ou sem (False) a frase copiada da fonte."""
+    import json as _json
+
+    calls = []
+    good = _valid_llm_post("x").json()["candidates"][0]["content"]["parts"][0]["text"]
+
+    def post(url, headers=None, json=None, timeout=None):
+        i = min(len(calls), len(bodies_with_copy) - 1)
+        calls.append(json)
+        data = _json.loads(good)
+        if bodies_with_copy[i]:
+            data["body_markdown"] = data["body_markdown"].replace("A ERSE explica a subida com o custo de compra de "
+                                                                  "gás nos mercados grossistas.", COPIED)
+
+        class R:
+            status_code = 200
+
+            def json(self):
+                return {"candidates": [{"content": {"parts": [{"text": _json.dumps(data, ensure_ascii=False)}]}}]}
+        return R()
+    return post, calls
+
+
+def test_copied_passages_are_merged_and_ordered():
+    from fluxo.validate import copied_passages
+
+    src = "um dois tres quatro cinco seis sete oito nove dez onze doze treze catorze"
+    text = "Inicio: um dois tres quatro cinco seis sete oito nove dez onze doze treze. Fim."
+    assert copied_passages(text, src, 12) == ["um dois tres quatro cinco seis sete oito nove dez onze doze treze"]
+    assert copied_passages("nada em comum aqui", src, 12) == []
+
+
+def test_refused_for_copied_text_is_rewritten_and_goes_to_review(project, tmp_path):
+    cfg, store, sug, _ = _erse_sug(project)
+    from conftest import FIXTURES
+    f = Fetcher({ERSE_PR: (FIXTURES / "erse_tarifas.html").read_text()})
+    post, calls = _llm_sequence(True, False)                   # 1.º rascunho copia; a revisão corrige
+    out = draft_choice(cfg, store, f, NOW, {"GEMINI_API_KEY": "k"}, sug, 1, tmp_path / "d", post=post)
+    assert out["result"] == "rever" and out["revisions"] == 1 and len(calls) == 2
+    prompt = calls[1]["contents"][0]["parts"][0]["text"]
+    assert "TRECHOS COPIADOS" in prompt and "custos de aquisicao de gas natural" in prompt
+    assert COPIED not in (tmp_path / "d" / out["path"]).read_text()
+
+
+def test_rewrite_gives_up_after_two_attempts(project, tmp_path):
+    cfg, store, sug, _ = _erse_sug(project)
+    from conftest import FIXTURES
+    f = Fetcher({ERSE_PR: (FIXTURES / "erse_tarifas.html").read_text()})
+    post, calls = _llm_sequence(True, True, True)
+    out = draft_choice(cfg, store, f, NOW, {"GEMINI_API_KEY": "k"}, sug, 1, tmp_path / "d", post=post)
+    assert out["result"] == "recusada" and out["revisions"] == 2 and len(calls) == 3
+    assert out["errors"][0].startswith("excerto copiado")
+
+
+def test_unfixable_refusal_is_not_rewritten(project, tmp_path):
+    from fluxo.publish import write_article
+    from test_site import _news
+
+    cfg, store, sug, _ = _erse_sug(project)
+    write_article(_news(title="Tarifas reguladas de gás natural sobem 6,4% desde outubro", review="pr"), project,
+                  NOW.replace(day=1))                          # o mesmo título já publicado há 3 dias
+    from conftest import FIXTURES
+    f = Fetcher({ERSE_PR: (FIXTURES / "erse_tarifas.html").read_text()})
+    post, calls = _llm_sequence(False)
+    out = draft_choice(cfg, store, f, NOW, {"GEMINI_API_KEY": "k"}, sug, 1, tmp_path / "d", post=post)
+    assert out["result"] == "recusada" and out["revisions"] == 0 and len(calls) == 1
+    assert any(e.startswith("artigo repetido") for e in out["errors"])

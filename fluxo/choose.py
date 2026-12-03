@@ -22,9 +22,13 @@ from .review import RE_TOKEN, token_hash
 from .scoring import score
 from .sourcetext import source_text
 from .themes import classify
-from .validate import validate
+from .validate import copied_passages, validate, visible_text
 from .write.news import Refused as DraftRefused
-from .write.news import draft_news
+from .write.news import draft_news, revise_news
+
+# Erros que a IA consegue corrigir reescrevendo o rascunho (os outros — artigo repetido, sem fonte — não).
+FIXABLE = ("excerto copiado", "números sem correspondência", "expressão não permitida", "título com", "corpo com",
+           "pontos-chave", "evidência não encontrada", "menos de 2 factos", "falta o lead")
 
 RE_DAY = re.compile(r"^\d{4}-\d\d-\d\d$")
 
@@ -125,8 +129,23 @@ def draft_choice(cfg: Config, store, fetcher, now: datetime, env: Mapping[str, s
     th = classify(item, src, ed)
     draft.score = score(item, src, ed, now, theme=th).total
     draft.slug = slugify(draft.title)
-    v = validate(draft, text, ed, store.published_articles(), today=now.date())
+    published = store.published_articles()
+    v = validate(draft, text, ed, published, today=now.date())
+    # Uma escolha não tem «candidato seguinte»: se a verificação recusar por algo que se corrige (sobretudo frases
+    # copiadas da fonte), a IA reescreve só isso, até validation.max_revisions vezes (03/12/2026).
+    revisions = 0
+    while not v.ok and revisions < int(ed["validation"].get("max_revisions", 2)) \
+            and all(e.startswith(FIXABLE) for e in v.errors):
+        revisions += 1
+        copied = copied_passages(visible_text(draft), text, int(ed["validation"]["max_copied_words"]))
+        fixed = revise_news(draft, text, list(v.errors), copied, ed, env=env, post=post)
+        if fixed is None:
+            break
+        draft = fixed
+        draft.slug = slugify(draft.title)
+        v = validate(draft, text, ed, published, today=now.date())
     out["title"] = draft.title
+    out["revisions"] = revisions
     if not v.ok:
         out.update(result="recusada", errors=list(v.errors))
         return out

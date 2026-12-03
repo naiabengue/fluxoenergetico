@@ -71,6 +71,32 @@ def _shingles(words: list[str], n: int) -> set[tuple[str, ...]]:
     return {tuple(words[i:i + n]) for i in range(max(0, len(words) - n + 1))}
 
 
+def copied_passages(text: str, evidence: str, n: int) -> list[str]:
+    """Trechos de `text` (minúsculas, sem acentos) que repetem ≥ n palavras seguidas da fonte, já juntos quando se
+    sobrepõem, pela ordem em que aparecem. Servem para pedir à IA que reescreva só essas frases."""
+    words = _norm_words(text)
+    src = _shingles(_norm_words(evidence), n)
+    hit = [False] * len(words)
+    for i in range(max(0, len(words) - n + 1)):
+        if tuple(words[i:i + n]) in src:
+            for j in range(i, i + n):
+                hit[j] = True
+    out, cur = [], []
+    for w, h in zip(words, hit):
+        if h:
+            cur.append(w)
+        elif cur:
+            out.append(" ".join(cur))
+            cur = []
+    if cur:
+        out.append(" ".join(cur))
+    return out
+
+
+def visible_text(draft: Draft) -> str:
+    return "\n".join([draft.title, draft.lead, draft.body, *draft.key_points])
+
+
 def _norm_text(text: str) -> str:
     return " ".join(_norm_words(text))
 
@@ -112,7 +138,7 @@ def validate(draft: Draft, evidence: str, editorial: dict[str, Any], published: 
     if len(evidence.strip()) < 200:
         errors.append("texto da fonte insuficiente para verificar o artigo")
 
-    visible = "\n".join([draft.title, draft.lead, draft.body, *draft.key_points])
+    visible = visible_text(draft)
 
     # 3. Todos os números têm de existir na fonte
     source_values = number_values(evidence, lang="any")
