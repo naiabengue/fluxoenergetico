@@ -118,10 +118,10 @@
           dizer(alvo, r.msg, !r.ok);
           if (r.ok && acao !== 'rejeitar') alvo.appendChild(el('a', { href: SITE }, ' Abrir o site'));
           if (!r.ok) bloquear(false);
-        } else if (n < 60) setTimeout(function () { acompanhar(alvo, acao, desde, n + 1); }, 5000);
-        else dizer(alvo, 'Ainda a correr. Confirma daqui a pouco no site.');
+        } else if (n < 180) setTimeout(function () { acompanhar(alvo, acao, desde, n + 1); }, 5000);
+        else dizer(alvo, 'Ainda a correr (imagens e Instagram). Confirma daqui a pouco no site.');
       })
-      .catch(function () { if (n < 60) setTimeout(function () { acompanhar(alvo, acao, desde, n + 1); }, 5000); });
+      .catch(function () { if (n < 180) setTimeout(function () { acompanhar(alvo, acao, desde, n + 1); }, 5000); });
   }
   function decidir(acao, alvo, edicao) {
     bloquear(true);

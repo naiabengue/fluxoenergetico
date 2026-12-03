@@ -1,7 +1,9 @@
 # Aprovar, modificar ou rejeitar uma notícia a partir do email (página /aprovar/ do site → Google Apps Script).
 # A página lança este workflow com o número do pedido e o código do email; o código é confirmado contra o hash
-# guardado no pedido antes de qualquer alteração. Aprovar = squash merge + publicar o site. Modificar = gravar no
-# ramo do pedido o título, a entrada, os pontos-chave e o texto alterados na página, e depois aprovar.
+# guardado no pedido antes de qualquer alteração. Modificar = gravar no ramo do pedido o título, a entrada, os
+# pontos-chave e o texto alterados na página, e depois aprovar.
+# Aprovar (desde 03/12/2026): squash merge → imagem do tema → site → carrossel dessa notícia → Instagram
+# (instagram.yml com os slugs aprovados). As imagens só se geram depois de aprovar.
 # O merge feito com o token do workflow não lança «Publicar site» sozinho (regra do GitHub), por isso é chamado aqui.
 name: Aprovar notícia
 run-name: "${{ inputs.acao }} #${{ inputs.pr }}"    # a página de aprovação procura a execução por este nome
@@ -26,6 +28,9 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
+  pages: write
+  id-token: write
 # Sem grupo de concorrência: aprovar vários pedidos seguidos não pode cancelar os que estão à espera.
 jobs:
   decidir:
@@ -33,6 +38,7 @@ jobs:
     timeout-minutes: 10
     outputs:
       merged: ${{ steps.decisao.outputs.merged }}
+      slugs: ${{ steps.decisao.outputs.slugs }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -51,8 +57,13 @@ jobs:
   publicar:
     needs: decidir
     if: needs.decidir.outputs.merged == 'true'
-    uses: ./.github/workflows/publicar.yml
+    uses: ./.github/workflows/instagram.yml
+    with:
+      slugs: ${{ needs.decidir.outputs.slugs }}
+      publicar_site: true
+    secrets: inherit
     permissions:
-      contents: read
+      contents: write
+      issues: write
       pages: write
       id-token: write

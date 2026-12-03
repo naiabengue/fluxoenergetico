@@ -137,6 +137,8 @@ def build_site(cfg: Config, out: Path) -> dict[str, Any]:
     page("privacy.html", "privacidade/index.html", canonical=f"{base}/privacidade/")
     # Página de aprovação do email de revisão (fora do sitemap e com noindex).
     page("aprovar.html", "aprovar/index.html", policy=policy, canonical=f"{base}/aprovar/")
+    # Página «Escolher» do email das manchetes (03/12/2026), também fora do sitemap e com noindex.
+    page("escolher.html", "escolher/index.html", policy=policy, canonical=f"{base}/escolher/")
     page("404.html", "404.html", canonical=base + "/")
 
     # Pesquisa, RSS, sitemap, robots

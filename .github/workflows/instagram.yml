@@ -1,7 +1,11 @@
-# Prepara o carrossel do melhor artigo ainda não publicado no Instagram; publica pela API se estiver ativa.
+# Imagem do tema, site e carrossel do Instagram das notícias acabadas de aprovar/publicar (03/12/2026).
+#  - Chamado por «Aprovar notícia» (depois do merge) e por «Redigir escolhida» (depois de 27/12, quando a escolha
+#    publica logo), com os slugs dessas notícias: gera a imagem de topo, publica o site, prepara e publica o
+#    carrossel dessa notícia e de mais nenhuma.
+#  - Lançado às 09:40 (±15 min) pelo Google Apps Script, sem slugs: recuperação. Publica, do mais antigo para o mais
+#    recente, os artigos já no site nos últimos dias que ainda não têm carrossel (peças de dados; carrosséis que
+#    falharam por quota). Nunca escolhe uma notícia por pontuação nem uma que não foi aprovada/escolhida.
 name: Instagram
-# Lançado às 09:40 (±15 min) todos os dias pelo Google Apps Script em naiabengue@gmail.com (docs/MANUAL.md, 1.5.2).
-# Os dias com carrossel decidem-se em config/editorial.yaml (instagram.weekdays; com só dias úteis, salta feriados).
 on:
   workflow_dispatch:
     inputs:
@@ -9,19 +13,39 @@ on:
         description: "Preparar mesmo num dia fora de instagram.weekdays (ou feriado)"
         type: boolean
         default: false
+      slugs:
+        description: "Artigos (separados por vírgulas); vazio = recuperação"
+        required: false
+        default: ""
+      publicar_site:
+        description: "Publicar o site mesmo sem carrossel novo"
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      slugs:
+        type: string
+        default: ""
+      publicar_site:
+        type: boolean
+        default: false
 permissions:
   contents: write
   issues: write
-concurrency:
-  group: pipeline
-  cancel-in-progress: false
+  pages: write
+  id-token: write
+# Sem grupo de concorrência comum: duas aprovações seguidas não se podem cancelar uma à outra (o GitHub só guarda
+# uma execução pendente por grupo). Os envios para main tentam várias vezes, com rebase.
 jobs:
   preparar:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       ready: ${{ steps.prep.outputs.ready }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -29,25 +53,35 @@ jobs:
       - run: pip install -r requirements.txt
       - id: prep
         env:
-          # Opcional: imagens IA consoante o tema (Cloudflare Workers AI, plano gratuito). Sem estes segredos,
-          # diapositivos tipográficos. A IA de texto escreve as cenas e verifica cada imagem.
+          # Imagens IA consoante o tema (Cloudflare Workers AI, plano gratuito). A IA de texto escreve as cenas e
+          # verifica cada imagem. Sem estes segredos: sem imagem de topo e diapositivos tipográficos.
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
+          SLUGS: ${{ inputs.slugs }}
         run: |
-          python -m fluxo instagram ${{ inputs.forcar && '--force' || '' }} | tee out.txt
+          if [ -n "$SLUGS" ]; then
+            python -m fluxo article-image --slug "$SLUGS" || echo "::warning::Imagem de topo não gerada"
+            python -m fluxo instagram --slug "$SLUGS" | tee out.txt
+          else
+            python -m fluxo instagram ${{ inputs.forcar && '--force' || '' }} | tee out.txt
+          fi
           if grep -q "Carrossel preparado" out.txt; then echo "ready=true" >> "$GITHUB_OUTPUT"; fi
       - name: Guardar imagens
         run: |
           git config user.name "fluxo-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/instagram data/state
-          git diff --cached --quiet || git commit -m "instagram: $(date -u +%F)"
-          git pull --rebase --autostash origin main
-          git push
+          git add content data/state
+          git diff --cached --quiet && exit 0
+          git commit -m "instagram: $(date -u +%F)${{ inputs.slugs && format(' ({0})', inputs.slugs) || '' }}"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            echo "::warning::Envio para main falhou (tentativa $i de 5)"; [ "$i" -lt 5 ] && sleep $((i * 15))
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         if: steps.prep.outputs.ready == 'true'
         with:
@@ -55,14 +89,15 @@ jobs:
           path: content/instagram
   publicar-site:
     needs: preparar
-    if: needs.preparar.outputs.ready == 'true'
+    if: ${{ !cancelled() && needs.preparar.result != 'skipped' && (needs.preparar.outputs.ready == 'true' || inputs.publicar_site) }}
     uses: ./.github/workflows/publicar.yml
     permissions:
       contents: read
       pages: write
       id-token: write
   publicar-instagram:
-    needs: publicar-site
+    needs: [preparar, publicar-site]
+    if: needs.preparar.outputs.ready == 'true' && needs.publicar-site.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -83,9 +118,13 @@ jobs:
           git config user.name "fluxo-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/state
-          git diff --cached --quiet || git commit -m "instagram publicado: $(date -u +%F)"
-          git pull --rebase --autostash origin main
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -m "instagram publicado: $(date -u +%F)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            echo "::warning::Envio para main falhou (tentativa $i de 5)"; [ "$i" -lt 5 ] && sleep $((i * 15))
+          done
+          exit 1
       - name: Pedir publicação manual quando a API não está ativa
         env:
           GH_TOKEN: ${{ github.token }}

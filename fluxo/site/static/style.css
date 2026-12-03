@@ -55,6 +55,7 @@ main.wrap { padding-top: 1.75rem; padding-bottom: 3rem; }
 .article-lead { font-size: 1.2rem; line-height: 1.5; color: var(--ink); max-width: var(--measure); margin: 0 0 1.25rem; }
 .notice { font-size: .9rem; padding: .7rem .9rem; margin: 0 0 1.25rem; border-radius: 4px; max-width: var(--measure); }
 .ai-note { color: var(--muted); }
+.notice-ai { background: var(--amber-soft); border-left: 3px solid var(--amber); }   /* páginas internas (aprovar, escolher) */
 .notice-data { background: var(--panel); border-left: 3px solid var(--link); }
 .keypoints { background: var(--panel); border-left: 3px solid var(--amber); padding: .9rem 1.1rem .4rem; margin: 0 0 1.75rem; max-width: var(--measure); }
 .keypoints h2 { font: 600 1rem/1.3 var(--sans); color: var(--ink); margin: 0 0 .4rem; }

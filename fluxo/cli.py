@@ -539,18 +539,24 @@ def cmd_notify_suggestions(args) -> int:
         if not is_business_day(today) and not args.test:
             print("Sem manchetes nem notícias por validar (fim de semana ou feriado): sem email.")
             return 0
-        subject, body = notify.no_suggestions_email(today)
-        notify.send_email(subject, body, os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"], to)
-        print(f"Email enviado: {subject}")
-        return 0
-    subject, text, html = notify.suggestions_email(sug, today, links, prs, review_links, articles,
-                                                   _warn_until(ed, today))
+        subject, text = notify.no_suggestions_email(today)
+        html = None
+    else:
+        subject, text, html = notify.suggestions_email(sug, today, links, prs, review_links, articles,
+                                                       _warn_until(ed, today))
     if args.test:
         subject = "[teste] " + subject
-    notify.send_email(subject, text, os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"], to, html=html)
     if not args.test or not sug.get("emailed_at"):
         sug["emailed_at"] = _now().isoformat()
     suggest.save(cfg.root, sug)
+    if args.out:     # o workflow grava primeiro as manchetes (com os hashes das ligações) e só depois envia
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(json.dumps({"subject": subject, "text": text, "html": html}, ensure_ascii=False),
+                                  encoding="utf-8")
+        print(f"Email preparado: {subject} | {len(links)} manchete(s) para escolher"
+              + (f", {len(prs)} pedido(s) por validar" if prs else ""))
+        return 0
+    notify.send_email(subject, text, os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"], to, html=html)
     print(f"Email enviado para {len(to)} endereço(s): {subject} | {len(links)} manchete(s) para escolher"
           + (f", {len(prs)} pedido(s) por validar" if prs else ""))
     return 0
@@ -710,6 +716,7 @@ def main(argv: list[str] | None = None) -> int:
     ai.add_argument("--slug", required=True, help="artigos, separados por vírgulas")
     ns = add("notify-suggestions", cmd_notify_suggestions, "email das 8h30 com as manchetes do dia")
     ns.add_argument("--test", action="store_true", help="enviar mesmo que o email de hoje já tenha saído")
+    ns.add_argument("--out", default="", help="preparar o email neste ficheiro em vez de o enviar (send-email)")
     ch = add("choose", cmd_choose, "redigir a manchete escolhida (código em CHOICE_TOKEN) ou a da reserva")
     ch.add_argument("--day", default="")
     ch.add_argument("--n", default="0")
