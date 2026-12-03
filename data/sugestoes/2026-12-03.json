@@ -85,13 +85,24 @@
   ],
   "5": [
    "aa08ddb809be4df756921697f89ecf2a3e1e939332baf4141d60deb4bf5b6d45",
-   "3a77433d5467abd31a47b68925fd6dc5051a22d578d85c90832ed2ae815c2936"
+   "3a77433d5467abd31a47b68925fd6dc5051a22d578d85c90832ed2ae815c2936",
+   "7da5b68002d5091447e6c09b8095a628c101cb2c3e338b92a6280bc6dd7c3aeb"
   ],
   "6": [
    "a7acae147d47a23823f9182fa583661e3836207ccd27e59420f60f51959d41e9",
    "4a41ac29f5dea484e8ee4540b88e9ea77bbf9443c83b65356273d82e8cef2023",
-   "52136a8a9591c55773fec674f6ccb976cb9473fbd76d128bf28456774b7ff70a"
+   "52136a8a9591c55773fec674f6ccb976cb9473fbd76d128bf28456774b7ff70a",
+   "20504b22ad3e22b523e2fb0cc9f9b17bbe2571877cde507c60fa11bdbed40f75"
   ]
  },
- "chosen": {}
+ "chosen": {
+  "1": {
+   "at": "2026-12-03T12:01:34.989564+00:00",
+   "status": "rever",
+   "pr": 29,
+   "title": "Governo retira autonomia ao Centro de Formação para a Transição Energética",
+   "item_id": "f6b184db7a6648aa",
+   "slug": "governo-retira-autonomia-ao-centro-de-formacao-para-a-transicao-energetica"
+  }
+ }
 }
