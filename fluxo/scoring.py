@@ -80,7 +80,9 @@ def energy_terms(editorial: dict[str, Any]) -> list[str]:
     return terms
 
 
-def score(item: Item, source: Source, editorial: dict[str, Any], now: datetime) -> Score:
+def score(item: Item, source: Source, editorial: dict[str, Any], now: datetime, theme=None) -> Score:
+    """theme (themes.Theme): com um tema de economia, a parte «energia» passa a medir a ligação à economia da
+    energia (camada B = peso total; A = um terço) e não há bloqueio «sem relação com energia»."""
     sc = editorial["scoring"]
     w = sc["weights"]
     text = _norm(f"{item.title} {item.summary}")
@@ -97,6 +99,9 @@ def score(item: Item, source: Source, editorial: dict[str, Any], now: datetime) 
     category, _ = categorise(text, editorial)
     hits = _hits(text, energy_terms(editorial))
     energia = w["energia"] if hits >= 2 else (w["energia"] * 2 / 3 if hits == 1 else 0)
+    economy = theme is not None and getattr(theme, "subject", "") == "economia"
+    if economy:
+        energia = w["energia"] if theme.layer == "B" else round(w["energia"] / 3)
 
     credibilidade = min(source.tier, w["credibilidade"])
 
@@ -122,9 +127,9 @@ def score(item: Item, source: Source, editorial: dict[str, Any], now: datetime) 
     parts = {"energia": energia, "credibilidade": credibilidade, "novidade": novidade,
              "geografia": geografia, "verificabilidade": verificabilidade}
     total = sum(parts.values())
-    if category and category not in editorial.get("core_categories", []):
+    if category and category not in editorial.get("core_categories", []) and not economy:
         total -= editorial.get("non_core_penalty", 0)
-    if hits == 0:
+    if hits == 0 and not economy:
         blocked.append("sem relação com energia")
 
     th = sc["thresholds"]

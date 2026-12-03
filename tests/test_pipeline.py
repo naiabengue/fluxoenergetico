@@ -1,3 +1,4 @@
+import pytest
 import json
 from datetime import datetime, timezone
 
@@ -7,6 +8,13 @@ from fluxo.config import load_config
 from fluxo.http import Response
 from fluxo.pipeline import run_daily
 from fluxo.store import Store
+
+@pytest.fixture(autouse=True)
+def _modo_antigo(project):
+    """Estes testes cobrem a redação automática do diário (policy.daily_suggestions: false)."""
+    from conftest import legacy_daily
+    legacy_daily(project)
+
 
 MONDAY = datetime(2026, 11, 16, 6, 23, tzinfo=timezone.utc)
 ERSE_PR = "https://www.erse.pt/comunicacao/comunicados/tarifas-gas-natural-2026-2027/"

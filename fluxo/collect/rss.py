@@ -33,3 +33,18 @@ def parse_feed(text: str, source: Source, now: datetime) -> list[Item]:
                           collected_at=now.isoformat(), summary=_clean(e.get("summary", "")),
                           date_inferred=published is None))
     return items
+
+
+def feed_entry_text(feed_xml: str, url: str) -> str:
+    """Texto completo (limpo, sem corte) da entrada do feed cujo endereço canónico é `url`; "" se não houver.
+    Serve de texto da fonte quando a página do artigo não abre mas o feed oficial traz o artigo inteiro."""
+    from ..dedup import canonical_url
+
+    want = canonical_url(url)
+    for e in feedparser.parse(feed_xml).entries:
+        if canonical_url(e.get("link", "").split("#")[0]) != want:
+            continue
+        parts = [c.get("value", "") for c in e.get("content", []) or []] or [e.get("summary", "")]
+        best = max(parts, key=len) if parts else ""
+        return re.sub(r"\s+", " ", BeautifulSoup(best, "html.parser").get_text(" ", strip=True)).strip()
+    return ""

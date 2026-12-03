@@ -1,3 +1,4 @@
+import pytest
 """Recuperação automática: se o pedido de revisão não abrir, a notícia do dia volta a ficar livre para a
 tentativa seguinte, e o email das 8h30 avisa quando um dia útil está sem notícia."""
 import datetime as dt
@@ -9,6 +10,13 @@ from fluxo.notify import no_news_alert
 from fluxo.pipeline import run_daily
 from fluxo.store import Store
 from tests.test_pipeline import MONDAY, FakeFetcher, _only, _valid_llm_post
+
+@pytest.fixture(autouse=True)
+def _modo_antigo(project):
+    """Estes testes cobrem a redação automática do diário (policy.daily_suggestions: false)."""
+    from conftest import legacy_daily
+    legacy_daily(project)
+
 
 ENV = {"GITHUB_REPOSITORY": "o/r", "GITHUB_TOKEN": "t", "SMTP_USER": "a@gmail.com",
        "SMTP_PASSWORD": "p", "REVIEW_EMAIL_TO": "b@exemplo.pt"}
