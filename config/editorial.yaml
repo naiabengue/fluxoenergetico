@@ -61,13 +61,19 @@ suggestions:
   secondary_title_patterns: ['\bwebinar', '\bconferência', '\bconferencia\b', '\bseminário', '\bseminario\b',
                              '\bworkshop', '\bcolóquio', '\bcoloquio\b', '\bjornadas\b', '\bprémio', '\bpremio\b',
                              '\bnomea', '\btomada de posse\b', '\bvisita\b', '\baniversário', '\baniversario\b',
-                             '\bcampanha de sensibiliza', '\bassinatura de protocolo\b', '\bcelebra']
+                             '\bcampanha de sensibiliza', '\bassinatura de protocolo\b', '\bcelebra',
+                             '\bdiscursa', '\bdiscurso', '\bintervenção de\b', '\bdiscute', '\bdiscutem',
+                             '\bdiscusses\b', '\bspeech\b', '\bremarks by\b', '\bentrevista a\b']
   material_markers: ['aprov', 'decid', 'entra em vigor', 'entrou em vigor', 'publicad', 'portaria', 'decreto',
                      'deliberação', 'deliberacao', 'em vigor', 'passa a', 'fica obrigad', 'tarifa', 'coima',
                      'sanção', 'sancao', 'suspend', 'extingu', 'revoga', 'fusão por incorporação', 'adjudic']
   # Porta 2 — notas metodológicas e explicadores: não identificam um facto novo.
   explainer_title_patterns: ['^\s*como\s', '^\s*o que (é|e|são|sao)\b', '^\s*porque\b', '^\s*guia\b',
                              '\bexplicador\b', '\bperguntas e respostas\b']
+  # Camada A (economia geral) não preenche lugares nas manchetes: a ligação à energia tem de estar no conteúdo e na
+  # evidência, não acrescentada no fim (decisão do proprietário, 03/12/2026). Uma secção autónoma de economia geral,
+  # como existia no BEE, seria uma decisão editorial distinta.
+  economy_a_fills_slots: false
   # Economia que mexe com a energia (camada B, prioritária) e economia em geral (camada A, só sem B).
   economy_b_keywords: [inflação, inflacao, inflation, ipc, hicp, ihpc, preços no consumidor, preços na produção,
                        consumer prices, producer prices, taxa de juro, taxas de juro, interest rate, câmbio, cambio,
