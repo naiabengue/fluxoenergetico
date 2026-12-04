@@ -120,17 +120,29 @@
  ],
  "hashes": {
   "3": [
-   "4643179585faa436ba7bbd293a7cfa0bfceb9b6189a37f25e585d3b6a53b8414"
+   "4643179585faa436ba7bbd293a7cfa0bfceb9b6189a37f25e585d3b6a53b8414",
+   "0cba795b5536ece26ac208abc4c775558ac32f384ce9ab855accacf1a05e0910"
   ],
   "4": [
    "7d5fa58b497db2eadabed84489e3be77ef34056456b22ca793160969270577f9"
   ],
   "5": [
-   "895d9fd99bcba08ec1704ac200737c6596cb6db4dfb03693a8a3cc5b7b415885"
+   "895d9fd99bcba08ec1704ac200737c6596cb6db4dfb03693a8a3cc5b7b415885",
+   "ca0a33291fea9c524667a2ecc8ba7e713ec645af19349fe0200386f33b099036"
   ],
   "6": [
-   "340fbdcc2c92f25ffb5c2b8d46b06f3bbde3a7194f5b2c9dee71ff9e7df81581"
+   "340fbdcc2c92f25ffb5c2b8d46b06f3bbde3a7194f5b2c9dee71ff9e7df81581",
+   "03ae6002de0996723f092f4f65e6b7e5398b42d112a015a8fd2f1fa2c3198835"
   ]
  },
- "chosen": {}
+ "chosen": {
+  "4": {
+   "at": "2026-12-04T09:30:53.861979+00:00",
+   "status": "rever",
+   "pr": 33,
+   "title": "União Europeia adere ao Pacto de Antália para eficiência energética em edifícios",
+   "item_id": "29cfce8a4a089591",
+   "slug": "uniao-europeia-adere-ao-pacto-de-antalia-para-eficiencia-energetica-em-edificios"
+  }
+ }
 }
