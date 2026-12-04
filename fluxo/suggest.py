@@ -84,7 +84,7 @@ def ranked_candidates(cfg: Config, store, now: datetime,
         sc = score(it, src, ed, now, theme=th)
         if sc.blocked:
             continue
-        verdict = admissible(it, src, ed)
+        verdict = admissible(it, src, ed, theme=th)
         if not verdict.ok:
             if refused is not None:
                 refused.setdefault(th.key, []).append(

@@ -56,7 +56,7 @@ def geo_focus(item: Item, source: Source, editorial: dict[str, Any]) -> bool:
 
 
 def admissible(item: Item, source: Source, editorial: dict[str, Any],
-               text_chars: int | None = None) -> Verdict:
+               text_chars: int | None = None, theme: Any = None) -> Verdict:
     """Verdicto de admissibilidade. `text_chars` só é verificado quando já foi medido."""
     sug = editorial.get("suggestions", {})
     title, raw = item.title, f"{item.title} {item.summary}"
@@ -71,6 +71,12 @@ def admissible(item: Item, source: Source, editorial: dict[str, Any],
             and not _matches(raw, sug.get("material_markers", [])):
         codes.append("FORA-ÂMBITO")
         reasons.append("tema secundário (evento, nota institucional ou reorganização) sem consequência material descrita")
+
+    # Economia geral (camada A) não preenche lugares: a ligação à energia tem de estar no conteúdo e na evidência,
+    # e um item da camada A é, por construção, um item sem termos de energia (decisão do proprietário, 03/12/2026).
+    if theme is not None and getattr(theme, "layer", None) == "A" and sug.get("economy_a_fills_slots") is False:
+        codes.append("FORA-ÂMBITO")
+        reasons.append("economia geral sem mecanismo energético documentado")
 
     if _matches(title, sug.get("explainer_title_patterns", [])):
         codes.append("SEM-NOVIDADE")

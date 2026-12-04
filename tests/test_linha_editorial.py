@@ -246,3 +246,43 @@ def test_regulatory_change_uses_a_table_not_a_chart(tmp_path):
             "linhas": [["Entidade formadora", "CTE", "CINEL"], ["Diploma em vigor", "163/2023", "466/2026/1"]]}
     assert problems(spec, "texto sem números") == []
     assert render(spec, tmp_path / "t.png").exists()
+
+
+# ---------------------------------------------------------------- economia geral e discursos (04/12/2026)
+
+from fluxo.themes import Theme                       # noqa: E402
+
+A = Theme("economia", "ue", "A")
+B = Theme("economia", "pt", "B")
+
+
+def test_general_economy_does_not_fill_a_slot(project):
+    """Decisão de 03/12: a camada A não preenche lugares; a ligação à energia tem de estar na evidência."""
+    it = _item("Decisions taken by the Governing Council of the ECB", "Monetary policy decisions.", INTL)
+    v = admissible(it, INTL, _ed(project), theme=A)
+    assert not v.ok and v.determinant == "FORA-ÂMBITO", v
+    assert "economia geral" in v.reason
+
+
+def test_energy_linked_economy_still_enters(project):
+    it = _item("Preços na produção industrial sobem impulsionados pela energia",
+               "Índice de preços na produção industrial.", PT)
+    assert admissible(it, PT, _ed(project), theme=B).ok
+
+
+def test_theme_is_optional_for_the_gates(project):
+    """Sem tema, a porta da camada A não se aplica (compatibilidade)."""
+    assert admissible(_item("Balanço mensal de renováveis"), PT, _ed(project)).ok
+
+
+def test_speeches_and_discussions_are_secondary(project):
+    for titulo in ("Commissioner Jørgensen discusses solar energy and hydrogen",
+                   "Discurso do presidente da ERSE sobre o mercado ibérico"):
+        v = admissible(_item(titulo, source=PT), PT, _ed(project))
+        assert not v.ok and v.determinant == "FORA-ÂMBITO", (titulo, v)
+
+
+def test_a_decision_announced_in_a_speech_still_enters(project):
+    v = admissible(_item("Comissária discute e aprova o regulamento que entra em vigor em janeiro",
+                         "A Comissão aprovou o regulamento.", PT), PT, _ed(project))
+    assert v.ok, v
