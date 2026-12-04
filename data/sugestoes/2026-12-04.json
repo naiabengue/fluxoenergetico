@@ -1,0 +1,136 @@
+{
+ "date": "2026-12-04",
+ "built_at": "2026-12-04T08:26:58.338118+00:00",
+ "emailed_at": "2026-12-04T08:27:19.592657+00:00",
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (595 caracteres)",
+   "recusado": {
+    "title": "Produção Industrial diminuiu 2,9%",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-CANDIDATO",
+   "motivo": "sem candidato elegível nos últimos dias"
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "6be1ab521ea9d27d",
+   "source_id": "ce-energia",
+   "source_name": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "url": "https://energy.ec.europa.eu/news/commissioner-jorgensen-discusses-solar-energy-hydrogen-and-homelessness-belgian-authorities-and-2026-12-02_en",
+   "title": "Commissioner Jørgensen discusses solar energy, hydrogen and homelessness with Belgian authorities and stakeholders",
+   "title_pt": "O comissário Jørgensen debate energia solar, hidrogénio e sem-abrigo com as autoridades e partes interessadas belgas",
+   "summary": "Tomorrow, Commissioner for Energy and Housing Dan Jørgensen will carry out his country visit to Belgium to exchange on how to make energy and housing more affordable with federal, regional and local authorities and stakeholders.",
+   "summary_pt": "Amanhã, o comissário da Energia e Habitação, Dan Jørgensen, visita a Bélgica para debater como tornar a energia e a habitação mais acessíveis.",
+   "published": "2026-12-01T23:00:00+00:00",
+   "lang": "en",
+   "score": 90,
+   "layer": null,
+   "text_chars": 1807,
+   "estado": "pronta",
+   "canal_descoberta": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "documento": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "entidade": "Comissão Europeia (DG Energia)"
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "29cfce8a4a089591",
+   "source_id": "ce-energia",
+   "source_name": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "url": "https://energy.ec.europa.eu/news/eu-backs-global-compact-cut-energy-bills-and-emissions-buildings-2026-11-20_en",
+   "title": "EU backs global compact to cut energy bills and emissions from buildings",
+   "title_pt": "UE apoia pacto global para reduzir faturas energéticas e emissões dos edifícios",
+   "summary": "Today, the European Union has endorsed the Antalya Compact for Energy Efficient Buildings, an initiative to reduce buildings’ energy intensity - energy consumed per m² - by at least 25% by 2035.",
+   "summary_pt": "A UE endossou o Pacto de Antalya para Edifícios Eficientes, visando reduzir a intensidade energética em pelo menos 25% até 2035.",
+   "published": "2026-11-19T23:00:00+00:00",
+   "lang": "en",
+   "score": 75,
+   "layer": null,
+   "text_chars": 2255,
+   "estado": "pronta",
+   "canal_descoberta": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "documento": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "entidade": "Comissão Europeia (DG Energia)"
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": false,
+   "item_id": "d11f06d5759e4b86",
+   "source_id": "ine-destaques",
+   "source_name": "Instituto Nacional de Estatística — INE — Destaques",
+   "url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=770299984&DESTAQUESmodo=2&xlang=pt",
+   "title": "Indicador de confiança dos Consumidores aumenta e indicador de clima económico estabiliza",
+   "title_pt": "Indicador de confiança dos Consumidores aumenta e indicador de clima económico estabiliza",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-11-27T09:30:00+00:00",
+   "lang": "pt",
+   "score": 68,
+   "layer": "A",
+   "text_chars": 18633,
+   "estado": "pronta",
+   "canal_descoberta": "Instituto Nacional de Estatística — INE — Destaques",
+   "documento": "Instituto Nacional de Estatística — INE — Destaques",
+   "entidade": "Instituto Nacional de Estatística"
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": false,
+   "item_id": "d7910a53402b785b",
+   "source_id": "ecb-press",
+   "source_name": "Banco Central Europeu — BCE — comunicados, discursos e entrevistas",
+   "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261127~13ecadc0f2.en.html",
+   "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+   "title_pt": "Decisões tomadas pelo Conselho do Banco Central Europeu (para além das decisões sobre taxas de juro)",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-11-27T14:00:00+00:00",
+   "lang": "en",
+   "score": 83,
+   "layer": "B",
+   "text_chars": 7884,
+   "estado": "pronta",
+   "canal_descoberta": "Banco Central Europeu — BCE — comunicados, discursos e entrevistas",
+   "documento": "Banco Central Europeu — BCE — comunicados, discursos e entrevistas",
+   "entidade": "Banco Central Europeu"
+  }
+ ],
+ "hashes": {
+  "3": [
+   "4643179585faa436ba7bbd293a7cfa0bfceb9b6189a37f25e585d3b6a53b8414"
+  ],
+  "4": [
+   "7d5fa58b497db2eadabed84489e3be77ef34056456b22ca793160969270577f9"
+  ],
+  "5": [
+   "895d9fd99bcba08ec1704ac200737c6596cb6db4dfb03693a8a3cc5b7b415885"
+  ],
+  "6": [
+   "340fbdcc2c92f25ffb5c2b8d46b06f3bbde3a7194f5b2c9dee71ff9e7df81581"
+  ]
+ },
+ "chosen": {}
+}
