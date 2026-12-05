@@ -1,0 +1,136 @@
+{
+ "date": "2026-12-05",
+ "built_at": "2026-12-05T08:27:00.285028+00:00",
+ "emailed_at": "2026-12-05T08:27:20.479934+00:00",
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (595 caracteres)",
+   "recusado": {
+    "title": "Produção Industrial diminuiu 2,9%",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-CANDIDATO",
+   "motivo": "sem candidato elegível nos últimos dias"
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "53b296bd56dc3f49",
+   "source_id": "eurostat-se",
+   "source_name": "Eurostat — Statistics Explained (novos e atualizados)",
+   "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Final_energy_consumption_in_transport_-_detailed_statistics",
+   "title": "Final energy consumption in transport - detailed statistics",
+   "title_pt": "Consumo final de energia nos transportes - estatísticas detalhadas",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-04T12:00:00+00:00",
+   "lang": "en",
+   "score": 85,
+   "layer": null,
+   "text_chars": 20000,
+   "estado": "pronta",
+   "canal_descoberta": "Eurostat — Statistics Explained (novos e atualizados)",
+   "documento": "Eurostat — Statistics Explained (novos e atualizados)",
+   "entidade": "Eurostat"
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "b910545c7b5e1a25",
+   "source_id": "ce-energia",
+   "source_name": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "url": "https://www.acer.europa.eu/news/eu-spending-electricity-support-measures-reaches-eur12-billion-2025-reliance-grows",
+   "title": "EU spending on electricity support measures reached €12 billion, as reliance grows",
+   "title_pt": "Gastos da UE em apoios à eletricidade atingiram 12 mil milhões de euros, com aumento da dependência",
+   "summary": "Secure electricity supply is key for European citizens and economy. As EU countries increasingly rely on support measures, cooperation and coordination between Member States on these measures is needed to deliver security of supply at the most affordable cost for consumers.",
+   "summary_pt": "O fornecimento seguro de eletricidade é fundamental. Com a crescente dependência de apoios, é necessária cooperação para garantir segurança a baixo custo.",
+   "published": "2026-11-18T23:00:00+00:00",
+   "lang": "en",
+   "score": 75,
+   "layer": null,
+   "text_chars": 3218,
+   "estado": "pronta",
+   "canal_descoberta": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "documento": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "entidade": "Comissão Europeia (DG Energia)"
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": false,
+   "item_id": "0163595e914fff8c",
+   "source_id": "ine-destaques",
+   "source_name": "Instituto Nacional de Estatística — INE — Destaques",
+   "url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=770364786&DESTAQUESmodo=2&xlang=pt",
+   "title": "Produto Interno Bruto em volume cresceu 2,4% em termos homólogos e 0,3% em cadeia",
+   "title_pt": "Produto Interno Bruto em volume cresceu 2,4% em termos homólogos e 0,3% em cadeia",
+   "summary": "O Produto Interno Bruto (PIB), em volume, registou uma variação homóloga de 2,4% no 3º trimestre de 2026, taxa inferior em 0,2 pontos percentuais (p.p.) à observada no trimestre precedente. O contributo positivo da procura interna para a variação homóloga do PIB diminuiu, passando de 4,1 p.p. no 2º…",
+   "summary_pt": "O Produto Interno Bruto (PIB), em volume, registou uma variação homóloga de 2,4% no 3º trimestre de 2026, taxa inferior em 0,2 pontos percentuais (p.p.) à observada no trimestre precedente. O contributo positivo da…",
+   "published": "2026-11-30T11:00:00+00:00",
+   "lang": "pt",
+   "score": 88,
+   "layer": "B",
+   "text_chars": 17621,
+   "estado": "pronta",
+   "canal_descoberta": "Instituto Nacional de Estatística — INE — Destaques",
+   "documento": "Instituto Nacional de Estatística — INE — Destaques",
+   "entidade": "Instituto Nacional de Estatística"
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": false,
+   "item_id": "d7910a53402b785b",
+   "source_id": "ecb-press",
+   "source_name": "Banco Central Europeu — BCE — comunicados, discursos e entrevistas",
+   "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261127~13ecadc0f2.en.html",
+   "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+   "title_pt": "Decisões adotadas pelo Conselho do BCE (além das decisões relativas às taxas de juro)",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-11-27T14:00:00+00:00",
+   "lang": "en",
+   "score": 75,
+   "layer": "B",
+   "text_chars": 7884,
+   "estado": "pronta",
+   "canal_descoberta": "Banco Central Europeu — BCE — comunicados, discursos e entrevistas",
+   "documento": "Banco Central Europeu — BCE — comunicados, discursos e entrevistas",
+   "entidade": "Banco Central Europeu"
+  }
+ ],
+ "hashes": {
+  "3": [
+   "f90bbaca40d04e2404c4a50b3ce5dfbdb5c5abf584d236f70889abbc374482fc"
+  ],
+  "4": [
+   "dffcec6c1bf61528dc9827ea7a254f630dbf5933ba97029797624f25f8232e8a"
+  ],
+  "5": [
+   "970c77fa21483594af0568e89cef44ccfbc050dfaf0bf1f1552832845e6218bc"
+  ],
+  "6": [
+   "c72f6b0f0eb88c82b3932bd9d4301a1ccd188e4ab3e1c1ea7b5bd7087001d2de"
+  ]
+ },
+ "chosen": {}
+}
