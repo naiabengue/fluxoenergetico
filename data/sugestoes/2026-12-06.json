@@ -1,0 +1,136 @@
+{
+ "date": "2026-12-06",
+ "built_at": "2026-12-06T08:26:58.881499+00:00",
+ "emailed_at": "2026-12-06T08:27:20.726604+00:00",
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (595 caracteres)",
+   "recusado": {
+    "title": "Produção Industrial diminuiu 2,9%",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-CANDIDATO",
+   "motivo": "sem candidato elegível nos últimos dias"
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "f9403a09b39eeede",
+   "source_id": "ce-energia",
+   "source_name": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "url": "https://energy.ec.europa.eu/news/co-legislators-agree-targeted-amendment-methane-regulation-ensure-supply-security-amid-energy-crisis-2026-11-19_en",
+   "title": "Co-legislators agree on a targeted amendment to Methane Regulation to ensure supply security amid energy crisis",
+   "title_pt": "Co-legisladores alcançam acordo sobre alteração direcionada ao Regulamento do Metano para garantir a segurança de abastecimento",
+   "summary": "This morning, the European Parliament and Council reached a provisional agreement on the amendment to the EU Methane Regulation to postpone by 2 years the application of certain requirements for natural gas, crude oil and coal importers and EU operators.",
+   "summary_pt": "O Parlamento Europeu e o Conselho alcançaram um acordo provisório para adiar por 2 anos certos requisitos para importadores e operadores da UE.",
+   "published": "2026-11-18T23:00:00+00:00",
+   "lang": "en",
+   "score": 75,
+   "layer": null,
+   "text_chars": 1658,
+   "estado": "pronta",
+   "canal_descoberta": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "documento": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "entidade": "Comissão Europeia (DG Energia)"
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "97b9ad711dbf8da0",
+   "source_id": "ce-energia",
+   "source_name": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "url": "https://cinea.ec.europa.eu/news-events/news/greek-dodecanese-islands-will-be-connected-mainland-grid-thanks-eur2289-million-eu-grant-2026-11-16_en",
+   "title": "The Greek Dodecanese islands will be connected to the mainland grid thanks to a €228.9 million EU grant",
+   "title_pt": "Ilhas gregas do Dodecaneso serão ligadas à rede continental graças a um subsídio da UE de 228,9 milhões de euros",
+   "summary": "The EU is supporting an ambitious energy infrastructure project in Greece that will link its Dodecanese islands to the mainland electricity grid.",
+   "summary_pt": "A UE apoia um projeto de infraestruturas energéticas na Grécia que ligará as ilhas do Dodecaneso à rede elétrica continental.",
+   "published": "2026-11-16T23:00:00+00:00",
+   "lang": "en",
+   "score": 75,
+   "layer": null,
+   "text_chars": 4832,
+   "estado": "pronta",
+   "canal_descoberta": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "documento": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "entidade": "Comissão Europeia (DG Energia)"
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": false,
+   "item_id": "0163595e914fff8c",
+   "source_id": "ine-destaques",
+   "source_name": "Instituto Nacional de Estatística — INE — Destaques",
+   "url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=770364786&DESTAQUESmodo=2&xlang=pt",
+   "title": "Produto Interno Bruto em volume cresceu 2,4% em termos homólogos e 0,3% em cadeia",
+   "title_pt": "Produto Interno Bruto em volume cresceu 2,4% em termos homólogos e 0,3% em cadeia",
+   "summary": "O Produto Interno Bruto (PIB), em volume, registou uma variação homóloga de 2,4% no 3º trimestre de 2026, taxa inferior em 0,2 pontos percentuais (p.p.) à observada no trimestre precedente. O contributo positivo da procura interna para a variação homóloga do PIB diminuiu, passando de 4,1 p.p. no 2º…",
+   "summary_pt": "O Produto Interno Bruto (PIB), em volume, registou uma variação homóloga de 2,4% no 3º trimestre de 2026, taxa inferior em 0,2 pontos percentuais (p.p.) à observada no trimestre precedente. O contributo positivo da…",
+   "published": "2026-11-30T11:00:00+00:00",
+   "lang": "pt",
+   "score": 88,
+   "layer": "B",
+   "text_chars": 17621,
+   "estado": "pronta",
+   "canal_descoberta": "Instituto Nacional de Estatística — INE — Destaques",
+   "documento": "Instituto Nacional de Estatística — INE — Destaques",
+   "entidade": "Instituto Nacional de Estatística"
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": false,
+   "item_id": "d7910a53402b785b",
+   "source_id": "ecb-press",
+   "source_name": "Banco Central Europeu — BCE — comunicados, discursos e entrevistas",
+   "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261127~13ecadc0f2.en.html",
+   "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+   "title_pt": "Decisões tomadas pelo Conselho do BCE (para além das decisões sobre taxas de juro)",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-11-27T14:00:00+00:00",
+   "lang": "en",
+   "score": 75,
+   "layer": "B",
+   "text_chars": 7884,
+   "estado": "pronta",
+   "canal_descoberta": "Banco Central Europeu — BCE — comunicados, discursos e entrevistas",
+   "documento": "Banco Central Europeu — BCE — comunicados, discursos e entrevistas",
+   "entidade": "Banco Central Europeu"
+  }
+ ],
+ "hashes": {
+  "3": [
+   "88866196a790683c4ea7a9cea52c1c2905c32323c018fc4bce75c16ffd5505cb"
+  ],
+  "4": [
+   "e9fda357d2909d63d22c65db2a3a3e8aac985d8d69cec82465387c8f26c71f26"
+  ],
+  "5": [
+   "f7e600b81646e41655e70bbe3f09c476676e2908887b04b66ea559b34b60212a"
+  ],
+  "6": [
+   "0fbc97c88b54fdc0a6b3b77e368f32b6e45faf9c4fc0f503475c40bc5ede89c1"
+  ]
+ },
+ "chosen": {}
+}
