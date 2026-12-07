@@ -2,7 +2,7 @@
 
 Publicação digital sobre energia em Portugal e na União Europeia. Este repositório contém tudo o que é preciso: o código, as 41 fontes, os dados recolhidos, os artigos e o site. A operação é automática e custa **0 €** (só o domínio, já existente, tem custo próprio).
 
-Endereço: https://naiabengue.com/fluxoenergetico/news/ · Instagram: @fluxoenergetico.pt · Responsável: Pedro Camilo Ramos.
+Endereço: https://naiabengue.com/fluxoenergetico/news/ · Instagram: @fluxoenergetico.pt · Edição e responsabilidade: Naiabengue.
 
 ## Como funciona
 

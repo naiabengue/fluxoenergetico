@@ -10,13 +10,21 @@ base_url: https://naiabengue.com/fluxoenergetico/news
 # Domínio próprio deste repositório. Fica vazio: o domínio é herdado do site de utilizador (sem ficheiro CNAME aqui).
 domain: ""
 instagram: fluxoenergetico.pt
-# Identificação do responsável (DL 7/2004, art. 10.º).
-owner:
-  name: "Pedro Camilo Ramos"
-  email: "pedrocamiloramos@gmail.com"
-  address: "Lisboa"
+# Identificação da entidade responsável pela publicação (DL 7/2004, art. 10.º).
+# Decisão de 07/12: o site identifica a entidade e o contacto, e mais nada. Firma, NIPC e sede ficam
+# deliberadamente de fora — o número disponível está na gama de pessoa singular e a morada é pessoal, e
+# publicá-los contrariaria o objetivo desta fase. Sabendo-se que a identificação pode, por isso, ficar
+# aquém do art. 10.º: é uma escolha informada, não um esquecimento.
+# Se vier a existir sociedade com NIPC próprio, preencher os campos abaixo e listá-los em `required`.
+# NÃO INVENTAR: só entram aqui valores confirmados por documento.
+publisher:
+  name: "Naiabengue"
+  legal_name: ""
+  nipc: ""
+  address: ""
+  required: []
 # Nota de independência mostrada no rodapé e na página «Sobre».
-disclaimer: "Site pessoal de Pedro Camilo Ramos. As opiniões e análises são do autor e não representam a entidade empregadora nem qualquer outra instituição."
+disclaimer: "Publicação independente. As opiniões e análises não representam a entidade empregadora de quem nela colabora nem qualquer outra instituição."
 # Contacto apresentado ao público. Separado de `owner` (identificação): o canal mostrado ao leitor é
 # institucional, não pessoal. A cópia interna dos emails de revisão (policy.review_email_cc) não é pública
 # e não se mexe aqui.
