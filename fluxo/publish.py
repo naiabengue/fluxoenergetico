@@ -32,6 +32,12 @@ def front_matter(draft: Draft, when: datetime) -> dict[str, Any]:
         "event_date": draft.event_date,
         "period": draft.period,            # período dos dados: distingue nova divulgação de repetição
         "data_status": draft.data_status,   # observado | provisório | estimativa | previsão | …
+        "change": draft.change,             # o que torna a peça nova
+        "comparison": draft.comparison,
+        "not_concluded": draft.not_concluded,
+        "difference": draft.difference,
+        "open_question": draft.open_question,
+        "visual_pendente": draft.visual_pending or None,
         "ai": draft.ai,
         "score": draft.score,
         "chart": draft.chart,

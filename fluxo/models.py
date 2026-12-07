@@ -75,6 +75,14 @@ class Draft:
                                   # uma nova divulgação da mesma série de uma repetição do mesmo facto
     data_status: str | None = None  # observado | provisório | estimativa | revisto | definitivo | previsão |
                                     # cenário | meta — nunca intercambiáveis (linha editorial, secção 7)
+    # Ficha da proposta, parte que só se conhece depois de ler o documento (linha editorial, secção 11).
+    change: str | None = None          # novo período | revisão de dados | nova fase | desenvolvimento posterior
+    comparison: str | None = None      # a comparação que muda a interpretação
+    not_concluded: str | None = None   # o que a evidência não permite concluir
+    difference: str | None = None      # diferença face ao que já foi publicado
+    open_question: str | None = None   # o que fica em aberto, para a agenda de acompanhamento
+    visual_pending: bool = False       # a peça pedia um visual de dados que não foi possível construir: não é
+                                       # «pronta para os dois canais» (linha editorial, secção 10)
     chart: str | None = None      # caminho relativo de um gráfico gerado
     visual: dict[str, Any] | None = None   # especificação do visual informativo (fluxo/visuals.py): valores
                                            # verificados, unidade, universo, período e fonte — nunca uma imagem

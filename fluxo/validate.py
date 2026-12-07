@@ -134,6 +134,29 @@ def _hits_any(text: str, terms: list[str]) -> bool:
     return any(_norm_text(t) in norm for t in terms if str(t).strip())
 
 
+def _as_date(value: Any) -> date | None:
+    try:
+        return date.fromisoformat(str(value)[:10])
+    except (TypeError, ValueError):
+        return None
+
+
+MONTHS = ("janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro "
+          "trimestre semestre").split()
+
+
+def _period_tokens(period: str) -> list[str]:
+    """Meses, trimestres e anos de um período, para confirmar que a fonte o refere."""
+    words = _norm_words(period)
+    return [w for w in words if w in MONTHS or (w.isdigit() and len(w) == 4)]
+
+
+def _pp_values(text: str) -> set[str]:
+    """Valores expressos em pontos percentuais: não são percentagens e não se trocam."""
+    pattern = r"(\d+(?:[.,]\d+)?)\s*(?:pontos?\s+percentuais?|p\.?\s?p\.?)"
+    return {m.group(1).replace(".", ",") for m in re.finditer(pattern, text, flags=re.IGNORECASE)}
+
+
 def _grounded(token: str, source_values: set[float], allowed_years: set[int]) -> bool:
     vals = _interpret(token, "pt")
     if not vals:
@@ -220,6 +243,42 @@ def validate(draft: Draft, evidence: str, editorial: dict[str, Any], published: 
     for phrase in cfg.get("forbidden_phrases", []):
         if phrase.lower() in low:
             errors.append(f"expressão não permitida: {phrase}")
+
+    # 6b. Significado: período, estatuto do dado, unidade, universo e geografia (linha editorial, secção 8.4).
+    if draft.kind == "noticia":
+        texto = visible_text(draft)
+        if draft.period:
+            falta = [w for w in _period_tokens(draft.period) if w not in _norm_text(evidence)]
+            if falta:
+                errors.append(f"período «{draft.period}» não corresponde à fonte (sem {', '.join(falta)})")
+        status = _norm_text(draft.data_status or "")
+        hedged = [_norm_text(s) for s in cfg.get("status_requiring_hedge", [])]
+        if status and status in hedged and not _hits_any(texto, cfg.get("hedge_markers", [])):
+            errors.append(f"estatuto «{draft.data_status}» sem marca no texto: uma previsão, meta ou estimativa "
+                          "tem de ser escrita como tal")
+        if status == "observado" and _hits_any(texto, cfg.get("forecast_markers", [])):
+            errors.append("estatuto «observado» num texto que apresenta previsão, meta ou cenário")
+        soltos = sorted(_pp_values(texto) - _pp_values(evidence))
+        if soltos:
+            errors.append("pontos percentuais sem correspondência na fonte: " + ", ".join(soltos))
+        for frase in cfg.get("universe_phrases", []):
+            if _norm_text(frase) in _norm_text(texto) and _norm_text(frase) not in _norm_text(evidence):
+                errors.append(f"universo «{frase}» não aparece na fonte: não trocar produção por consumo, "
+                              "continente por país, nem mercado regulado por liberalizado")
+        geo = editorial.get("geo", {})
+        termos = [*geo.get("pt_keywords", []), *geo.get("eu_keywords", []),
+                  *geo.get("pt_acronyms", []), *geo.get("eu_acronyms", [])]
+        if cfg.get("geo_required") and termos and not _hits_any(texto, termos):
+            errors.append("sem referência a Portugal, à União Europeia ou à Europa no texto")
+        # A antiguidade de um ato não demonstra ausência de novidade, mas exige o desenvolvimento identificado.
+        janela = int(cfg.get("development_window_days", 0) or 0)
+        acontecimento = _as_date(draft.event_date)
+        if janela and acontecimento and (today - acontecimento).days > janela:
+            esperado = _norm_text("desenvolvimento posterior a um ato anterior")
+            if _norm_text(draft.change or "") != esperado:
+                errors.append(f"o acontecimento é de {draft.event_date}, há "
+                              f"{(today - acontecimento).days} dias: identifica o desenvolvimento posterior que o "
+                              "torna notícia, ou propõe a peça como contexto")
 
     # 7. Repetição de artigo recente
     window = timedelta(days=editorial["scoring"].get("duplicate_window_days", 30))

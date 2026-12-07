@@ -73,7 +73,7 @@ def _valid_llm_post(url, **kw):
                "category": "eletricidade-gas", "tags": ["gás natural", "tarifas"],
                "facts": [{"claim": "6,4%", "evidence": "a variação média das tarifas de venda a clientes finais é de 6,4%"},
                          {"claim": "30 mil", "evidence": "Cerca de 30 mil clientes permanecem no mercado regulado"}],
-               "event_date": "2026-10-01", "period": "ano gás 2026-2027", "data_status": "definitivo",
+               "event_date": None, "period": "ano gás 2026-2027", "data_status": "definitivo",
                "suitable": True}
 
     class R:

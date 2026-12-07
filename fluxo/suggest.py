@@ -21,6 +21,7 @@ import requests
 
 from .calendar_pt import lisbon_date
 from .config import Config
+from . import agenda
 from .dedup import cluster
 from .gates import admissible
 from .llm import generate_json
@@ -168,7 +169,13 @@ def build_suggestions(cfg: Config, store, fetcher, now: datetime,
         # Lugar vazio: o motivo é o do candidato mais forte que foi recusado, ou «sem candidato».
         reason = thin or next(iter(sorted(refused.get(theme, []), key=lambda r: -(r.get("score") or 0))), None)
         entries.append(_entry(n, theme, chosen, chars if chosen else 0, reason))
+
+    # Gatilhos cuja data chegou: assuntos com data marcada entram no email como «agenda com data», em vez de
+    # dependerem de alguém se lembrar (linha editorial, secção 4.4).
+    vencidos = [{**g, "estado": "agenda com data"} for g in agenda.due(store, lisbon_date(now))]
+
     return {"date": lisbon_date(now).isoformat(), "built_at": now.isoformat(), "emailed_at": None,
+            "agenda": vencidos,
             "slots": entries, "hashes": {}, "chosen": {}}
 
 

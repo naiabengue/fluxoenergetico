@@ -188,6 +188,18 @@ def suggestion_blocks(sug: dict[str, Any], links: dict[int, str], only_available
     """Um bloco por manchete: tema, título em português (e o original), fonte, data, resumo e «Escolher»."""
     chosen = sug.get("chosen") or {}
     out = []
+    for g in sug.get("agenda", []):
+        # Assunto com data marcada que chegou hoje: lembra, não escolhe.
+        nota = escape(g.get("nota") or "")
+        out.append(f'<tr><td style="padding:12px 24px;font:14px {SANS};color:{INK};'
+                   f'border-left:3px solid {MUTED}">'
+                   f'<span style="font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:{MUTED}">'
+                   f'Na agenda hoje · {escape(str(g.get("dispara_em", "")))}</span><br>'
+                   f'<b>{escape(g.get("assunto", ""))}</b>'
+                   + (f'<br><span style="color:{MUTED}">{nota}</span>' if nota else "")
+                   + (f'<br><span style="font-size:12px;color:{MUTED}">{escape(g.get("fonte", ""))}</span>'
+                      if g.get("fonte") else "")
+                   + '</td></tr>')
     for s in sug.get("slots", []):
         if only_available and (s.get("empty") or str(s["n"]) in chosen):
             continue
@@ -228,6 +240,12 @@ def suggestion_blocks(sug: dict[str, Any], links: dict[int, str], only_available
 def suggestion_text(sug: dict[str, Any], links: dict[int, str], only_available: bool = False) -> list[str]:
     chosen = sug.get("chosen") or {}
     lines = []
+    for g in sug.get("agenda", []):
+        lines.append(f"Na agenda hoje ({g.get('dispara_em', '')}): {g.get('assunto', '')}")
+        for campo in ("nota", "fonte"):
+            if g.get(campo):
+                lines.append(f"   {g[campo]}")
+        lines.append("")
     for s in sug.get("slots", []):
         if only_available and (s.get("empty") or str(s["n"]) in chosen):
             continue

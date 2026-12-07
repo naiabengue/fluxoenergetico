@@ -167,6 +167,18 @@ validation:
   # «Porque importa» é opcional. Se existir, tem de atribuir a relevância a quem a sustenta — um cabeçalho
   # obrigatório obrigava a produzir relevância houvesse ou não evidência (linha editorial, secção 8.3).
   relevance_heading: "Porque importa"
+  # Verificações de significado (linha editorial, secção 8.4). O número estar na fonte não torna a frase correta:
+  # tem de pertencer ao mesmo indicador, período, unidade e universo.
+  geo_required: true
+  development_window_days: 14   # ato mais antigo do que isto exige o desenvolvimento posterior identificado
+  status_requiring_hedge: [previsão, previsao, cenário, cenario, meta, estimativa]
+  hedge_markers: [prevê, preve, previsão, previsao, estima, estimativa, cenário, cenario, meta, metas,
+                  projeta, projeção, projecao, poderá, podera, deverá, devera, perspetiva, aponta para]
+  forecast_markers: [prevê que, preve que, estima que, projeta que, deverá atingir, devera atingir,
+                     meta de, cenário de, cenario de]
+  universe_phrases: ["do consumo", "da produção", "do total produzido", "Portugal continental", "zona euro",
+                     "mercado regulado", "mercado liberalizado", "tarifa de acesso", "preço final",
+                     "sem impostos", "capacidade instalada"]
   attribution_markers: [segundo, de acordo com, conforme, como indica, como refere, afirma, refere, indica,
                         considera, estima, aponta, sustenta, defende, nota, adverte, conclui, lê-se, citado,
                         na proposta, no comunicado, no relatório, no preâmbulo, na portaria, no diploma]
