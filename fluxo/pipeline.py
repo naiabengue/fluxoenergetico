@@ -16,6 +16,7 @@ from .datasets.ecb import fetch_usd
 from .datasets.eia import fetch_brent
 from .dedup import cluster
 from .extract import extract_text
+from . import agenda
 from .publish import decide, slugify, write_article
 from .scoring import score
 from .calendar_pt import is_business_day, lisbon_date
@@ -120,6 +121,8 @@ def run_daily(cfg: Config, fetcher, now: datetime, env: Mapping[str, str], draft
         v = validate(draft, evidence, ed, published, today=now.date())
         decision = decide(draft, v, "candidato", ed)
         summary["data_pieces"][name] = decision
+        if decision in ("publicar", "rever"):
+            agenda.record(store, draft, now.isoformat())   # continuidade: último período desta série
         if decision == "publicar":
             write_article(draft, cfg.root, now)
             summary["published"].append({"kind": "dados", "title": draft.title})
@@ -198,6 +201,8 @@ def run_daily(cfg: Config, fetcher, now: datetime, env: Mapping[str, str], draft
         v = validate(draft, text, ed, published, today=now.date())
         decision = decide(draft, v, sc.decision, ed)
         store.mark_processed(it.id, decision, now.isoformat())
+        if decision in ("publicar", "rever"):
+            agenda.record(store, draft, now.isoformat())
         # Imagens só depois de aprovada/publicada (03/12/2026): instagram.yml chama `fluxo article-image`.
         if decision == "publicar":
             draft.ai["review"] = "auto"

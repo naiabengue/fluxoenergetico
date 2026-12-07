@@ -17,6 +17,7 @@ import requests
 from . import suggest
 from .calendar_pt import is_business_day, lisbon_date
 from .config import Config
+from . import agenda
 from .publish import slugify, write_article
 from .visuals import attach as attach_visual
 from .review import RE_TOKEN, token_hash
@@ -157,6 +158,7 @@ def draft_choice(cfg: Config, store, fetcher, now: datetime, env: Mapping[str, s
     avisos = attach_visual(draft, text, drafts_dir)
     if avisos:
         out["avisos"] = avisos
+    agenda.record(store, draft, now.isoformat())
     path = write_article(draft, drafts_dir, now)
     out.update(result="rever" if review else "publicar", slug=draft.slug,
                path=str(path.relative_to(drafts_dir)))

@@ -97,7 +97,10 @@ def attach(draft, evidence: str, root: Path, folder: str = "media") -> list[str]
         return []
     why = problems(spec, evidence)
     if why:
+        # A peça pediu um visual de dados e não foi possível construí-lo: fica assinalada, porque o artigo e o
+        # carrossel têm de transmitir a mesma mensagem e sem o visual a adaptação ao Instagram perde o essencial.
         draft.visual = None
+        draft.visual_pending = True
         return ["visual descartado (" + "; ".join(why) + ")"]
     rel = f"{folder}/{draft.slug or 'grafico'}-visual.png"   # mesma convenção das peças de dados
     render(spec, Path(root) / "content" / rel)

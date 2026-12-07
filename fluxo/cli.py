@@ -175,6 +175,15 @@ def cmd_instagram(args) -> int:
             return 0
         picks = recovery_picks(published, today, set(state), days=ig.get("recovery_days", 3),
                                limit=ig.get("max_per_run", 2))
+    # Uma peça cujo visual de dados não foi possível construir não é «pronta para os dois canais»: segue no site,
+    # mas não vai ao Instagram com uma apresentação que perde o essencial (linha editorial, secção 10).
+    pendentes = [a for a in picks if a.get("visual_pendente")]
+    for a in pendentes:
+        state[a["slug"]] = {"skip": "visual de dados por resolver", "decided": _now().isoformat()}
+        print(f"::warning::{a['slug']}: visual de dados por resolver; não vai ao Instagram.")
+    if pendentes:
+        store.save_instagram_state(state)
+    picks = [a for a in picks if not a.get("visual_pendente")]
     if not picks:
         print("Nenhum artigo novo para o Instagram.")
         return 0
@@ -707,6 +716,54 @@ def cmd_send_email(args) -> int:
     return 0
 
 
+def cmd_agenda(args) -> int:
+    """Mostra a agenda de acompanhamento: linhas por indicador e gatilhos com data."""
+    from . import agenda
+    from .store import Store
+
+    store = Store(args.root)
+    linhas, gatilhos = agenda.lines(store), agenda.triggers(store)
+    hoje = _now().date()
+    print(f"Linhas de acompanhamento ({len(linhas)}):")
+    for key, l in sorted(linhas.items()):
+        print(f"  {key}")
+        print(f"      último período: {l.get('ultimo_periodo') or '—'} ({l.get('estatuto') or '—'})"
+              f" · última peça: {l.get('ultima_peca') or '—'} em {l.get('data') or '—'}")
+        if l.get("questao_aberta"):
+            print(f"      em aberto: {l['questao_aberta']}")
+    abertos = [g for g in gatilhos if g.get("estado") == "aberto"]
+    print(f"\nGatilhos abertos ({len(abertos)}):")
+    for g in sorted(abertos, key=lambda x: str(x.get("dispara_em"))):
+        quando = str(g.get("dispara_em", ""))
+        marca = "VENCIDO" if quando <= hoje.isoformat() else "por vencer"
+        print(f"  [{marca}] {quando} · {g.get('id')} · {g.get('assunto')}")
+        if g.get("nota"):
+            print(f"      {g['nota']}")
+    return 0
+
+
+def cmd_agenda_add(args) -> int:
+    """Põe um assunto na agenda com data: quando a data chega, entra no email das manchetes."""
+    from . import agenda
+    from .store import Store
+
+    g = agenda.add_trigger(Store(args.root), args.id, args.em, args.assunto, args.fonte, args.nota)
+    print(f"Na agenda: {g['id']} dispara em {g['dispara_em']} — {g['assunto']}")
+    return 0
+
+
+def cmd_agenda_close(args) -> int:
+    """Fecha um gatilho (o assunto já foi tratado ou deixou de interessar)."""
+    from . import agenda
+    from .store import Store
+
+    if agenda.close_trigger(Store(args.root), args.id, _now().isoformat(), args.resultado):
+        print(f"Gatilho {args.id} fechado.")
+        return 0
+    print(f"Gatilho {args.id} não encontrado entre os abertos.")
+    return 1
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="fluxo", description="Fluxo Energético — pipeline editorial")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -731,6 +788,16 @@ def main(argv: list[str] | None = None) -> int:
              "preparar carrosséis: --slug (notícias acabadas de aprovar/publicar) ou recuperação das 9h40")
     ig.add_argument("--force", action="store_true", help="preparar mesmo num dia sem carrossel (instagram.weekdays)")
     ig.add_argument("--slug", default="", help="artigos (separados por vírgulas); vazio = recuperação")
+    add("agenda", cmd_agenda, "ver a agenda de acompanhamento: linhas e gatilhos")
+    aa = add("agenda-add", cmd_agenda_add, "pôr um assunto na agenda, com data")
+    aa.add_argument("--id", required=True, help="identificador curto (ex.: erse-tarifas-2027)")
+    aa.add_argument("--em", required=True, help="data em que entra no email (AAAA-MM-DD)")
+    aa.add_argument("--assunto", required=True)
+    aa.add_argument("--fonte", default="", help="onde procurar")
+    aa.add_argument("--nota", default="", help="o que verificar quando a data chegar")
+    ac = add("agenda-close", cmd_agenda_close, "fechar um gatilho da agenda")
+    ac.add_argument("--id", required=True)
+    ac.add_argument("--resultado", default="")
     sk = add("instagram-skip", cmd_instagram_skip, "nunca publicar estes artigos no Instagram")
     sk.add_argument("--slug", required=True, help="artigos, separados por vírgulas")
     sk.add_argument("--reason", default="decisão do proprietário")
