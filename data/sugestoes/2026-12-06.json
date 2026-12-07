@@ -120,17 +120,29 @@
  ],
  "hashes": {
   "3": [
-   "88866196a790683c4ea7a9cea52c1c2905c32323c018fc4bce75c16ffd5505cb"
+   "88866196a790683c4ea7a9cea52c1c2905c32323c018fc4bce75c16ffd5505cb",
+   "ee464142660d85b72c0889fad07be1c058ada9efa2ab9aac22be603c7bad9b86"
   ],
   "4": [
-   "e9fda357d2909d63d22c65db2a3a3e8aac985d8d69cec82465387c8f26c71f26"
+   "e9fda357d2909d63d22c65db2a3a3e8aac985d8d69cec82465387c8f26c71f26",
+   "c88bab4192dff279b7d753a18d536614399d4686837228ede4d10950c1eb6cf6"
   ],
   "5": [
    "f7e600b81646e41655e70bbe3f09c476676e2908887b04b66ea559b34b60212a"
   ],
   "6": [
-   "0fbc97c88b54fdc0a6b3b77e368f32b6e45faf9c4fc0f503475c40bc5ede89c1"
+   "0fbc97c88b54fdc0a6b3b77e368f32b6e45faf9c4fc0f503475c40bc5ede89c1",
+   "f5fe7df1e7a33f4893999a2f52307b8dea00351fac1093bb7b2ea3566eeb79d9"
   ]
  },
- "chosen": {}
+ "chosen": {
+  "5": {
+   "at": "2026-12-07T09:29:49.279475+00:00",
+   "status": "recusada",
+   "pr": null,
+   "title": "Produto Interno Bruto em volume cresceu 2,4% em termos homólogos e 0,3% em cadeia",
+   "item_id": "0163595e914fff8c",
+   "slug": null
+  }
+ }
 }
