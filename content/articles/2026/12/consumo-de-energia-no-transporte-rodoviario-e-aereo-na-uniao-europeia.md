@@ -34,7 +34,7 @@ ai:
   review: pr
 score: 80
 chart: media/consumo-de-energia-no-transporte-rodoviario-e-aereo-na-uniao-europeia-visual.png
-image: null
+image: media/20261207-consumo-de-energia-no-transporte-rodoviario-e-aereo-na-uniao.jpg
 ---
 
 ## O que aconteceu
