@@ -1,6 +1,41 @@
 {% extends "base.html" %}
+{#
+  Página de entrada («ligação na bio»): pensada para quem chega do Instagram pelo telemóvel.
+  Por notícia: título, data, síntese curta e duas saídas bem diferenciadas — ler no Fluxo Energético
+  ou abrir o documento que a sustenta. As subpáginas e os endereços já divulgados não mudam.
+#}
+{% block description %}As últimas notícias do Fluxo Energético: cada uma com a data, uma síntese curta e duas saídas — ler no site ou abrir o documento que a sustenta.{% endblock %}
 {% block content %}
-<h1 class="visually-hidden">{{ site.title }}: últimos artigos</h1>
-{% if articles %}{% include "_list.html" %}{% else %}<p class="empty">Ainda não há artigos publicados. O primeiro sai após a próxima recolha diária.</p>{% endif %}
-<p class="more"><a href="{{ prefix }}/arquivo/">Ver todos os artigos no arquivo</a></p>
+<h1 class="entrada-titulo">Últimas notícias</h1>
+<p class="entrada-nota">Em cada notícia pode ler a peça aqui ou abrir diretamente o documento que a sustenta.</p>
+{% if articles %}
+<ol class="cards">
+{% for a in articles %}
+  {% set fig = a.chart or a.image %}
+  <li class="card">
+    {% if fig %}
+    <a class="card-fig{% if a.chart %} card-fig-grafico{% endif %}" href="{{ a.url }}" tabindex="-1">
+      <img src="{{ prefix }}/{{ fig }}" alt="{% if a.chart %}Gráfico da notícia: {{ a.title }}{% else %}Imagem da publicação sobre: {{ a.title }}{% endif %}" loading="lazy" decoding="async">
+    </a>
+    {% endif %}
+    <div class="card-corpo">
+      <p class="card-meta"><a href="{{ prefix }}/categoria/{{ a.category }}/">{{ a.category_name }}</a> <time datetime="{{ a.date }}">{{ a.date|data }}</time>{% if a.period %} <span class="periodo">dados de {{ a.period }}{% if a.data_status %} · {{ a.data_status }}{% endif %}</span>{% endif %}{% if a.type == 'dados' %} <span class="kind">Dados</span>{% endif %}</p>
+      <h2 class="card-titulo"><a href="{{ a.url }}">{{ a.title }}</a></h2>
+      <p class="card-sintese">{{ a.lead }}</p>
+      <p class="card-acoes">
+        <a class="botao botao-ler" href="{{ a.url }}">Ler notícia</a>
+        {% if a.source_url %}<a class="botao botao-fonte" href="{{ a.source_url }}" rel="noopener">Consultar fonte original</a>{% endif %}
+      </p>
+      {% if a.source_url %}<p class="card-fonte small">Abre em {{ a.source_host }}{% if a.source_channel %}, encontrado via {{ a.source_channel }}{% endif %}{% if a.sources|length > 1 %} · <a href="{{ a.url }}#fontes">as {{ a.sources|length }} fontes desta notícia</a>{% endif %}</p>{% endif %}
+    </div>
+  </li>
+{% endfor %}
+</ol>
+<nav class="entrada-mais" aria-label="Mais no Fluxo Energético">
+  <a href="{{ prefix }}/arquivo/">Notícias anteriores</a>
+  <a href="{{ prefix }}/pesquisa/">Pesquisar</a>
+  <a href="{{ prefix }}/fontes/">Fontes seguidas</a>
+  <a href="{{ prefix }}/sobre/">Sobre e estatuto editorial</a>
+</nav>
+{% else %}<p class="empty">Ainda não há artigos publicados. O primeiro sai após a próxima recolha diária.</p>{% endif %}
 {% endblock %}

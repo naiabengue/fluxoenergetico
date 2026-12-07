@@ -170,7 +170,7 @@ def test_owner_and_personal_site_disclaimer(project):
     _, out = _build(project)
     about = (out / "sobre" / "index.html").read_text()
     index = (out / "index.html").read_text()
-    assert "Pedro Camilo Ramos" in about and "Lisboa" in about and "pedrocamiloramos@gmail.com" in about
+    assert "Pedro Camilo Ramos" in about and "Lisboa" in about
     for page in (about, index):
         assert "não representam a entidade empregadora" in page
     for page in out.rglob("*.html"):
@@ -208,3 +208,63 @@ def test_escolher_page_is_built_noindex_and_outside_sitemap(project):
     assert 'data-api="https://script.google.com/' in html and 'data-repo="naiabengue/fluxoenergetico"' in html
     assert 'data-ate="2026-12-27"' in html
     assert "/escolher/" not in (out / "sitemap.xml").read_text(encoding="utf-8")
+
+
+def test_public_contact_is_institutional_everywhere(project):
+    """O contacto mostrado ao leitor é o institucional; o email pessoal não sai em nenhuma página."""
+    _, out = _build(project)
+    contact = load_config(project).site["contact"]["email"]
+    assert "@" in contact and contact != "pedrocamiloramos@gmail.com"
+    pages = list(out.rglob("*.html"))
+    assert pages
+    for page in pages:
+        assert "pedrocamiloramos@gmail.com" not in page.read_text()
+    footer = (out / "index.html").read_text()
+    privacy = (out / "privacidade" / "index.html").read_text()
+    article = next(out.glob("artigos/2026/11/tarifas-*/index.html")).read_text()
+    for page in (footer, privacy, article):
+        assert contact in page
+
+
+def test_entry_page_gives_two_distinct_routes_per_news(project):
+    """Página de entrada: por notícia, ler no site ou abrir o documento que a sustenta."""
+    _, out = _build(project)
+    index = (out / "index.html").read_text()
+    assert "Ler notícia" in index and "Consultar fonte original" in index
+    assert index.count("Ler notícia") == 2 and index.count("Consultar fonte original") == 2
+    assert '/artigos/2026/11/tarifas-reguladas-de-gas-natural-sobem-6-4-desde-outubro/"' in index
+    assert 'href="https://www.erse.pt/x"' in index          # o documento, não a página inicial da ERSE
+    assert "Abre em erse.pt" in index
+
+
+def test_entry_page_names_the_real_destination_not_the_stored_label(project):
+    """Um rótulo antigo pode nomear quem reencaminhou (defeito de 03/12): o cartão mostra o anfitrião real."""
+    draft = _news(title="Governo retira autonomia ao centro de formação para a transição energética")
+    draft.sources = [{"name": "APREN — notícias", "url": "https://sapo.pt/artigo/x",
+                      "date": "2026-12-03", "channel": "APREN — notícias"}]
+    write_article(draft, project, WHEN)
+    build_site(load_config(project), project / "_site")
+    index = (project / "_site" / "index.html").read_text()
+    assert "Abre em sapo.pt" in index and "encontrado via APREN — notícias" in index
+
+
+def test_entry_page_omits_the_source_button_when_there_is_no_source(project):
+    draft = _news(title="Peça sem fonte registada sobre o mercado de gás natural")
+    draft.sources = []
+    write_article(draft, project, WHEN)
+    build_site(load_config(project), project / "_site")
+    index = (project / "_site" / "index.html").read_text()
+    assert "Consultar fonte original" not in index and "Ler notícia" in index
+
+
+def test_entry_page_shows_the_most_recent_and_routes_to_the_rest(project):
+    write_article(_news(), project, WHEN)
+    write_article(_data(), project, WHEN)
+    cfg = load_config(project)
+    cfg.site["entry_items"] = 1
+    build_site(cfg, project / "_site")
+    out = project / "_site"
+    index = (out / "index.html").read_text()
+    assert index.count('class="card"') == 1
+    assert "Notícias anteriores" in index and "/arquivo/" in index
+    assert "Armazenamento de gás" in (out / "arquivo" / "index.html").read_text()

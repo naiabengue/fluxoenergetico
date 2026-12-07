@@ -36,6 +36,15 @@ def _render_md(text: str) -> str:
     return markdown.markdown(safe, extensions=["extra", "sane_lists"])
 
 
+def display_host(url: str) -> str:
+    """Anfitrião da ligação, sem «www.», para mostrar ao leitor onde o botão o leva.
+
+    Deriva-se sempre do endereço, nunca do rótulo gravado no artigo: um rótulo antigo pode nomear a instituição
+    que reencaminhou (defeito de 03/12), e a página de entrada não deve prometer um destino que não é o real.
+    """
+    return (urlsplit(url).hostname or "").lower().removeprefix("www.")
+
+
 def _write(out: Path, rel: str, content: str) -> None:
     path = out / rel
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -90,6 +99,8 @@ def build_site(cfg: Config, out: Path) -> dict[str, Any]:
         shutil.rmtree(out)
     out.mkdir(parents=True)
     site = dict(cfg.site)
+    # Contacto apresentado ao leitor. Separado da identificação (`owner`): se faltar, recai no da identificação.
+    site.setdefault("contact", {"email": (site.get("owner") or {}).get("email", "")})
     base = public_base(site)
     prefix = urlsplit(base).path.rstrip("/")
     cats = cfg.editorial["categories"]
@@ -105,6 +116,12 @@ def build_site(cfg: Config, out: Path) -> dict[str, Any]:
         a["image_url"] = f"{base}/{a['image']}" if a.get("image") else ""
         # Aviso de IA só quando a lei o pede: texto com IA publicado sem revisão (labels.py, decisão de 03/12).
         a["ai_note"] = policy["ai_label"] if ai_text_unreviewed(a) else ""
+        # Fonte original: o documento consultado (sources[0]), não a página inicial da instituição.
+        primary = (a.get("sources") or [{}])[0]
+        a["source_url"] = primary.get("url") or ""
+        a["source_name"] = primary.get("name") or ""
+        a["source_channel"] = primary.get("channel") or ""
+        a["source_host"] = display_host(a["source_url"])
         articles.append(a)
 
     env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(["html"]))
@@ -115,8 +132,8 @@ def build_site(cfg: Config, out: Path) -> dict[str, Any]:
     def page(tpl: str, rel: str, **ctx) -> None:
         _write(out, rel, env.get_template(tpl).render(**common, **ctx))
 
-    per_page = int(site.get("articles_per_page", 20))
-    page("index.html", "index.html", articles=articles[:per_page], canonical=base + "/")
+    entry_items = int(site.get("entry_items", 8))
+    page("index.html", "index.html", articles=articles[:entry_items], canonical=base + "/")
     for a in articles:
         d = str(a["date"])
         page("article.html", f"artigos/{d[:4]}/{d[5:7]}/{a['slug']}/index.html", a=a, canonical=a["abs_url"])

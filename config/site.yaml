@@ -17,4 +17,10 @@ owner:
   address: "Lisboa"
 # Nota de independência mostrada no rodapé e na página «Sobre».
 disclaimer: "Site pessoal de Pedro Camilo Ramos. As opiniões e análises são do autor e não representam a entidade empregadora nem qualquer outra instituição."
-articles_per_page: 20
+# Contacto apresentado ao público. Separado de `owner` (identificação): o canal mostrado ao leitor é
+# institucional, não pessoal. A cópia interna dos emails de revisão (policy.review_email_cc) não é pública
+# e não se mexe aqui.
+contact:
+  email: "naiabengue@gmail.com"
+# Notícias na página de entrada («ligação na bio»). As anteriores ficam no arquivo, nas categorias e na pesquisa.
+entry_items: 8
