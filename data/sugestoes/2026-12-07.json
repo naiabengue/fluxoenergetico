@@ -123,14 +123,26 @@
    "d427e75516052632ce638b2de102619c77bbf2e8bea9bc3d6c397ff1675f1fb2"
   ],
   "4": [
-   "7d07c7b74c90faabe41635a9751330896c6662ef44bf33805a13650b7b10c60e"
+   "7d07c7b74c90faabe41635a9751330896c6662ef44bf33805a13650b7b10c60e",
+   "0e85da445c18d727c0b8d9ce96cc9c1ee183367194a90e05cdbaf3ebd4341a65"
   ],
   "5": [
-   "cca49bd3f522c962430ecee9dccdfb1bdd25ac955f575a1e786da42044bd4086"
+   "cca49bd3f522c962430ecee9dccdfb1bdd25ac955f575a1e786da42044bd4086",
+   "3734a4d830183573856ed1a26dd4b7a5a493bb52cda3e8960247d194f6ec25e7"
   ],
   "6": [
-   "868c010e06fd6570e01ebf10b05d25c2f39b38e506fd022ea9a1f081f46b8653"
+   "868c010e06fd6570e01ebf10b05d25c2f39b38e506fd022ea9a1f081f46b8653",
+   "154657a7839bf1ae2e29c3a800036b50525514c7ee63410df451ba2a222ce8dd"
   ]
  },
- "chosen": {}
+ "chosen": {
+  "3": {
+   "at": "2026-12-07T09:30:31.953456+00:00",
+   "status": "rever",
+   "pr": 35,
+   "title": "Consumo de energia no transporte rodoviário e aéreo na União Europeia",
+   "item_id": "53b296bd56dc3f49",
+   "slug": "consumo-de-energia-no-transporte-rodoviario-e-aereo-na-uniao-europeia"
+  }
+ }
 }
