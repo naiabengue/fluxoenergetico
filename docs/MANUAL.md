@@ -4,7 +4,7 @@ Este manual cobre a primeira configuração e todas as tarefas de manutenção. 
 
 ## 1. Primeira configuração (uma vez, cerca de 1 hora)
 
-O site é assumido em nome próprio (responsável: Pedro Camilo Ramos) e vive no domínio já existente `naiabengue.com`, sem comprar domínio novo:
+O site é editado pela Naiabengue e vive no domínio já existente `naiabengue.com`, sem comprar domínio novo:
 
 | Repositório (conta GitHub `naiabengue`) | O que serve | Endereço |
 | --- | --- | --- |
@@ -44,12 +44,12 @@ As contas dos serviços de dados e IA ficam em nome de `naiabengue@gmail.com`.
 Sem nenhuma chave de IA, o sistema publica as peças de dados e não publica notícias. Sem `CF_*`, os diapositivos do carrossel são tipográficos.
 
 ### 1.4 Identificação e independência
-`config/site.yaml` já tem o responsável (`owner`: Pedro Camilo Ramos, `pedrocamiloramos@gmail.com`, Lisboa; dever de identificação do prestador, DL 7/2004, art. 10.º) e a nota de independência (`disclaimer`), mostrada no rodapé e em «Sobre». Os temas em `excluded_keywords` (`config/editorial.yaml`) nunca entram na recolha editorial. O registo na ERC fica para tratar depois do lançamento.
+`config/site.yaml` tem a entidade responsável (`publisher`: nome, firma, NIPC e sede; dever de identificação do prestador, DL 7/2004, art. 10.º), o contacto público (`contact`, institucional e separado da identificação) e a nota de independência (`disclaimer`), mostrada no rodapé e em «Sobre». Os campos legais de `publisher` só se preenchem a partir de documento confirmado: `identification_gaps()` em `fluxo/site/build.py` diz o que falta. Os temas em `excluded_keywords` (`config/editorial.yaml`) nunca entram na recolha editorial. O registo na ERC fica para tratar depois do lançamento.
 
 ### 1.5 Instagram (modo automático pela API)
 Configurado a 17/11/2026 com o **login unificado**, a única opção que a Meta oferece às apps novas.
 1. @fluxoenergetico.pt é uma conta profissional (*Empresa*, categoria «Site de notícias», categoria escondida no perfil). Não é preciso página do Facebook.
-2. App da Meta **Fluxo Energetico Publicador** (developers.facebook.com, conta de programador de Pedro Camilo Ramos), caso de uso *Gerenciar mensagens e conteúdo no Instagram*, ligada ao portfólio empresarial «Pedro». Configuração *API do Instagram (login unificado)*: token de utilizador de sistema, **não expira**.
+2. App da Meta **Fluxo Energetico Publicador** (developers.facebook.com, conta de programador do proprietário), caso de uso *Gerenciar mensagens e conteúdo no Instagram*, ligada ao portfólio empresarial «Pedro». Configuração *API do Instagram (login unificado)*: token de utilizador de sistema, **não expira**.
 3. Em *Funções do app*, @fluxoenergetico.pt tem a função *Testador do Instagram* (convite aceite em Instagram → Definições → Apps e sites → Convites de teste). O acesso padrão chega para publicar na própria conta; não é preciso revisão da app.
 4. Token: *Casos de uso → Personalizar → API setup with Unified login → 2. Gerar tokens de acesso → Gerar token* (abre uma janela da Meta; tem de ser o proprietário a clicar). Guardar como segredo `IG_ACCESS_TOKEN`. O ID da conta (`IG_USER_ID`) aparece na mesma tabela por baixo do nome.
 5. Confirmar com o workflow manual **Verificar Instagram** (não publica nada; deve dizer «Token válido para a conta @fluxoenergetico.pt»). Depois mudar `instagram.auto_publish` para `true` em `config/editorial.yaml`.

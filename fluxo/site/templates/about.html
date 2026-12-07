@@ -16,8 +16,9 @@
 <p>As peças de dados (por exemplo, reservas de gás ou Brent e câmbio) são geradas por regras a partir dos dados oficiais, sem inteligência artificial.</p>
 <h2>Inteligência artificial</h2>
 <p>As notícias são redigidas com apoio de inteligência artificial a partir do texto da fonte indicada em cada artigo. Todos os números são verificados automaticamente contra a fonte e nenhum excerto longo é copiado. As notícias revistas pelo responsável antes da publicação não levam aviso; as publicadas sem revisão humana estão identificadas, junto à data, com a nota «{{ policy.ai_label }}» As ilustrações das notícias e das publicações no Instagram são geradas por inteligência artificial e identificadas nos metadados de cada imagem; não são fotografias.</p>
-<h2>Responsável e independência</h2>
-<p>{{ site.owner.name }}<br>{{ site.owner.address }}<br><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
+<h2 id="identificacao">Identificação e independência</h2>
+<p>Edição e responsabilidade editorial: {{ site.publisher.name }}.</p>
+<p>{% if site.publisher.legal_name %}{{ site.publisher.legal_name }}<br>{% endif %}{% if site.publisher.nipc %}NIPC {{ site.publisher.nipc }}<br>{% endif %}{% if site.publisher.address %}{{ site.publisher.address }}<br>{% endif %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
 {% if site.disclaimer %}<p>{{ site.disclaimer }}</p>{% endif %}
 </div>
 {% endblock %}

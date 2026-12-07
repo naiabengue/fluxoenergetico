@@ -166,16 +166,49 @@ def test_build_with_subdir_rejects_mismatched_base_url(project):
         build_with_subdir(load_config(project), project / "_site", "noticias")
 
 
-def test_owner_and_personal_site_disclaimer(project):
+def test_publisher_identification_and_independence(project):
+    """A identificação pública é da entidade; o nome pessoal não aparece em nenhuma página."""
     _, out = _build(project)
     about = (out / "sobre" / "index.html").read_text()
     index = (out / "index.html").read_text()
-    assert "Pedro Camilo Ramos" in about and "Lisboa" in about
+    publisher = load_config(project).site["publisher"]["name"]
+    assert publisher in about and 'id="identificacao"' in about
+    assert publisher in index and "/sobre/#identificacao" in index
     for page in (about, index):
         assert "não representam a entidade empregadora" in page
     for page in out.rglob("*.html"):
         text = page.read_text()
         assert "ENSE" not in text and "Entidade Nacional para o Setor" not in text
+        assert "Pedro Camilo Ramos" not in text and "Camilo Ramos" not in text
+
+
+def test_public_identification_is_the_entity_and_the_contact(project):
+    """Decisão de 07/12: o site identifica a entidade e o contacto. Sem número fiscal e sem morada.
+
+    Os campos ficam no esquema e voltam a aparecer sozinhos se um dia forem preenchidos com dados
+    confirmados; enquanto estiverem vazios, nada deles é publicado.
+    """
+    from fluxo.site.build import identification_gaps
+
+    site = load_config(project).site
+    assert not identification_gaps(site)
+    publisher = site["publisher"]
+    assert publisher["name"] and not publisher["required"]
+    assert not publisher["legal_name"] and not publisher["nipc"] and not publisher["address"]
+
+    _, out = _build(project)
+    about = (out / "sobre" / "index.html").read_text()
+    assert publisher["name"] in about and site["contact"]["email"] in about
+    assert "NIPC" not in about
+
+
+def test_identification_gaps_lists_every_empty_required_field(project):
+    from fluxo.site.build import identification_gaps
+
+    site = load_config(project).site
+    assert identification_gaps({"publisher": {"name": "", "required": ["nipc"]}}) == ["name", "nipc"]
+    complete = dict(site["publisher"], legal_name="Exemplo, Lda.", nipc="500000000", address="Lisboa")
+    assert identification_gaps({"publisher": complete}) == []
 
 
 def test_cli_build_subdir(project):

@@ -36,6 +36,17 @@ def _render_md(text: str) -> str:
     return markdown.markdown(safe, extensions=["extra", "sane_lists"])
 
 
+def identification_gaps(site: dict[str, Any]) -> list[str]:
+    """Campos da identificação da entidade responsável que ainda estão por preencher.
+
+    O site constrói-se na mesma: o que falta não se inventa nem se substitui por um texto vago. Enquanto a lista
+    não vier vazia, a identificação pública não está completa e não deve ir para produção.
+    """
+    pub = site.get("publisher") or {}
+    required = ["name", *(pub.get("required") or [])]
+    return [field for field in required if not str(pub.get(field) or "").strip()]
+
+
 def display_host(url: str) -> str:
     """Anfitrião da ligação, sem «www.», para mostrar ao leitor onde o botão o leva.
 
@@ -100,7 +111,7 @@ def build_site(cfg: Config, out: Path) -> dict[str, Any]:
     out.mkdir(parents=True)
     site = dict(cfg.site)
     # Contacto apresentado ao leitor. Separado da identificação (`owner`): se faltar, recai no da identificação.
-    site.setdefault("contact", {"email": (site.get("owner") or {}).get("email", "")})
+    site.setdefault("contact", {"email": ""})
     base = public_base(site)
     prefix = urlsplit(base).path.rstrip("/")
     cats = cfg.editorial["categories"]
