@@ -34,7 +34,7 @@ ai:
   review: pr
 score: 75
 chart: null
-image: null
+image: media/20261204-uniao-europeia-adere-ao-pacto-de-antalia-para-eficiencia-ene.jpg
 ---
 
 ## O que aconteceu

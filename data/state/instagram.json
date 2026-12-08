@@ -106,5 +106,14 @@
   "prepared": "2026-11-28T09:36:06.661587+00:00",
   "published": "2026-11-28T09:38:05.761825+00:00",
   "slides": 7
+ },
+ "uniao-europeia-adere-ao-pacto-de-antalia-para-eficiencia-energetica-em-edificios": {
+  "ai_cover": true,
+  "ai_images": 5,
+  "folder": "instagram/2026-12-08/uniao-europeia-adere-ao-pacto-de-antalia-para-eficiencia-energetica-em-edificios",
+  "image_model": "flux-1-schnell",
+  "media_id": null,
+  "prepared": "2026-12-08T10:09:32.522465+00:00",
+  "slides": 6
  }
 }
