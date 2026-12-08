@@ -1,0 +1,125 @@
+{
+ "date": "2026-12-08",
+ "built_at": "2026-12-08T08:27:03.607673+00:00",
+ "emailed_at": "2026-12-08T08:27:31.128204+00:00",
+ "agenda": [],
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (365 caracteres)",
+   "recusado": {
+    "title": "Produção Industrial diminuiu 2,9%",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-CANDIDATO",
+   "motivo": "sem candidato elegível nos últimos dias"
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "f9403a09b39eeede",
+   "source_id": "ce-energia",
+   "source_name": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "url": "https://energy.ec.europa.eu/news/co-legislators-agree-targeted-amendment-methane-regulation-ensure-supply-security-amid-energy-crisis-2026-11-19_en",
+   "title": "Co-legislators agree on a targeted amendment to Methane Regulation to ensure supply security amid energy crisis",
+   "title_pt": "Co-legisladores alcançam acordo sobre alteração direcionada ao Regulamento do Metano para garantir segurança de abastecimento face à crise energética",
+   "summary": "This morning, the European Parliament and Council reached a provisional agreement on the amendment to the EU Methane Regulation to postpone by 2 years the application of certain requirements for natural gas, crude oil and coal importers and EU operators.",
+   "summary_pt": "Parlamento Europeu e Conselho alcançaram um acordo provisório para adiar por 2 anos a aplicação de certos requisitos a importadores e operadores da UE.",
+   "published": "2026-11-18T23:00:00+00:00",
+   "lang": "en",
+   "score": 75,
+   "layer": null,
+   "text_chars": 1658,
+   "estado": "pronta",
+   "canal_descoberta": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "documento": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "entidade": "Comissão Europeia (DG Energia)"
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "97b9ad711dbf8da0",
+   "source_id": "ce-energia",
+   "source_name": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "url": "https://cinea.ec.europa.eu/news-events/news/greek-dodecanese-islands-will-be-connected-mainland-grid-thanks-eur2289-million-eu-grant-2026-11-16_en",
+   "title": "The Greek Dodecanese islands will be connected to the mainland grid thanks to a €228.9 million EU grant",
+   "title_pt": "Ilhas gregas do Dodecaneso serão ligadas à rede continental graças a subsídio da UE de 228,9 milhões de euros",
+   "summary": "The EU is supporting an ambitious energy infrastructure project in Greece that will link its Dodecanese islands to the mainland electricity grid.",
+   "summary_pt": "A UE apoia um ambicioso projeto de infraestruturas energéticas na Grécia para ligar as ilhas do Dodecaneso à rede elétrica continental.",
+   "published": "2026-11-16T23:00:00+00:00",
+   "lang": "en",
+   "score": 75,
+   "layer": null,
+   "text_chars": 4832,
+   "estado": "pronta",
+   "canal_descoberta": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "documento": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "entidade": "Comissão Europeia (DG Energia)"
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "FORA-ÂMBITO",
+   "motivo": "economia geral sem mecanismo energético documentado",
+   "recusado": {
+    "title": "Parecer da ERSE às propostas de investimento nas redes de distribuição de gás para 2027-2031 (PDIRD-G 2026)",
+    "codigos": [
+     "FORA-ÂMBITO"
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": false,
+   "item_id": "ee9ed942fe64515f",
+   "source_id": "ecb-wp",
+   "source_name": "Banco Central Europeu — BCE — Working Papers",
+   "url": "https://www.ecb.europa.eu//pub/pdf/scpwps/ecb.wp3315~dc55853ebf.en.pdf",
+   "title": "When the unthinkable happens : perceptions of monetary policy in tail events",
+   "title_pt": "Quando o impensável acontece: perceções da política monetária em eventos extremos",
+   "summary": "We study how public perceptions of monetary policy evolve when the economy experiences rare and severe supply shocks. When agents learn in real time about the distribution of the shocks and the monetary policy reaction function, they tend to underestimate the strength of the response to inflation…",
+   "summary_pt": "Estudamos como evoluem as perceções públicas da política monetária perante choques de oferta raros e severos, subestimando a resposta à inflação.",
+   "published": "2026-12-07T10:00:00+00:00",
+   "lang": "en",
+   "score": 88,
+   "layer": "B",
+   "text_chars": 20000,
+   "estado": "pronta",
+   "canal_descoberta": "Banco Central Europeu — BCE — Working Papers",
+   "documento": "Banco Central Europeu — BCE — Working Papers",
+   "entidade": "Banco Central Europeu"
+  }
+ ],
+ "hashes": {
+  "3": [
+   "094e69ccdcdef1e135f7861233715d9d6260f54beb56394c3a2cbe589b3fff56"
+  ],
+  "4": [
+   "9c0fd2272aa692984440629481a74f662d55186812ac6252512f412484c7d081"
+  ],
+  "6": [
+   "9a04adf3cd0059027c662cd5998824e61513438fff5b03a43423b6046141df06"
+  ]
+ },
+ "chosen": {}
+}
