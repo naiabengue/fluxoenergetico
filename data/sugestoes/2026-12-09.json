@@ -112,14 +112,25 @@
  ],
  "hashes": {
   "3": [
-   "6c9b1cc66807ea75f6609393df2aa6bd749476aaaa9b5c75585ffc32280fe8b0"
+   "6c9b1cc66807ea75f6609393df2aa6bd749476aaaa9b5c75585ffc32280fe8b0",
+   "c02375098a16b18aa87ab97c8a63ac1e86815a62e9344b7a6e4cb7d4ea809373"
   ],
   "4": [
    "f5be86c25df0c6440197cd30d38f1ac5486e1bc9dc65abc2cfdb9e4e36c3036a"
   ],
   "6": [
-   "b3a2374280ea9459d18c4ee8f5d2898f7d9e4180d8dc0de2967655e10b4bd648"
+   "b3a2374280ea9459d18c4ee8f5d2898f7d9e4180d8dc0de2967655e10b4bd648",
+   "8a794fe21d6cae3a3ad002a0ddc6d2aea78516ac494533f847a2e93882c15f31"
   ]
  },
- "chosen": {}
+ "chosen": {
+  "4": {
+   "at": "2026-12-09T09:33:16.444188+00:00",
+   "status": "recusada",
+   "pr": null,
+   "title": "Gastos da UE com medidas de apoio à eletricidade atingiram 12 mil milhões de euros, com o aumento da dependência",
+   "item_id": "b910545c7b5e1a25",
+   "slug": null
+  }
+ }
 }
