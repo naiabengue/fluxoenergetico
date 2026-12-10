@@ -1,0 +1,155 @@
+{
+ "date": "2026-12-10",
+ "built_at": "2026-12-10T08:27:00.266153+00:00",
+ "emailed_at": "2026-12-10T08:27:18.362925+00:00",
+ "agenda": [],
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": false,
+   "item_id": "d2b8dcfc952ef3ea",
+   "source_id": "apren",
+   "source_name": "APREN — notícias",
+   "url": "https://jornalptgreen.pt/noticia/a-aceitacao-das-renovaveis-e-um-trabalho-de-todos/",
+   "title": "A aceitação das renováveis é um trabalho de todos",
+   "title_pt": "A aceitação das renováveis é um trabalho de todos",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-09T09:47:17+00:00",
+   "lang": "pt",
+   "score": 93,
+   "layer": null,
+   "text_chars": 8578,
+   "estado": "pronta",
+   "canal_descoberta": "APREN — notícias",
+   "documento": "jornalptgreen.pt",
+   "entidade": "APREN"
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": false,
+   "item_id": "db769645a13fc5d8",
+   "source_id": "apren",
+   "source_name": "APREN — notícias",
+   "url": "https://www.apren.pt/wp-content/uploads/2026/12/Nov2026_Boletim_pt.pdf",
+   "title": "Boletim Eletricidade Renovável – novembro 2026",
+   "title_pt": "Boletim Eletricidade Renovável – novembro 2026",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-09T12:17:57+00:00",
+   "lang": "pt",
+   "score": 93,
+   "layer": null,
+   "text_chars": 12877,
+   "estado": "pronta",
+   "canal_descoberta": "APREN — notícias",
+   "documento": "APREN — notícias",
+   "entidade": "APREN"
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "111adb30272a9889",
+   "source_id": "ce-energia",
+   "source_name": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "url": "https://energy.ec.europa.eu/news/commission-publishes-opinions-eu-countries-electricity-risk-preparedness-plans-2026-12-09_en",
+   "title": "Commission publishes opinions on EU countries electricity risk-preparedness plans",
+   "title_pt": "Comissão publica pareceres sobre os planos de preparação para riscos no setor elétrico dos países da UE",
+   "summary": "The Commission today published its opinions on the risk-preparedness plans submitted by EU countries for the electricity sector.",
+   "summary_pt": "A Comissão publicou hoje os seus pareceres sobre os planos de preparação para riscos no setor elétrico apresentados pelos países da UE.",
+   "published": "2026-12-08T23:00:00+00:00",
+   "lang": "en",
+   "score": 90,
+   "layer": null,
+   "text_chars": 2483,
+   "estado": "pronta",
+   "canal_descoberta": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "documento": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "entidade": "Comissão Europeia (DG Energia)"
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "f9403a09b39eeede",
+   "source_id": "ce-energia",
+   "source_name": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "url": "https://energy.ec.europa.eu/news/co-legislators-agree-targeted-amendment-methane-regulation-ensure-supply-security-amid-energy-crisis-2026-11-19_en",
+   "title": "Co-legislators agree on a targeted amendment to Methane Regulation to ensure supply security amid energy crisis",
+   "title_pt": "Colegisladores concordam com alteração direcionada ao Regulamento do Metano para garantir a segurança do abastecimento",
+   "summary": "This morning, the European Parliament and Council reached a provisional agreement on the amendment to the EU Methane Regulation to postpone by 2 years the application of certain requirements for natural gas, crude oil and coal importers and EU operators.",
+   "summary_pt": "O Parlamento Europeu e o Conselho alcançaram um acordo provisório para adiar em 2 anos a aplicação de certos requisitos.",
+   "published": "2026-11-18T23:00:00+00:00",
+   "lang": "en",
+   "score": 75,
+   "layer": null,
+   "text_chars": 1658,
+   "estado": "pronta",
+   "canal_descoberta": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "documento": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "entidade": "Comissão Europeia (DG Energia)"
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "FORA-ÂMBITO",
+   "motivo": "economia geral sem mecanismo energético documentado",
+   "recusado": {
+    "title": "Parecer da ERSE às propostas de investimento nas redes de distribuição de gás para 2027-2031 (PDIRD-G 2026)",
+    "codigos": [
+     "FORA-ÂMBITO"
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": false,
+   "item_id": "ee9ed942fe64515f",
+   "source_id": "ecb-wp",
+   "source_name": "Banco Central Europeu — BCE — Working Papers",
+   "url": "https://www.ecb.europa.eu//pub/pdf/scpwps/ecb.wp3315~dc55853ebf.en.pdf",
+   "title": "When the unthinkable happens : perceptions of monetary policy in tail events",
+   "title_pt": "Quando o impensável acontece: perceções da política monetária em eventos extremos",
+   "summary": "We study how public perceptions of monetary policy evolve when the economy experiences rare and severe supply shocks. When agents learn in real time about the distribution of the shocks and the monetary policy reaction function, they tend to underestimate the strength of the response to inflation…",
+   "summary_pt": "Estudamos como evoluem as perceções públicas sobre a política monetária quando a economia sofre choques de oferta raros e graves.",
+   "published": "2026-12-07T10:00:00+00:00",
+   "lang": "en",
+   "score": 83,
+   "layer": "B",
+   "text_chars": 20000,
+   "estado": "pronta",
+   "canal_descoberta": "Banco Central Europeu — BCE — Working Papers",
+   "documento": "Banco Central Europeu — BCE — Working Papers",
+   "entidade": "Banco Central Europeu"
+  }
+ ],
+ "hashes": {
+  "1": [
+   "fb6f3e597c02a49776f12d2149d5498ade43b25de61e2f629ae75dd9385d28eb"
+  ],
+  "2": [
+   "3e7569e179627e233e8744e44ec50fefaa9d3b7a1578b6e610acc70dae147a5f"
+  ],
+  "3": [
+   "11efc36ba6a48e64a8f8de5a9c516be9d091d73836b8a9daf0a8272a8fbb7bd2"
+  ],
+  "4": [
+   "63b79f46f2a0f05f3ef5f7322c20d6b0eb58a98e99505c781a0c85c19c8c9fae"
+  ],
+  "6": [
+   "c1af3d05a512262dc35ddc8b26dc405662ad78ae54c138e26955adb65a5cf569"
+  ]
+ },
+ "chosen": {}
+}
