@@ -144,15 +144,18 @@
   ],
   "3": [
    "11efc36ba6a48e64a8f8de5a9c516be9d091d73836b8a9daf0a8272a8fbb7bd2",
-   "66c2d1a2ff1c0c802e81bc243c6eeade124d878218c4b71d5ef5228c665f6a66"
+   "66c2d1a2ff1c0c802e81bc243c6eeade124d878218c4b71d5ef5228c665f6a66",
+   "c5560b9d6e9b96aacafe02ea2913d27a0e0b436dfbffe5c928170d370faa33a3"
   ],
   "4": [
    "63b79f46f2a0f05f3ef5f7322c20d6b0eb58a98e99505c781a0c85c19c8c9fae",
-   "62d0d65e19caba29dbc624fc827cecc2fa7c1141d490bcc8a6862a38c63bf9cf"
+   "62d0d65e19caba29dbc624fc827cecc2fa7c1141d490bcc8a6862a38c63bf9cf",
+   "33be0c04dd81e5605a2506a4b3a709f1422a8f6828274c05c8da5a985e49fb08"
   ],
   "6": [
    "c1af3d05a512262dc35ddc8b26dc405662ad78ae54c138e26955adb65a5cf569",
-   "e3732a0beeeed1f36bfda02ba1799a55cf0f8e27ef30e54829460a1a327bc6f1"
+   "e3732a0beeeed1f36bfda02ba1799a55cf0f8e27ef30e54829460a1a327bc6f1",
+   "b3426f8748bc54358cdec3e7c0bc4926343a8dd566b62bfa5fdf8f0d48ceedbb"
   ]
  },
  "chosen": {
@@ -162,6 +165,14 @@
    "pr": null,
    "title": "Portugal regista incorporação renovável de 76,9% na geração elétrica em novembro",
    "item_id": "db769645a13fc5d8",
+   "slug": null
+  },
+  "1": {
+   "at": "2026-12-10T09:29:22.180924+00:00",
+   "status": "recusada",
+   "pr": null,
+   "title": "Governo avança com plano nacional para promover aceitação das renováveis em 2027",
+   "item_id": "d2b8dcfc952ef3ea",
    "slug": null
   }
  }
