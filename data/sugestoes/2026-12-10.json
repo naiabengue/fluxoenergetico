@@ -136,20 +136,33 @@
  ],
  "hashes": {
   "1": [
-   "fb6f3e597c02a49776f12d2149d5498ade43b25de61e2f629ae75dd9385d28eb"
+   "fb6f3e597c02a49776f12d2149d5498ade43b25de61e2f629ae75dd9385d28eb",
+   "0c9b406b1e4d3dde4d6dbc15dc12ca21cca7022345522e5264495931afe0c74f"
   ],
   "2": [
    "3e7569e179627e233e8744e44ec50fefaa9d3b7a1578b6e610acc70dae147a5f"
   ],
   "3": [
-   "11efc36ba6a48e64a8f8de5a9c516be9d091d73836b8a9daf0a8272a8fbb7bd2"
+   "11efc36ba6a48e64a8f8de5a9c516be9d091d73836b8a9daf0a8272a8fbb7bd2",
+   "66c2d1a2ff1c0c802e81bc243c6eeade124d878218c4b71d5ef5228c665f6a66"
   ],
   "4": [
-   "63b79f46f2a0f05f3ef5f7322c20d6b0eb58a98e99505c781a0c85c19c8c9fae"
+   "63b79f46f2a0f05f3ef5f7322c20d6b0eb58a98e99505c781a0c85c19c8c9fae",
+   "62d0d65e19caba29dbc624fc827cecc2fa7c1141d490bcc8a6862a38c63bf9cf"
   ],
   "6": [
-   "c1af3d05a512262dc35ddc8b26dc405662ad78ae54c138e26955adb65a5cf569"
+   "c1af3d05a512262dc35ddc8b26dc405662ad78ae54c138e26955adb65a5cf569",
+   "e3732a0beeeed1f36bfda02ba1799a55cf0f8e27ef30e54829460a1a327bc6f1"
   ]
  },
- "chosen": {}
+ "chosen": {
+  "2": {
+   "at": "2026-12-10T09:27:49.097820+00:00",
+   "status": "recusada",
+   "pr": null,
+   "title": "Portugal regista incorporação renovável de 76,9% na geração elétrica em novembro",
+   "item_id": "db769645a13fc5d8",
+   "slug": null
+  }
+ }
 }
