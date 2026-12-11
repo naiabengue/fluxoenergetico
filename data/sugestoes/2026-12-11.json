@@ -1,0 +1,137 @@
+{
+ "date": "2026-12-11",
+ "built_at": "2026-12-11T08:27:01.693880+00:00",
+ "emailed_at": "2026-12-11T08:27:18.356886+00:00",
+ "agenda": [],
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": false,
+   "item_id": "647f6b6c6a6bc788",
+   "source_id": "ine-destaques",
+   "source_name": "Instituto Nacional de Estatística — INE — Destaques",
+   "url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=770284428&DESTAQUESmodo=2&xlang=pt",
+   "title": "Volume de Negócios na Indústria aumentou 10,8%",
+   "title_pt": "Volume de Negócios na Indústria aumentou 10,8%",
+   "summary": "Em outubro, o Índice de Volume de Negócios na Indústria apresentou uma variação homóloga nominal de 10,8% (7,8% no mês anterior), continuando a refletir elevados efeitos preço, em particular no domínio da energia. Excluindo o agrupamento da Energia, o volume de negócios cresceu 5,0% (4,1% em…",
+   "summary_pt": "Em outubro, o Índice de Volume de Negócios na Indústria apresentou uma variação homóloga nominal de 10,8% (7,8% no mês anterior), continuando a refletir elevados efeitos preço, em particular no domínio da energia…",
+   "published": "2026-12-10T11:00:00+00:00",
+   "lang": "pt",
+   "score": 80.0,
+   "layer": null,
+   "text_chars": 1000,
+   "estado": "pronta",
+   "canal_descoberta": "Instituto Nacional de Estatística — INE — Destaques",
+   "documento": "Instituto Nacional de Estatística — INE — Destaques",
+   "entidade": "Instituto Nacional de Estatística"
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-CANDIDATO",
+   "motivo": "sem candidato elegível nos últimos dias"
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "13a884ef2e4ade96",
+   "source_id": "acer",
+   "source_name": "Agência da UE de Cooperação dos Reguladores da Energia (ACER) — ACER — notícias",
+   "url": "https://www.acer.europa.eu/news/acer-consult-amendments-electricity-day-ahead-capacity-calculation-methodology-central-europe",
+   "title": "ACER to consult on amendments to the electricity day-ahead capacity calculation methodology for Central Europe",
+   "title_pt": "ACER vai consultar sobre alterações à metodologia de cálculo de capacidade diária para a Europa Central",
+   "summary": "Transmission system operators in the Central Europe capacity calculation region proposed amendments to the day-ahead capacity calculation methodology. As national regulators could not reach an agreement, they referred the proposal to ACER.",
+   "summary_pt": "Os operadores de redes propuseram alterações. Como os reguladores não chegaram a acordo, o tema foi remetido para a ACER.",
+   "published": "2026-12-08T14:29:00+00:00",
+   "lang": "en",
+   "score": 90,
+   "layer": null,
+   "text_chars": 3212,
+   "estado": "pronta",
+   "canal_descoberta": "Agência da UE de Cooperação dos Reguladores da Energia (ACER) — ACER — notícias",
+   "documento": "Agência da UE de Cooperação dos Reguladores da Energia (ACER) — ACER — notícias",
+   "entidade": "Agência da UE de Cooperação dos Reguladores da Energia (ACER)"
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "7ee49e40a371abfc",
+   "source_id": "ce-energia",
+   "source_name": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "url": "https://energy.ec.europa.eu/news/north-seas-energy-cooperation-advance-regional-offshore-wind-deployment-2026-12-10_en",
+   "title": "The North Seas Energy Cooperation advance on regional offshore wind deployment",
+   "title_pt": "Cooperação Energética dos Mares do Norte avança no desenvolvimento eólico offshore regional",
+   "summary": "The European Commission and energy ministers of Denmark, Germany, the Netherlands, Belgium, France, Luxembourg, Ireland and Norway met today in the North Seas Energy Cooperation format (NSEC), under the German and Commission 2026 NSEC co-Presidency.",
+   "summary_pt": "A Comissão Europeia e ministros de vários países reuniram-se hoje no formato NSEC, sob a co-presidência germânica e europeia para 2026.",
+   "published": "2026-12-09T23:00:00+00:00",
+   "lang": "en",
+   "score": 90,
+   "layer": null,
+   "text_chars": 3029,
+   "estado": "pronta",
+   "canal_descoberta": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "documento": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "entidade": "Comissão Europeia (DG Energia)"
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "FORA-ÂMBITO",
+   "motivo": "economia geral sem mecanismo energético documentado",
+   "recusado": {
+    "title": "Indústrias europeias pedem que a reforma do CELE proteja o investimento e o emprego 04/12/2026",
+    "codigos": [
+     "FORA-ÂMBITO"
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": false,
+   "item_id": "ee9ed942fe64515f",
+   "source_id": "ecb-wp",
+   "source_name": "Banco Central Europeu — BCE — Working Papers",
+   "url": "https://www.ecb.europa.eu//pub/pdf/scpwps/ecb.wp3315~dc55853ebf.en.pdf",
+   "title": "When the unthinkable happens : perceptions of monetary policy in tail events",
+   "title_pt": "Quando o impensável acontece: perceções da política monetária em eventos extremos",
+   "summary": "We study how public perceptions of monetary policy evolve when the economy experiences rare and severe supply shocks. When agents learn in real time about the distribution of the shocks and the monetary policy reaction function, they tend to underestimate the strength of the response to inflation…",
+   "summary_pt": "Estudamos como evoluem as perceções públicas da política monetária perante choques severos, tendendo a subestimar a resposta à inflação...",
+   "published": "2026-12-07T10:00:00+00:00",
+   "lang": "en",
+   "score": 76,
+   "layer": "B",
+   "text_chars": 20000,
+   "estado": "pronta",
+   "canal_descoberta": "Banco Central Europeu — BCE — Working Papers",
+   "documento": "Banco Central Europeu — BCE — Working Papers",
+   "entidade": "Banco Central Europeu"
+  }
+ ],
+ "hashes": {
+  "1": [
+   "00b7cdcfe3442acc9e7be74155d7f6cdc8d99a9ce2e1aab06ebcd6c4d483e3fb"
+  ],
+  "3": [
+   "7b88688301e5a80afe29eb7cd9ec5c612032c2ae6547acafaa85aaf32acbede4"
+  ],
+  "4": [
+   "2a59b660e3889994c2a9726aa2fb569905ebdda31fb7a793c98a48a733258498"
+  ],
+  "6": [
+   "bc9ac2df58bad778522d595a58583f3167ee385b6308ab8479b98214b7dece45"
+  ]
+ },
+ "chosen": {}
+}
