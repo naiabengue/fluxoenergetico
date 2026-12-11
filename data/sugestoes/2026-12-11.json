@@ -121,17 +121,29 @@
  ],
  "hashes": {
   "1": [
-   "00b7cdcfe3442acc9e7be74155d7f6cdc8d99a9ce2e1aab06ebcd6c4d483e3fb"
+   "00b7cdcfe3442acc9e7be74155d7f6cdc8d99a9ce2e1aab06ebcd6c4d483e3fb",
+   "005e074c474a753d36f176ae382b0831376e47f24d39bb6d00033c2ac0d72018"
   ],
   "3": [
    "7b88688301e5a80afe29eb7cd9ec5c612032c2ae6547acafaa85aaf32acbede4"
   ],
   "4": [
-   "2a59b660e3889994c2a9726aa2fb569905ebdda31fb7a793c98a48a733258498"
+   "2a59b660e3889994c2a9726aa2fb569905ebdda31fb7a793c98a48a733258498",
+   "fc160407e6b904176a5a96a94c186b8d2ba0f0a6dfefa3fb2a43b57a2c2a8ff2"
   ],
   "6": [
-   "bc9ac2df58bad778522d595a58583f3167ee385b6308ab8479b98214b7dece45"
+   "bc9ac2df58bad778522d595a58583f3167ee385b6308ab8479b98214b7dece45",
+   "5ccada2cfe49f5d2cc3fec29a14e04712a296cc9bec6ae18859912b1189567ab"
   ]
  },
- "chosen": {}
+ "chosen": {
+  "3": {
+   "at": "2026-12-11T12:02:52.461560+00:00",
+   "status": "rever",
+   "pr": 39,
+   "title": "ACER vai consultar mercado sobre metodologia de capacidade na Europa Central",
+   "item_id": "13a884ef2e4ade96",
+   "slug": "acer-vai-consultar-mercado-sobre-metodologia-de-capacidade-na-europa-central"
+  }
+ }
 }

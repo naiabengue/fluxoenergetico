@@ -9,5 +9,16 @@
    "nota": "A proposta é de 15/10 e a decisão é devida até 15/12. Verificar o parecer do Conselho Tarifário e reler todos os valores na decisão: a proposta não os transmite."
   }
  ],
- "linhas": {}
+ "linhas": {
+  "regulacao-politica/agencia-da-ue-de-cooperacao-dos-reguladores-da-energia-acer-acer-noticias": {
+   "comparacao": null,
+   "data": "2026-12-11",
+   "estatuto": null,
+   "indicador": "ACER vai consultar mercado sobre metodologia de capacidade na Europa Central",
+   "periodos": [],
+   "questao_aberta": "Quais serão os resultados detalhados da consulta pública e que impacto terão na decisão final da ACER?",
+   "ultima_peca": "acer-vai-consultar-mercado-sobre-metodologia-de-capacidade-na-europa-central",
+   "ultimo_periodo": null
+  }
+ }
 }
