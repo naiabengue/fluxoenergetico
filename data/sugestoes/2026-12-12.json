@@ -1,0 +1,137 @@
+{
+ "date": "2026-12-12",
+ "built_at": "2026-12-12T08:26:57.505368+00:00",
+ "emailed_at": "2026-12-12T08:27:16.386934+00:00",
+ "agenda": [],
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": false,
+   "item_id": "647f6b6c6a6bc788",
+   "source_id": "ine-destaques",
+   "source_name": "Instituto Nacional de Estatística — INE — Destaques",
+   "url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=770284428&DESTAQUESmodo=2&xlang=pt",
+   "title": "Volume de Negócios na Indústria aumentou 10,8%",
+   "title_pt": "Volume de Negócios na Indústria aumentou 10,8%",
+   "summary": "Em outubro, o Índice de Volume de Negócios na Indústria apresentou uma variação homóloga nominal de 10,8% (7,8% no mês anterior), continuando a refletir elevados efeitos preço, em particular no domínio da energia. Excluindo o agrupamento da Energia, o volume de negócios cresceu 5,0% (4,1% em…",
+   "summary_pt": "Em outubro, o Índice de Volume de Negócios na Indústria apresentou uma variação homóloga nominal de 10,8% (7,8% no mês anterior), continuando a refletir elevados efeitos preço, em particular no domínio da energia…",
+   "published": "2026-12-10T11:00:00+00:00",
+   "lang": "pt",
+   "score": 75.0,
+   "layer": null,
+   "text_chars": 1000,
+   "estado": "pronta",
+   "canal_descoberta": "Instituto Nacional de Estatística — INE — Destaques",
+   "documento": "Instituto Nacional de Estatística — INE — Destaques",
+   "entidade": "Instituto Nacional de Estatística"
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-CANDIDATO",
+   "motivo": "sem candidato elegível nos últimos dias"
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "8f82b3294e829c77",
+   "source_id": "ce-energia",
+   "source_name": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "url": "https://cinea.ec.europa.eu/news-events/news/renewfm-eight-solar-projects-selected-eur382-million-finland-and-bulgaria-2026-12-11_en",
+   "title": "RENEWFM: 8 solar projects selected for €38.2 million in Finland and Bulgaria",
+   "title_pt": "RENEWFM: 8 projetos solares selecionados para 38,2 milhões de euros na Finlândia e Bulgária",
+   "summary": "The European Commission has selected 8 solar photovoltaic (PV) projects under the 2026 call of the EU Renewable Energy Financing Mechanism (RENEWFM).",
+   "summary_pt": "A Comissão Europeia selecionou 8 projetos fotovoltaicos ao abrigo do convite de 2026 do RENEWFM.",
+   "published": "2026-12-10T23:00:00+00:00",
+   "lang": "en",
+   "score": 90,
+   "layer": null,
+   "text_chars": 2021,
+   "estado": "pronta",
+   "canal_descoberta": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "documento": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "entidade": "Comissão Europeia (DG Energia)"
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "111adb30272a9889",
+   "source_id": "ce-energia",
+   "source_name": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "url": "https://energy.ec.europa.eu/news/commission-publishes-opinions-eu-countries-electricity-risk-preparedness-plans-2026-12-09_en",
+   "title": "Commission publishes opinions on EU countries electricity risk-preparedness plans",
+   "title_pt": "Comissão publica pareceres sobre planos de preparação para riscos de eletricidade dos países da UE",
+   "summary": "The Commission today published its opinions on the risk-preparedness plans submitted by EU countries for the electricity sector.",
+   "summary_pt": "A Comissão publicou hoje os seus pareceres sobre os planos de preparação para riscos apresentados pelos países da UE.",
+   "published": "2026-12-08T23:00:00+00:00",
+   "lang": "en",
+   "score": 83,
+   "layer": null,
+   "text_chars": 2483,
+   "estado": "pronta",
+   "canal_descoberta": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "documento": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "entidade": "Comissão Europeia (DG Energia)"
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "FORA-ÂMBITO",
+   "motivo": "economia geral sem mecanismo energético documentado",
+   "recusado": {
+    "title": "Volume de Negócios nos Serviços cresceu 6,5%",
+    "codigos": [
+     "FORA-ÂMBITO"
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": false,
+   "item_id": "ee9ed942fe64515f",
+   "source_id": "ecb-wp",
+   "source_name": "Banco Central Europeu — BCE — Working Papers",
+   "url": "https://www.ecb.europa.eu//pub/pdf/scpwps/ecb.wp3315~dc55853ebf.en.pdf",
+   "title": "When the unthinkable happens : perceptions of monetary policy in tail events",
+   "title_pt": "Quando o impensável acontece: perceções da política monetária em eventos extremos",
+   "summary": "We study how public perceptions of monetary policy evolve when the economy experiences rare and severe supply shocks. When agents learn in real time about the distribution of the shocks and the monetary policy reaction function, they tend to underestimate the strength of the response to inflation…",
+   "summary_pt": "Estudamos como evoluem as perceções públicas da política monetária perante choques de oferta raros e graves.",
+   "published": "2026-12-07T10:00:00+00:00",
+   "lang": "en",
+   "score": 76,
+   "layer": "B",
+   "text_chars": 20000,
+   "estado": "pronta",
+   "canal_descoberta": "Banco Central Europeu — BCE — Working Papers",
+   "documento": "Banco Central Europeu — BCE — Working Papers",
+   "entidade": "Banco Central Europeu"
+  }
+ ],
+ "hashes": {
+  "1": [
+   "6f990f424e0f6bd3ac6648616d3f805726bc93aa129b6a62567532d8c1b4d4a5"
+  ],
+  "3": [
+   "e487878d9f45fb57dd9d6d3273aed07f9395eecd13fe4caadce8d1ca14f7fa1d"
+  ],
+  "4": [
+   "e9c68365f5431442dbcad6d33c907c5960cfe245b3363e3479f9d6f05f56c1ee"
+  ],
+  "6": [
+   "eb7bb4db438cd557a2b95ee663972c18679fddf0c15431e465427adea01c2a33"
+  ]
+ },
+ "chosen": {}
+}
