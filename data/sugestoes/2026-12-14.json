@@ -121,7 +121,8 @@
  ],
  "hashes": {
   "1": [
-   "6cda151ef8b07cf80465c4b2640301fec226f3f001818b9c746426b5969a8d39"
+   "6cda151ef8b07cf80465c4b2640301fec226f3f001818b9c746426b5969a8d39",
+   "c17bfe45890d809cf3b57cf68aa62956a47f2d94f16b32e17c808de8f69cbc98"
   ],
   "3": [
    "c01a1ea4e32218d33f5f59dea1063e3e85b73ce923a5e67f5b8e989cd53dac03",
@@ -129,11 +130,13 @@
   ],
   "4": [
    "d09825fd541b1dcae80cffd62b42555eea4c49b92222f57e43079c574855a8e0",
-   "d6c428c58762786258846e124052be1b75852a250206ffb920d3854b02c269b6"
+   "d6c428c58762786258846e124052be1b75852a250206ffb920d3854b02c269b6",
+   "eb24377dad9e9f2e6222c595f0d8be537dea2e8fb45d1daa3cae5f7dd820ab2f"
   ],
   "6": [
    "65dd8c907c0b2559679d43ae69506413b7505aca03dbaad781aef3533e664880",
-   "114c1be3eb725e21a4e101197a77ae74baac9e469c904241c4503f887a49646f"
+   "114c1be3eb725e21a4e101197a77ae74baac9e469c904241c4503f887a49646f",
+   "314165404afae911e9c14f1742372f3ac7a87ff1b567e25b9c55834507b9cb74"
   ]
  },
  "chosen": {
@@ -144,6 +147,14 @@
    "title": "Volume de negócios na indústria nacional cresce 10,8% em outubro de 2026",
    "item_id": "647f6b6c6a6bc788",
    "slug": null
+  },
+  "3": {
+   "at": "2026-12-14T09:57:43.172544+00:00",
+   "status": "rever",
+   "pr": 41,
+   "title": "Comissão Europeia publica pareceres sobre planos de preparação para riscos",
+   "item_id": "111adb30272a9889",
+   "slug": "comissao-europeia-publica-pareceres-sobre-planos-de-preparacao-para-riscos"
   }
  }
 }
