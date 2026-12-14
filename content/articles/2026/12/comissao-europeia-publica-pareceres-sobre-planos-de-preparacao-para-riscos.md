@@ -41,7 +41,7 @@ ai:
   review: pr
 score: 83
 chart: media/comissao-europeia-publica-pareceres-sobre-planos-de-preparacao-para-riscos-visual.png
-image: null
+image: media/20261214-comissao-europeia-publica-pareceres-sobre-planos-de-preparac.jpg
 ---
 
 ## O que aconteceu

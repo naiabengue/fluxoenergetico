@@ -47,6 +47,15 @@
   "published": "2026-12-14T09:35:48.265938+00:00",
   "slides": 6
  },
+ "comissao-europeia-publica-pareceres-sobre-planos-de-preparacao-para-riscos": {
+  "ai_cover": true,
+  "ai_images": 5,
+  "folder": "instagram/2026-12-14/comissao-europeia-publica-pareceres-sobre-planos-de-preparacao-para-riscos",
+  "image_model": "flux-1-schnell",
+  "media_id": null,
+  "prepared": "2026-12-14T10:02:08.545585+00:00",
+  "slides": 7
+ },
  "como-a-eia-gere-as-discrepancias-nos-dados-de-oferta-e-procura-de-energia": {
   "ai_cover": false,
   "folder": "instagram/2026-11-20/como-a-eia-gere-as-discrepancias-nos-dados-de-oferta-e-procura-de-energia",
