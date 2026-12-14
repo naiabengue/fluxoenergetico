@@ -10,6 +10,16 @@
   }
  ],
  "linhas": {
+  "combustiveis-petroleo/u-s-energy-information-administration-brent-spot": {
+   "comparacao": null,
+   "data": "2026-12-14",
+   "estatuto": null,
+   "indicador": "Brent a 101,36 dólares e euro a 1,0820 dólares",
+   "periodos": [],
+   "questao_aberta": null,
+   "ultima_peca": "brent-a-101-36-dolares-e-euro-a-1-0820-dolares",
+   "ultimo_periodo": null
+  },
   "regulacao-politica/agencia-da-ue-de-cooperacao-dos-reguladores-da-energia-acer-acer-noticias": {
    "comparacao": null,
    "data": "2026-12-11",
