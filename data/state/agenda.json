@@ -20,6 +20,18 @@
    "ultima_peca": "brent-a-101-36-dolares-e-euro-a-1-0820-dolares",
    "ultimo_periodo": null
   },
+  "dados-indicadores/instituto-nacional-de-estatistica-ine-destaques": {
+   "comparacao": "A variação homóloga do IPC diminuiu 0,4 pontos percentuais face ao mês anterior.",
+   "data": "2026-12-15",
+   "estatuto": "observado",
+   "indicador": "Taxa de variação homóloga do IPC diminuiu para 3,4% em novembro",
+   "periodos": [
+    "novembro de 2026"
+   ],
+   "questao_aberta": null,
+   "ultima_peca": "taxa-de-variacao-homologa-do-ipc-diminuiu-para-3-4-em-novembro",
+   "ultimo_periodo": "novembro de 2026"
+  },
   "regulacao-politica/agencia-da-ue-de-cooperacao-dos-reguladores-da-energia-acer-acer-noticias": {
    "comparacao": null,
    "data": "2026-12-11",

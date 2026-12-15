@@ -130,11 +130,22 @@
    "b3f71f927ef63dacefc767d10dbe5af4cbedf28dfd02156dca7549e997d207fd"
   ],
   "3": [
-   "fcc1f0cb325e397eae84d303ae63c2d07ddd4784c448a68e1a1b15af756b0cee"
+   "fcc1f0cb325e397eae84d303ae63c2d07ddd4784c448a68e1a1b15af756b0cee",
+   "427f5868097c2330f486addcc240bdb9d18c8d44c1dd5e4c8e743492d32f6ae9"
   ],
   "4": [
-   "b7394e88863b8eaba7cf6463dfba1e9621a1a7efbbcdc24896a8a1b6f5fdc17d"
+   "b7394e88863b8eaba7cf6463dfba1e9621a1a7efbbcdc24896a8a1b6f5fdc17d",
+   "f907bd882182d68c9739b71c5616e3d036fd88bc506a6a9fce62ff326f7eb02b"
   ]
  },
- "chosen": {}
+ "chosen": {
+  "1": {
+   "at": "2026-12-15T11:57:15.953496+00:00",
+   "status": "rever",
+   "pr": 42,
+   "title": "Taxa de variação homóloga do IPC diminuiu para 3,4% em novembro",
+   "item_id": "6ff28bcb9277046f",
+   "slug": "taxa-de-variacao-homologa-do-ipc-diminuiu-para-3-4-em-novembro"
+  }
+ }
 }
