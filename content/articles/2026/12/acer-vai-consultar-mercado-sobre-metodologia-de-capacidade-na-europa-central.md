@@ -45,7 +45,7 @@ ai:
   review: pr
 score: 90
 chart: null
-image: null
+image: media/20261211-acer-vai-consultar-mercado-sobre-metodologia-de-capacidade-n.jpg
 ---
 
 ## O que aconteceu
