@@ -1,0 +1,140 @@
+{
+ "date": "2026-12-15",
+ "built_at": "2026-12-15T08:27:03.088464+00:00",
+ "emailed_at": "2026-12-15T08:27:19.847678+00:00",
+ "agenda": [
+  {
+   "assunto": "ERSE: decisão final das tarifas de eletricidade para 2027",
+   "dispara_em": "2026-12-15",
+   "estado": "agenda com data",
+   "fonte": "erse.pt — comunicados",
+   "id": "erse-tarifas-2027",
+   "nota": "A proposta é de 15/10 e a decisão é devida até 15/12. Verificar o parecer do Conselho Tarifário e reler todos os valores na decisão: a proposta não os transmite."
+  }
+ ],
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": false,
+   "item_id": "6ff28bcb9277046f",
+   "source_id": "ine-destaques",
+   "source_name": "Instituto Nacional de Estatística — INE — Destaques",
+   "url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=770570355&DESTAQUESmodo=2&xlang=pt",
+   "title": "Taxa de variação homóloga do IPC diminuiu para 3,4%",
+   "title_pt": "Taxa de variação homóloga do IPC diminuiu para 3,4%",
+   "summary": "A variação homóloga do Índice de Preços no Consumidor (IPC) foi 3,4% em novembro de 2026, taxa inferior em 0,4 pontos percentuais (p.p.) à registada no mês anterior. A desaceleração do IPC é explicada essencialmente pela diminuição do preço dos combustíveis e dos hotéis. O indicador de inflação…",
+   "summary_pt": "A variação homóloga do Índice de Preços no Consumidor (IPC) foi 3,4% em novembro de 2026, taxa inferior em 0,4 pontos percentuais (p.p.) à registada no mês anterior. A desaceleração do IPC é explicada essencialmente…",
+   "published": "2026-12-14T11:00:00+00:00",
+   "lang": "pt",
+   "score": 90,
+   "layer": null,
+   "text_chars": 1719,
+   "estado": "pronta",
+   "canal_descoberta": "Instituto Nacional de Estatística — INE — Destaques",
+   "documento": "Instituto Nacional de Estatística — INE — Destaques",
+   "entidade": "Instituto Nacional de Estatística"
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (0 caracteres)",
+   "recusado": {
+    "title": "FuelsEurope pede à UE que reconheça o contributo dos combustíveis sustentáveis para as metas de CO2 10/12/2026",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "9cd8a7ace6ce7e24",
+   "source_id": "acer",
+   "source_name": "Agência da UE de Cooperação dos Reguladores da Energia (ACER) — ACER — notícias",
+   "url": "https://www.acer.europa.eu/news/acer-amends-harmonised-allocation-rules-and-requirements-single-allocation-platform",
+   "title": "ACER amends the harmonised allocation rules and requirements for the single allocation platform",
+   "title_pt": "A ACER altera as regras de atribuição harmonizadas e os requisitos para a plataforma de atribuição única",
+   "summary": "The TSOs proposed to amend the harmonised allocation rules for long-term electricity transmission rights and the requirements for the single allocation platform. ACER approved both proposals, with some clarifications and revisions.",
+   "summary_pt": "Os TSOs propuseram alterar as regras para direitos de transmissão de eletricidade a longo prazo. A ACER aprovou ambas as propostas com revisões.",
+   "published": "2026-12-14T11:05:00+00:00",
+   "lang": "en",
+   "score": 95,
+   "layer": null,
+   "text_chars": 2710,
+   "estado": "pronta",
+   "canal_descoberta": "Agência da UE de Cooperação dos Reguladores da Energia (ACER) — ACER — notícias",
+   "documento": "Agência da UE de Cooperação dos Reguladores da Energia (ACER) — ACER — notícias",
+   "entidade": "Agência da UE de Cooperação dos Reguladores da Energia (ACER)"
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "7ee49e40a371abfc",
+   "source_id": "ce-energia",
+   "source_name": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "url": "https://energy.ec.europa.eu/news/north-seas-energy-cooperation-advance-regional-offshore-wind-deployment-2026-12-10_en",
+   "title": "The North Seas Energy Cooperation advance on regional offshore wind deployment",
+   "title_pt": "A Cooperação Energética dos Mares do Norte avança na implementação de energia eólica offshore regional",
+   "summary": "The European Commission and energy ministers of Denmark, Germany, the Netherlands, Belgium, France, Luxembourg, Ireland and Norway met today in the North Seas Energy Cooperation format (NSEC), under the German and Commission 2026 NSEC co-Presidency.",
+   "summary_pt": "A Comissão Europeia e ministros da energia de vários países reuniram-se no formato NSEC, sob a co-presidência alemã e da Comissão para 2026.",
+   "published": "2026-12-09T23:00:00+00:00",
+   "lang": "en",
+   "score": 83,
+   "layer": null,
+   "text_chars": 3029,
+   "estado": "pronta",
+   "canal_descoberta": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "documento": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "entidade": "Comissão Europeia (DG Energia)"
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "FORA-ÂMBITO",
+   "motivo": "economia geral sem mecanismo energético documentado",
+   "recusado": {
+    "title": "Produção na Construção cresceu 0,9%",
+    "codigos": [
+     "FORA-ÂMBITO"
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": true,
+   "codigo_motivo": "FORA-ÂMBITO",
+   "motivo": "economia geral sem mecanismo energético documentado",
+   "recusado": {
+    "title": "Circular economy - material flows",
+    "codigos": [
+     "FORA-ÂMBITO"
+    ]
+   }
+  }
+ ],
+ "hashes": {
+  "1": [
+   "b3f71f927ef63dacefc767d10dbe5af4cbedf28dfd02156dca7549e997d207fd"
+  ],
+  "3": [
+   "fcc1f0cb325e397eae84d303ae63c2d07ddd4784c448a68e1a1b15af756b0cee"
+  ],
+  "4": [
+   "b7394e88863b8eaba7cf6463dfba1e9621a1a7efbbcdc24896a8a1b6f5fdc17d"
+  ]
+ },
+ "chosen": {}
+}
