@@ -41,7 +41,7 @@ ai:
   review: pr
 score: 85
 chart: media/taxa-de-variacao-homologa-do-ipc-diminuiu-para-3-4-em-novembro-visual.png
-image: null
+image: media/20261215-taxa-de-variacao-homologa-do-ipc-diminuiu-para-3-4-em-novemb.jpg
 ---
 
 ## O que aconteceu
