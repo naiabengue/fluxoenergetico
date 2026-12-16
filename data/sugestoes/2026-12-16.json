@@ -1,0 +1,152 @@
+{
+ "date": "2026-12-16",
+ "built_at": "2026-12-16T08:27:02.378870+00:00",
+ "emailed_at": "2026-12-16T08:27:18.592164+00:00",
+ "agenda": [
+  {
+   "assunto": "ERSE: decisão final das tarifas de eletricidade para 2027",
+   "dispara_em": "2026-12-15",
+   "estado": "agenda com data",
+   "fonte": "erse.pt — comunicados",
+   "id": "erse-tarifas-2027",
+   "nota": "A proposta é de 15/10 e a decisão é devida até 15/12. Verificar o parecer do Conselho Tarifário e reler todos os valores na decisão: a proposta não os transmite."
+  }
+ ],
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": false,
+   "item_id": "c42bd356432b9598",
+   "source_id": "erse-comunicados",
+   "source_name": "ERSE — comunicados",
+   "url": "https://www.erse.pt/media/ui0jeef1/comunicado-atualização-tarifas-gás-_-dez2026_vf.pdf",
+   "title": "ERSE atualiza preço da tarifa de energia no mercado regulado do setor do gás",
+   "title_pt": "ERSE atualiza preço da tarifa de energia no mercado regulado do setor do gás",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-15T12:00:00+00:00",
+   "lang": "pt",
+   "score": 100,
+   "layer": null,
+   "text_chars": 3494,
+   "estado": "pronta",
+   "canal_descoberta": "ERSE — comunicados",
+   "documento": "ERSE — comunicados",
+   "entidade": "ERSE"
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": false,
+   "item_id": "250ffd9b3a92fb11",
+   "source_id": "erse-comunicados",
+   "source_name": "ERSE — comunicados",
+   "url": "https://www.erse.pt/media/h5mjfgfu/comunicado-tegme-2027-_vfinal.pdf",
+   "title": "ERSE aprova Tarifas da Entidade Gestora da Rede de Mobilidade Elétrica em 2027",
+   "title_pt": "ERSE aprova Tarifas da Entidade Gestora da Rede de Mobilidade Elétrica em 2027",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-15T12:00:00+00:00",
+   "lang": "pt",
+   "score": 100,
+   "layer": null,
+   "text_chars": 5787,
+   "estado": "pronta",
+   "canal_descoberta": "ERSE — comunicados",
+   "documento": "ERSE — comunicados",
+   "entidade": "ERSE"
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "8f82b3294e829c77",
+   "source_id": "ce-energia",
+   "source_name": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "url": "https://cinea.ec.europa.eu/news-events/news/renewfm-eight-solar-projects-selected-eur382-million-finland-and-bulgaria-2026-12-11_en",
+   "title": "RENEWFM: 8 solar projects selected for €38.2 million in Finland and Bulgaria",
+   "title_pt": "RENEWFM: 8 projetos solares selecionados para 38,2 milhões de euros na Finlândia e na Bulgária",
+   "summary": "The European Commission has selected 8 solar photovoltaic (PV) projects under the 2026 call of the EU Renewable Energy Financing Mechanism (RENEWFM).",
+   "summary_pt": "A Comissão Europeia selecionou 8 projetos solares fotovoltaicos ao abrigo da convocatória de 2026 do RENEWFM.",
+   "published": "2026-12-10T23:00:00+00:00",
+   "lang": "en",
+   "score": 83,
+   "layer": null,
+   "text_chars": 2021,
+   "estado": "pronta",
+   "canal_descoberta": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "documento": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "entidade": "Comissão Europeia (DG Energia)"
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "6d57c72dc2d15004",
+   "source_id": "acer",
+   "source_name": "Agência da UE de Cooperação dos Reguladores da Energia (ACER) — ACER — notícias",
+   "url": "https://www.acer.europa.eu/news/acer-calls-greater-transparency-proposed-slovenian-gas-transmission-tariff-methodology",
+   "title": "ACER calls for greater transparency in the proposed Slovenian gas transmission tariff methodology",
+   "title_pt": "ACER apela a maior transparência na proposta de metodologia de tarifas de transporte de gás na Eslovénia",
+   "summary": "ACER releases its report on the Slovenian gas transmission tariffs, assessing whether the proposed reference price methodology complies with the requirements of the EU Network Code on Harmonised Transmission Tariff Structures (NC TAR).",
+   "summary_pt": "A ACER publica relatório sobre as tarifas de transporte de gás na Eslovénia, avaliando a conformidade com as regras da UE.",
+   "published": "2026-12-10T09:37:00+00:00",
+   "lang": "en",
+   "score": 73.0,
+   "layer": null,
+   "text_chars": 3709,
+   "estado": "pronta",
+   "canal_descoberta": "Agência da UE de Cooperação dos Reguladores da Energia (ACER) — ACER — notícias",
+   "documento": "Agência da UE de Cooperação dos Reguladores da Energia (ACER) — ACER — notícias",
+   "entidade": "Agência da UE de Cooperação dos Reguladores da Energia (ACER)"
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "FORA-ÂMBITO",
+   "motivo": "economia geral sem mecanismo energético documentado",
+   "recusado": {
+    "title": "Produção na Construção cresceu 0,9%",
+    "codigos": [
+     "FORA-ÂMBITO"
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": true,
+   "codigo_motivo": "FORA-ÂMBITO",
+   "motivo": "economia geral sem mecanismo energético documentado",
+   "recusado": {
+    "title": "Circular economy - material flows",
+    "codigos": [
+     "FORA-ÂMBITO"
+    ]
+   }
+  }
+ ],
+ "hashes": {
+  "1": [
+   "820967f4fd5ff5c51b60f7f8073b9ab2ddc77aba4641b199295d4fcc521ed9f5"
+  ],
+  "2": [
+   "5624f0564966d9c63d9540cfca340502db53c4eefac3c1b70846d19a1ff96b0c"
+  ],
+  "3": [
+   "237628096b08bf05150ca49041e3a74968bd2062020edda6eb26493fed60c1b5"
+  ],
+  "4": [
+   "8c226cdd35d05d70a5e9f4bffb995632926e6dd7665d9f6436fccf332756f356"
+  ]
+ },
+ "chosen": {}
+}
