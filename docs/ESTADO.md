@@ -2,6 +2,7 @@
 
 | Início (UTC) | Novos | Fontes com erro | Publicados | Revisão | Rejeitados | Pedidos IA |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-16T07:18 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
 | 2026-12-16T06:21 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
 | 2026-12-16T02:28 | 6 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
 | 2026-12-15T11:20 | 10 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena | 0 | 0 | 0 | 0 |
@@ -15,4 +16,3 @@
 | 2026-12-14T06:23 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, acer | 1 | 0 | 0 | 0 |
 | 2026-12-13T21:56 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena | 0 | 0 | 0 | 0 |
 | 2026-12-13T06:21 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena | 0 | 0 | 0 | 0 |
-| 2026-12-12T22:29 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena | 0 | 0 | 0 | 0 |
