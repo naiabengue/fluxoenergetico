@@ -145,12 +145,14 @@
   ],
   "3": [
    "237628096b08bf05150ca49041e3a74968bd2062020edda6eb26493fed60c1b5",
-   "3617c353e206b91a542170344d423a00e2cbe1d05e15b6a04eeea2fe177a85ac"
+   "3617c353e206b91a542170344d423a00e2cbe1d05e15b6a04eeea2fe177a85ac",
+   "5fecd37f5d3c897e5c038f71b12b41b54bf01e0c29fc572b4be0d20ac62b13c5"
   ],
   "4": [
    "8c226cdd35d05d70a5e9f4bffb995632926e6dd7665d9f6436fccf332756f356",
    "d39784ec9c6774470c56766f38ae0cc3ec3605d61a88e012beca1a50723e02f4",
-   "d2b1ebd7cfd55bfa4e0515eb92e7aea5bd80e379e62dd9598acb036bbac7ca82"
+   "d2b1ebd7cfd55bfa4e0515eb92e7aea5bd80e379e62dd9598acb036bbac7ca82",
+   "b16c1423da3c668c0d636f28fab5916c262d4f07006d2be0d42227a41901c5bb"
   ]
  },
  "chosen": {
@@ -169,6 +171,14 @@
    "title": "Mecanismo europeu financia oito projetos solares na Finlândia e Bulgária",
    "item_id": "8f82b3294e829c77",
    "slug": "mecanismo-europeu-financia-oito-projetos-solares-na-finlandia-e-bulgaria"
+  },
+  "2": {
+   "at": "2026-12-16T14:05:17.829591+00:00",
+   "status": "recusada",
+   "pr": null,
+   "title": "ERSE fixa tarifas da Entidade Gestora da Rede de Mobilidade Elétrica para 2027",
+   "item_id": "250ffd9b3a92fb11",
+   "slug": null
   }
  }
 }
