@@ -48,7 +48,7 @@ ai:
   review: pr
 score: 95
 chart: media/erse-atualiza-tarifa-de-energia-do-mercado-regulado-do-gas-em-portugal-continent-visual.png
-image: null
+image: media/20261216-erse-atualiza-tarifa-de-energia-do-mercado-regulado-do-gas-e.jpg
 ---
 
 ## O que aconteceu
