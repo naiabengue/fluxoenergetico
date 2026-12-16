@@ -139,14 +139,26 @@
    "820967f4fd5ff5c51b60f7f8073b9ab2ddc77aba4641b199295d4fcc521ed9f5"
   ],
   "2": [
-   "5624f0564966d9c63d9540cfca340502db53c4eefac3c1b70846d19a1ff96b0c"
+   "5624f0564966d9c63d9540cfca340502db53c4eefac3c1b70846d19a1ff96b0c",
+   "25facd1879248ee62269e072bfbf25faf3f4bf969483f66e5c06ccd45186be71"
   ],
   "3": [
-   "237628096b08bf05150ca49041e3a74968bd2062020edda6eb26493fed60c1b5"
+   "237628096b08bf05150ca49041e3a74968bd2062020edda6eb26493fed60c1b5",
+   "3617c353e206b91a542170344d423a00e2cbe1d05e15b6a04eeea2fe177a85ac"
   ],
   "4": [
-   "8c226cdd35d05d70a5e9f4bffb995632926e6dd7665d9f6436fccf332756f356"
+   "8c226cdd35d05d70a5e9f4bffb995632926e6dd7665d9f6436fccf332756f356",
+   "d39784ec9c6774470c56766f38ae0cc3ec3605d61a88e012beca1a50723e02f4"
   ]
  },
- "chosen": {}
+ "chosen": {
+  "1": {
+   "at": "2026-12-16T12:03:09.125702+00:00",
+   "status": "rever",
+   "pr": 43,
+   "title": "ERSE atualiza tarifa de energia do mercado regulado do gás em Portugal continental",
+   "item_id": "c42bd356432b9598",
+   "slug": "erse-atualiza-tarifa-de-energia-do-mercado-regulado-do-gas-em-portugal-continent"
+  }
+ }
 }

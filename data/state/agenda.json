@@ -32,6 +32,18 @@
    "ultima_peca": "taxa-de-variacao-homologa-do-ipc-diminuiu-para-3-4-em-novembro",
    "ultimo_periodo": "novembro de 2026"
   },
+  "eletricidade-gas/erse-comunicados": {
+   "comparacao": "A fatura média mensal para um casal sem filhos no primeiro escalão passa a ser 17,71 €, com uma variação de +0,33 €, enquanto para um casal com dois filhos no segundo escalão fixa-se em 33,23 €, com uma variação de +0,70 €.",
+   "data": "2026-12-16",
+   "estatuto": "estimativa",
+   "indicador": "ERSE atualiza tarifa de energia do mercado regulado do gás em Portugal continental",
+   "periodos": [
+    "2026-2027"
+   ],
+   "questao_aberta": null,
+   "ultima_peca": "erse-atualiza-tarifa-de-energia-do-mercado-regulado-do-gas-em-portugal-continent",
+   "ultimo_periodo": "2026-2027"
+  },
   "regulacao-politica/agencia-da-ue-de-cooperacao-dos-reguladores-da-energia-acer-acer-noticias": {
    "comparacao": null,
    "data": "2026-12-11",
