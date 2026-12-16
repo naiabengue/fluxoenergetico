@@ -41,7 +41,7 @@ ai:
   review: pr
 score: 83
 chart: media/mecanismo-europeu-financia-oito-projetos-solares-na-finlandia-e-bulgaria-visual.png
-image: null
+image: media/20261216-mecanismo-europeu-financia-oito-projetos-solares-na-finlandi.jpg
 ---
 
 ## O que aconteceu
