@@ -1,0 +1,164 @@
+{
+ "date": "2026-12-17",
+ "built_at": "2026-12-17T08:26:59.002587+00:00",
+ "emailed_at": "2026-12-17T08:27:15.515381+00:00",
+ "agenda": [
+  {
+   "assunto": "ERSE: decisão final das tarifas de eletricidade para 2027",
+   "dispara_em": "2026-12-15",
+   "estado": "agenda com data",
+   "fonte": "erse.pt — comunicados",
+   "id": "erse-tarifas-2027",
+   "nota": "A proposta é de 15/10 e a decisão é devida até 15/12. Verificar o parecer do Conselho Tarifário e reler todos os valores na decisão: a proposta não os transmite."
+  }
+ ],
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": false,
+   "item_id": "9151cf2a0ca07aed",
+   "source_id": "ine-destaques",
+   "source_name": "Instituto Nacional de Estatística — INE — Destaques",
+   "url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=770283980&DESTAQUESmodo=2&xlang=pt",
+   "title": "Preços na Produção Industrial aumentaram 10,0%",
+   "title_pt": "Preços na Produção Industrial aumentaram 10,0%",
+   "summary": "O Índice de Preços na Produção Industrial (IPPI) registou uma variação homóloga de 10,0% em novembro, ligeiramente inferior à observada no mês anterior (10,2%). Esta evolução continua a refletir, sobretudo, o aumento dos preços da Energia e, em menor grau, dos Bens Intermédios, que contribuíram, em…",
+   "summary_pt": "O Índice de Preços na Produção Industrial (IPPI) registou uma variação homóloga de 10,0% em novembro, ligeiramente inferior à observada no mês anterior (10,2%). Esta evolução continua a refletir, sobretudo, o aumento…",
+   "published": "2026-12-16T11:00:00+00:00",
+   "lang": "pt",
+   "score": 90,
+   "layer": null,
+   "text_chars": 776,
+   "estado": "pronta",
+   "canal_descoberta": "Instituto Nacional de Estatística — INE — Destaques",
+   "documento": "Instituto Nacional de Estatística — INE — Destaques",
+   "entidade": "Instituto Nacional de Estatística"
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": false,
+   "item_id": "e5083d5104304f97",
+   "source_id": "apren",
+   "source_name": "APREN — notícias",
+   "url": "https://www.apren.pt/wp-content/uploads/2026/12/11122026_Boletim_Novembro_Renovaveis-garantem-77-da-eletricidade-em-Portugal-com-forte-impulso-da-energia-eolica-e-hidrica.-v1.pdf",
+   "title": "Novembro: Renováveis garantem quase 77% da eletricidade em Portugal com forte impulso da energia eólica e hídrica",
+   "title_pt": "Novembro: Renováveis garantem quase 77% da eletricidade em Portugal com forte impulso da energia eólica e hídrica",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-15T10:35:46+00:00",
+   "lang": "pt",
+   "score": 88,
+   "layer": null,
+   "text_chars": 5230,
+   "estado": "pronta",
+   "canal_descoberta": "APREN — notícias",
+   "documento": "APREN — notícias",
+   "entidade": "APREN"
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "42d42b053db94bf5",
+   "source_id": "eurostat-se",
+   "source_name": "Eurostat — Statistics Explained (novos e atualizados)",
+   "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Energy_efficiency_statistics",
+   "title": "Energy efficiency statistics",
+   "title_pt": "Estatísticas de eficiência energética",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-16T12:00:00+00:00",
+   "lang": "en",
+   "score": 95,
+   "layer": null,
+   "text_chars": 14723,
+   "estado": "pronta",
+   "canal_descoberta": "Eurostat — Statistics Explained (novos e atualizados)",
+   "documento": "Eurostat — Statistics Explained (novos e atualizados)",
+   "entidade": "Eurostat"
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "cd32243d9b5385bf",
+   "source_id": "acer",
+   "source_name": "Agência da UE de Cooperação dos Reguladores da Energia (ACER) — ACER — notícias",
+   "url": "https://www.acer.europa.eu/news/acer-amends-methodology-eu-electricity-market-coupling-algorithms",
+   "title": "ACER amends the methodology for EU electricity market coupling algorithms",
+   "title_pt": "ACER altera metodologia para algoritmos de acoplamento do mercado de eletricidade da UE",
+   "summary": "ACER has approved amendments to the methodology for the price coupling algorithm, continuous trading matching algorithm and intraday auction algorithm, used in the EU day-ahead and intraday electricity markets.",
+   "summary_pt": "A ACER aprovou alterações à metodologia dos algoritmos de acoplamento de preços, negociação contínua e leilão intradiano nos mercados da UE.",
+   "published": "2026-12-16T11:38:00+00:00",
+   "lang": "en",
+   "score": 95,
+   "layer": null,
+   "text_chars": 2118,
+   "estado": "pronta",
+   "canal_descoberta": "Agência da UE de Cooperação dos Reguladores da Energia (ACER) — ACER — notícias",
+   "documento": "Agência da UE de Cooperação dos Reguladores da Energia (ACER) — ACER — notícias",
+   "entidade": "Agência da UE de Cooperação dos Reguladores da Energia (ACER)"
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": false,
+   "item_id": "3f217b366f5673d3",
+   "source_id": "ine-destaques",
+   "source_name": "Instituto Nacional de Estatística — INE — Destaques",
+   "url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=770283567&DESTAQUESmodo=2&xlang=pt",
+   "title": "Vendas de produtos e prestação de serviços industriais diminuíram 2,1%, em termos nominais",
+   "title_pt": "Vendas de produtos e prestação de serviços industriais diminuíram 2,1%, em termos nominais",
+   "summary": "De acordo com os resultados definitivos do Inquérito Anual à Produção Industrial, em 2025, o total das vendas de produtos e da prestação de serviços registou uma diminuição nominal de 2,1%, fixando-se em 112,5 mil milhões de euros (Divisões 10 a 33, e parcialmente 35 e 38, da CAE Rev.4). Esta…",
+   "summary_pt": "De acordo com os resultados definitivos do Inquérito Anual à Produção Industrial, em 2025, o total das vendas de produtos e da prestação de serviços registou uma diminuição nominal de 2,1%, fixando-se em 112,5 mil…",
+   "published": "2026-12-16T11:00:00+00:00",
+   "lang": "pt",
+   "score": 100,
+   "layer": "B",
+   "text_chars": 2255,
+   "estado": "pronta",
+   "canal_descoberta": "Instituto Nacional de Estatística — INE — Destaques",
+   "documento": "Instituto Nacional de Estatística — INE — Destaques",
+   "entidade": "Instituto Nacional de Estatística"
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": true,
+   "codigo_motivo": "FORA-ÂMBITO",
+   "motivo": "economia geral sem mecanismo energético documentado",
+   "recusado": {
+    "title": "Circular economy - material flows",
+    "codigos": [
+     "FORA-ÂMBITO"
+    ]
+   }
+  }
+ ],
+ "hashes": {
+  "1": [
+   "6f0c16fe3822df63287888ddfefdabe8836d6a62452881dcedc16085a39fe68b"
+  ],
+  "2": [
+   "ef3d8d843fd4111c8b43da90079288c2f74f5824e083e26266ebfcd932a99c2e"
+  ],
+  "3": [
+   "516ff34b0ae3e9736a28207050ce7679c77a3d41d31b3afdcfd4404842c8814f"
+  ],
+  "4": [
+   "85f4727a335c0286616e8d241515bf109d3626397f66492ff16854cf454c65dc"
+  ],
+  "5": [
+   "e5fe9518081031c9dea9fe0bf7690f342bc0acabdfeb0fb8e42659a8959f45e8"
+  ]
+ },
+ "chosen": {}
+}
