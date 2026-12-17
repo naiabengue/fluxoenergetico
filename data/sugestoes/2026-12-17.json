@@ -145,20 +145,33 @@
  ],
  "hashes": {
   "1": [
-   "6f0c16fe3822df63287888ddfefdabe8836d6a62452881dcedc16085a39fe68b"
+   "6f0c16fe3822df63287888ddfefdabe8836d6a62452881dcedc16085a39fe68b",
+   "4f4bc0d981cff8c6ac98f829c26f39577211836227538b4429c809a532137bee"
   ],
   "2": [
-   "ef3d8d843fd4111c8b43da90079288c2f74f5824e083e26266ebfcd932a99c2e"
+   "ef3d8d843fd4111c8b43da90079288c2f74f5824e083e26266ebfcd932a99c2e",
+   "659db87e94f4a074ad7115e50b8e353a08ff1bf13364df189372402d3c7480f0"
   ],
   "3": [
    "516ff34b0ae3e9736a28207050ce7679c77a3d41d31b3afdcfd4404842c8814f"
   ],
   "4": [
-   "85f4727a335c0286616e8d241515bf109d3626397f66492ff16854cf454c65dc"
+   "85f4727a335c0286616e8d241515bf109d3626397f66492ff16854cf454c65dc",
+   "3666bf22d22c75dc0cdfe6521375ca7b0fbff47cb737f91e3bf7d57dde0ebb44"
   ],
   "5": [
-   "e5fe9518081031c9dea9fe0bf7690f342bc0acabdfeb0fb8e42659a8959f45e8"
+   "e5fe9518081031c9dea9fe0bf7690f342bc0acabdfeb0fb8e42659a8959f45e8",
+   "39c1561820f21c11102683046b8be8989d01d2af7d11593b262494131a420bc1"
   ]
  },
- "chosen": {}
+ "chosen": {
+  "3": {
+   "at": "2026-12-17T12:02:58.269825+00:00",
+   "status": "recusada",
+   "pr": null,
+   "title": "Consumo de energia na União Europeia em 2025 face às metas de eficiência",
+   "item_id": "42d42b053db94bf5",
+   "slug": null
+  }
+ }
 }
