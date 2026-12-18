@@ -46,7 +46,7 @@ ai:
   review: pr
 score: 93
 chart: media/bruxelas-da-dois-meses-a-portugal-para-transpor-regras-de-eficiencia-energetica-visual.png
-image: null
+image: media/20261218-bruxelas-da-dois-meses-a-portugal-para-transpor-regras-de-ef.jpg
 ---
 
 ## O que aconteceu
