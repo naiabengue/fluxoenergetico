@@ -1,0 +1,176 @@
+{
+ "date": "2026-12-18",
+ "built_at": "2026-12-18T08:27:06.682406+00:00",
+ "emailed_at": "2026-12-18T08:27:20.987118+00:00",
+ "agenda": [
+  {
+   "assunto": "ERSE: decisão final das tarifas de eletricidade para 2027",
+   "dispara_em": "2026-12-15",
+   "estado": "agenda com data",
+   "fonte": "erse.pt — comunicados",
+   "id": "erse-tarifas-2027",
+   "nota": "A proposta é de 15/10 e a decisão é devida até 15/12. Verificar o parecer do Conselho Tarifário e reler todos os valores na decisão: a proposta não os transmite."
+  }
+ ],
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": false,
+   "item_id": "e6eb851ee01677d6",
+   "source_id": "apren",
+   "source_name": "APREN — notícias",
+   "url": "https://greensavers.sapo.pt/bruxelas-da-dois-meses-a-portugal-para-transpor-regras-sobre-eficiencia-energetica-nos-edificios/",
+   "title": "Bruxelas dá dois meses a Portugal para transpor regras sobre eficiência energética nos edifícios",
+   "title_pt": "Bruxelas dá dois meses a Portugal para transpor regras sobre eficiência energética nos edifícios",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-17T10:26:02+00:00",
+   "lang": "pt",
+   "score": 93,
+   "layer": null,
+   "text_chars": 5626,
+   "estado": "pronta",
+   "canal_descoberta": "APREN — notícias",
+   "documento": "sapo.pt",
+   "entidade": "APREN"
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": false,
+   "item_id": "027b5c823867df31",
+   "source_id": "apren",
+   "source_name": "APREN — notícias",
+   "url": "https://jornaleconomico.sapo.pt/noticias/compra-de-eletricidade-a-espanha-dispara-mais-de-40/",
+   "title": "Compra de eletricidade a Espanha dispara mais de 40%",
+   "title_pt": "Compra de eletricidade a Espanha dispara mais de 40%",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-17T10:14:28+00:00",
+   "lang": "pt",
+   "score": 93,
+   "layer": null,
+   "text_chars": 5121,
+   "estado": "pronta",
+   "canal_descoberta": "APREN — notícias",
+   "documento": "sapo.pt",
+   "entidade": "APREN"
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "95d9c5c77a8d9b2f",
+   "source_id": "ce-energia",
+   "source_name": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "url": "https://energy.ec.europa.eu/news/commission-publishes-new-study-cybersecurity-gas-oil-and-hydrogen-sectors-2026-12-16_en",
+   "title": "Commission publishes new study on cybersecurity of the gas, oil and hydrogen sectors",
+   "title_pt": "Comissão publica novo estudo sobre cibersegurança dos setores do gás, petróleo e hidrogénio",
+   "summary": "The Commission has released the results of a new study on the cybersecurity vulnerabilities in the gas, oil and hydrogen sectors.",
+   "summary_pt": "A Comissão divulgou os resultados de um novo estudo sobre vulnerabilidades de cibersegurança no gás, petróleo e hidrogénio.",
+   "published": "2026-12-15T23:00:00+00:00",
+   "lang": "en",
+   "score": 90,
+   "layer": null,
+   "text_chars": 1164,
+   "estado": "pronta",
+   "canal_descoberta": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "documento": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "entidade": "Comissão Europeia (DG Energia)"
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "727b022f19fa8fcc",
+   "source_id": "ce-energia",
+   "source_name": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "url": "https://energy.ec.europa.eu/news/sustainability-certification-renewables-commission-launches-call-feedback-revision-rules-2026-12-17_en",
+   "title": "Sustainability certification for renewables: Commission launches call for feedback on revision of rules",
+   "title_pt": "Certificação de sustentabilidade para renováveis: Comissão lança consulta sobre revisão de regras",
+   "summary": "The European Commission has published a call for feedback on draft rules updating the sustainability certification of renewable fuels.",
+   "summary_pt": "A Comissão Europeia publicou uma consulta sobre propostas de regras que atualizam a certificação de sustentabilidade dos combustíveis renováveis.",
+   "published": "2026-12-16T23:00:00+00:00",
+   "lang": "en",
+   "score": 90,
+   "layer": null,
+   "text_chars": 1701,
+   "estado": "pronta",
+   "canal_descoberta": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "documento": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "entidade": "Comissão Europeia (DG Energia)"
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": false,
+   "item_id": "968a09b7a8036872",
+   "source_id": "ine-destaques",
+   "source_name": "Instituto Nacional de Estatística — INE — Destaques",
+   "url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=770295438&DESTAQUESmodo=2&xlang=pt",
+   "title": "Em 2025, o PIB cresceu em todas as regiões e a disparidade regional do PIB per capita diminuiu ligeiramente",
+   "title_pt": "Em 2025, o PIB cresceu em todas as regiões e a disparidade regional do PIB per capita diminuiu ligeiramente",
+   "summary": "De acordo com os resultados provisórios de 2025, o Produto Interno Bruto (PIB) português aumentou 1,9% em volume, com crescimentos nas nove regiões NUTS II. A Região Autónoma dos Açores registou a taxa de variação mais elevada (2,2%), seguida da Grande Lisboa (2,1%), da Península de Setúbal e do…",
+   "summary_pt": "De acordo com os resultados provisórios de 2025, o Produto Interno Bruto (PIB) português aumentou 1,9% em volume, com crescimentos nas nove regiões NUTS II. A Região Autónoma dos Açores registou a taxa de variação mais…",
+   "published": "2026-12-17T11:00:00+00:00",
+   "lang": "pt",
+   "score": 100,
+   "layer": "B",
+   "text_chars": 2309,
+   "estado": "pronta",
+   "canal_descoberta": "Instituto Nacional de Estatística — INE — Destaques",
+   "documento": "Instituto Nacional de Estatística — INE — Destaques",
+   "entidade": "Instituto Nacional de Estatística"
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": false,
+   "item_id": "affc3273e274529e",
+   "source_id": "eurostat-se",
+   "source_name": "Eurostat — Statistics Explained (novos e atualizados)",
+   "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=GDP_per_capita,_consumption_per_capita_and_price_level_indices",
+   "title": "GDP per capita, consumption per capita and price level indices",
+   "title_pt": "PIB per capita, consumo per capita e índices de nível de preços",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-17T12:00:00+00:00",
+   "lang": "en",
+   "score": 95,
+   "layer": "B",
+   "text_chars": 20000,
+   "estado": "pronta",
+   "canal_descoberta": "Eurostat — Statistics Explained (novos e atualizados)",
+   "documento": "Eurostat — Statistics Explained (novos e atualizados)",
+   "entidade": "Eurostat"
+  }
+ ],
+ "hashes": {
+  "1": [
+   "15b0bedadc669192da08f81520e0b7ae6ad2bfe9e45e0b7719006718c159fd85"
+  ],
+  "2": [
+   "0e565989ed67d3f2cd2d1c307f6d27cd20527de8551c9176e751345962ea11d1"
+  ],
+  "3": [
+   "f82a56cb6f1e80bf47b7276389f6ee01107755b1faa52dc5852f7f905a987db7"
+  ],
+  "4": [
+   "f010a932b2f3c9173ed1186c3ad930dfd7445b8798886bf832aea9343b7bcf67"
+  ],
+  "5": [
+   "2aec1c645fc384d6f9efa627017046f6f0c428857fb7f15dfbba9ec36c5666c6"
+  ],
+  "6": [
+   "d62dfac58a11ff250a8b587617a1b87513e3fc940adfbbbec9a0558ecff68ae0"
+  ]
+ },
+ "chosen": {}
+}
