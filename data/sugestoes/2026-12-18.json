@@ -158,7 +158,8 @@
   ],
   "2": [
    "0e565989ed67d3f2cd2d1c307f6d27cd20527de8551c9176e751345962ea11d1",
-   "9afe845df7d61f05f4d4d738d9d43f398681fb23057c4a5124d735f97122fd94"
+   "9afe845df7d61f05f4d4d738d9d43f398681fb23057c4a5124d735f97122fd94",
+   "5e8de21067af5200739231c351d6ea98a2a5481835ab22d53f9b1f82e306e1ba"
   ],
   "3": [
    "f82a56cb6f1e80bf47b7276389f6ee01107755b1faa52dc5852f7f905a987db7",
@@ -166,15 +167,18 @@
   ],
   "4": [
    "f010a932b2f3c9173ed1186c3ad930dfd7445b8798886bf832aea9343b7bcf67",
-   "301e5436fd5fbbfc857cbc0131d00fb0b02fcc4fc1472166a69f72e4bfd2dee9"
+   "301e5436fd5fbbfc857cbc0131d00fb0b02fcc4fc1472166a69f72e4bfd2dee9",
+   "8e34293ae0afd9e611229348efdf71c5bdc785fd38cbd2246e81709099cf3aed"
   ],
   "5": [
    "2aec1c645fc384d6f9efa627017046f6f0c428857fb7f15dfbba9ec36c5666c6",
-   "ceab0843b5ad2d7959445d11be6fc75b64457d7bce890c5f6ff71dfb455ae84d"
+   "ceab0843b5ad2d7959445d11be6fc75b64457d7bce890c5f6ff71dfb455ae84d",
+   "393c2cf7a32a64a059cff471a10e31785f71935afcc6ec086255e1163a07a3c7"
   ],
   "6": [
    "d62dfac58a11ff250a8b587617a1b87513e3fc940adfbbbec9a0558ecff68ae0",
-   "96a7ec4b1d5b8c6ae1c4f3cb29c5f9ec647e847d10fd52e3f72a9d0815cc3152"
+   "96a7ec4b1d5b8c6ae1c4f3cb29c5f9ec647e847d10fd52e3f72a9d0815cc3152",
+   "4cdc363134e7f90a2068702aae0bcf5ce9bca982b065450c0a699bbc70f09742"
   ]
  },
  "chosen": {
@@ -185,6 +189,14 @@
    "title": "Bruxelas dá dois meses a Portugal para transpor regras de eficiência energética",
    "item_id": "e6eb851ee01677d6",
    "slug": "bruxelas-da-dois-meses-a-portugal-para-transpor-regras-de-eficiencia-energetica"
+  },
+  "3": {
+   "at": "2026-12-18T09:34:44.155251+00:00",
+   "status": "rever",
+   "pr": 46,
+   "title": "Comissão Europeia divulga estudo sobre cibersegurança energética",
+   "item_id": "95d9c5c77a8d9b2f",
+   "slug": "comissao-europeia-divulga-estudo-sobre-ciberseguranca-energetica"
   }
  }
 }

@@ -56,12 +56,12 @@
   },
   "regulacao-politica/comissao-europeia-dg-energia-comissao-europeia-energia-noticias": {
    "comparacao": null,
-   "data": "2026-12-14",
-   "estatuto": null,
-   "indicador": "Comissão Europeia publica pareceres sobre planos de preparação para riscos",
+   "data": "2026-12-18",
+   "estatuto": "observado",
+   "indicador": "Comissão Europeia divulga estudo sobre cibersegurança energética",
    "periodos": [],
-   "questao_aberta": null,
-   "ultima_peca": "comissao-europeia-publica-pareceres-sobre-planos-de-preparacao-para-riscos",
+   "questao_aberta": "Quais serão as medidas específicas adotadas por cada Estado-membro com base nas recomendações do estudo?",
+   "ultima_peca": "comissao-europeia-divulga-estudo-sobre-ciberseguranca-energetica",
    "ultimo_periodo": null
   },
   "regulacao-politica/sapo-pt": {
