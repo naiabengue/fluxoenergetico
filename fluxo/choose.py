@@ -28,9 +28,13 @@ from .validate import copied_passages, validate, visible_text
 from .write.news import Refused as DraftRefused
 from .write.news import draft_news, revise_news
 
-# Erros que a IA consegue corrigir reescrevendo o rascunho (os outros — artigo repetido, sem fonte — não).
-FIXABLE = ("excerto copiado", "números sem correspondência", "expressão não permitida", "título com", "corpo com",
-           "pontos-chave", "evidência não encontrada", "menos de 2 factos", "falta o lead")
+# Erros que NÃO se corrigem reescrevendo o rascunho: o artigo é repetido, a fonte não serve ou não há texto para
+# verificar — reescrever não muda nada disso. A lista é a dos impedimentos, e não a dos erros corrigíveis, de
+# propósito: assim uma verificação nova nasce corrigível, sem depender de alguém se lembrar de a inscrever. Foi esse
+# esquecimento que, a 07/12/2026, deixou as seis verificações de significado sem uma única reescrita (as recusas de
+# 09, 14, 17 e 18/12 saíram por email com revisions=0).
+UNFIXABLE = ("artigo repetido", "sem fonte primária", "texto da fonte insuficiente", "texto da fonte indisponível",
+             "categoria desconhecida", "fonte desconhecida")
 
 RE_DAY = re.compile(r"^\d{4}-\d\d-\d\d$")
 
@@ -137,7 +141,7 @@ def draft_choice(cfg: Config, store, fetcher, now: datetime, env: Mapping[str, s
     # copiadas da fonte), a IA reescreve só isso, até validation.max_revisions vezes (03/12/2026).
     revisions = 0
     while not v.ok and revisions < int(ed["validation"].get("max_revisions", 2)) \
-            and all(e.startswith(FIXABLE) for e in v.errors):
+            and not any(e.startswith(UNFIXABLE) for e in v.errors):
         revisions += 1
         copied = copied_passages(visible_text(draft), text, int(ed["validation"]["max_copied_words"]))
         fixed = revise_news(draft, text, list(v.errors), copied, ed, env=env, post=post)

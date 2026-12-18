@@ -176,9 +176,20 @@ validation:
                   projeta, projeção, projecao, poderá, podera, deverá, devera, perspetiva, aponta para]
   forecast_markers: [prevê que, preve que, estima que, projeta que, deverá atingir, devera atingir,
                      meta de, cenário de, cenario de]
-  universe_phrases: ["do consumo", "da produção", "do total produzido", "Portugal continental", "zona euro",
-                     "mercado regulado", "mercado liberalizado", "tarifa de acesso", "preço final",
-                     "sem impostos", "capacidade instalada"]
+  # Cada universo com os termos que contam como a sua presença na fonte, incluindo a fonte em inglês (BCE, Eurostat,
+  # ACER, Comissão). Sem isto, a frase portuguesa nunca aparecia num texto inglês e a recusa era automática.
+  universe_phrases:
+    - "do consumo": [consumption, "energy consumption"]
+    - "da produção": [production, generation, output]
+    - "do total produzido": ["of total production", "of total generation"]
+    - "Portugal continental": ["mainland portugal"]
+    - "zona euro": ["euro area", eurozone]
+    - "mercado regulado": ["regulated market", "regulated tariff"]
+    - "mercado liberalizado": ["liberalised market", "liberalized market", "free market"]
+    - "tarifa de acesso": ["access tariff", "network tariff"]
+    - "preço final": ["final price", "end-user price"]
+    - "sem impostos": ["excluding taxes", "without taxes", "tax-excluded"]
+    - "capacidade instalada": ["installed capacity"]
   attribution_markers: [segundo, de acordo com, conforme, como indica, como refere, afirma, refere, indica,
                         considera, estima, aponta, sustenta, defende, nota, adverte, conclui, lê-se, citado,
                         na proposta, no comunicado, no relatório, no preâmbulo, na portaria, no diploma]

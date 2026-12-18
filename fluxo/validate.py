@@ -143,6 +143,20 @@ def _as_date(value: Any) -> date | None:
 
 MONTHS = ("janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro "
           "trimestre semestre").split()
+# A peça é em português, a fonte está na língua em que foi publicada (BCE, Eurostat, ACER e Comissão em inglês).
+# Procurar «novembro» num texto que diz «November» recusava sempre, por construção (09, 17 e 18/12/2026). Os números
+# já eram comparados com lang="any"; as palavras não eram.
+MONTHS_ANY = {"janeiro": "january", "fevereiro": "february", "marco": "march", "abril": "april", "maio": "may",
+              "junho": "june", "julho": "july", "agosto": "august", "setembro": "september", "outubro": "october",
+              "novembro": "november", "dezembro": "december", "trimestre": "quarter", "semestre": "half"}
+
+
+def _universe_terms(entry: Any) -> tuple[str, list[str]]:
+    """Uma entrada de `universe_phrases` é a frase, ou {frase: [equivalentes na língua da fonte]}."""
+    if isinstance(entry, dict):
+        frase, sinonimos = next(iter(entry.items()))
+        return str(frase), [str(frase), *(str(x) for x in (sinonimos or []))]
+    return str(entry), [str(entry)]
 
 
 def _period_tokens(period: str) -> list[str]:
@@ -248,7 +262,9 @@ def validate(draft: Draft, evidence: str, editorial: dict[str, Any], published: 
     if draft.kind == "noticia":
         texto = visible_text(draft)
         if draft.period:
-            falta = [w for w in _period_tokens(draft.period) if w not in _norm_text(evidence)]
+            fonte_norm = _norm_text(evidence)
+            falta = [w for w in _period_tokens(draft.period)
+                     if w not in fonte_norm and MONTHS_ANY.get(w, w) not in fonte_norm]
             if falta:
                 errors.append(f"período «{draft.period}» não corresponde à fonte (sem {', '.join(falta)})")
         status = _norm_text(draft.data_status or "")
@@ -261,8 +277,10 @@ def validate(draft: Draft, evidence: str, editorial: dict[str, Any], published: 
         soltos = sorted(_pp_values(texto) - _pp_values(evidence))
         if soltos:
             errors.append("pontos percentuais sem correspondência na fonte: " + ", ".join(soltos))
-        for frase in cfg.get("universe_phrases", []):
-            if _norm_text(frase) in _norm_text(texto) and _norm_text(frase) not in _norm_text(evidence):
+        for entry in cfg.get("universe_phrases", []):
+            frase, termos = _universe_terms(entry)
+            if _norm_text(frase) in _norm_text(texto) \
+                    and not any(_norm_text(t) in _norm_text(evidence) for t in termos):
                 errors.append(f"universo «{frase}» não aparece na fonte: não trocar produção por consumo, "
                               "continente por país, nem mercado regulado por liberalizado")
         geo = editorial.get("geo", {})
