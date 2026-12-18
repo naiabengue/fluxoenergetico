@@ -51,7 +51,9 @@ Produz um JSON com estas chaves:
 - "category": uma de {categories};
 - "tags": até 5 etiquetas em minúsculas;
 - "facts": 2 a 5 objetos {{"claim": "afirmação do teu texto", "evidence": "excerto LITERAL da fonte, com 6 a 30 palavras, que a prova"}};
-- "event_date": data do acontecimento (AAAA-MM-DD) se a fonte a indicar, senão null;
+- "event_date": data do ATO que a fonte divulga — a data do documento, da decisão ou da divulgação (AAAA-MM-DD);
+  null se a fonte não a indicar. NÃO é o período a que os dados se referem: num destaque do INE divulgado a 14 de
+  dezembro com dados de outubro, "event_date" é 2026-12-14 e "period" é "outubro de 2026";
 - "period": período a que os dados ou a decisão SE REFEREM, como a fonte o escreve ("novembro de 2026", "janeiro a
   novembro de 2026", "3.º trimestre de 2026", "2024"); null se a fonte não indicar nenhum. NÃO é a data de divulgação,
   NÃO é o ano-base de uma meta e NÃO é o prazo de um objetivo: para uma meta de 25% até 2035 com base em 2020, o
@@ -165,24 +167,31 @@ TEXTO DA FONTE:
 \"\"\"
 
 Responde com o mesmo JSON corrigido: "title", "lead", "body_markdown", "key_points" e "facts" (cada facto com
-"claim" e "evidence"; "evidence" tem de ser um excerto LITERAL da fonte, com 6 a 30 palavras). Regras: nenhuma
-sequência de 9 ou mais palavras igual à fonte (nomes longos de instituições contam: abrevia ou reformula, por
-exemplo «o centro de formação» em vez do nome completo, ou usa a sigla); cada número tem de existir na fonte com o
-mesmo valor."""
+"claim" e "evidence"; "evidence" tem de ser um excerto LITERAL da fonte, com 6 a 30 palavras). Se um dos problemas
+for de significado, corrige também o campo respetivo e devolve-o: "period" (o período a que os dados SE REFEREM,
+como a fonte o escreve), "data_status", "event_date" (a data do ato ou da divulgação, nunca o período medido) e
+"change". O corpo tem de ter entre {min_body} e {max_body} caracteres. Regras: nenhuma sequência de 9 ou mais
+palavras igual à fonte (nomes longos de instituições contam: abrevia ou reformula, por exemplo «o centro de
+formação» em vez do nome completo, ou usa a sigla); cada número tem de existir na fonte com o mesmo valor."""
 
 
 def revise_news(draft: Draft, source_text: str, problems: list[str], copied: list[str], editorial: dict[str, Any],
                 env: Mapping[str, str] | None = None, post: Callable = requests.post) -> Draft | None:
     """Pede à IA que corrija um rascunho recusado (excertos copiados, números, tamanho, evidências).
     Devolve o rascunho corrigido (mesma fonte, mesmos metadados) ou None se a IA não responder."""
+    # Os campos de significado (período, estatuto, data do ato, novidade) vão no rascunho e podem voltar corrigidos:
+    # sem eles, as verificações de 07/12/2026 eram irreparáveis — a reescrita devolvia sempre o mesmo valor.
     current = {"title": draft.title, "lead": draft.lead, "body_markdown": draft.body, "key_points": draft.key_points,
-               "facts": draft.facts}
+               "facts": draft.facts, "period": draft.period, "data_status": draft.data_status,
+               "event_date": draft.event_date, "change": draft.change}
     lines = "\n".join(f"- {p}" for p in problems)
     cp = ("TRECHOS COPIADOS DA FONTE (em minúsculas e sem acentos; reescreve as frases que os contêm com outras "
           "palavras):\n" + "\n".join(f"- «{c}»" for c in copied) + "\n\n") if copied else ""
     import json as _json
+    limites = editorial["validation"]["data" if draft.kind == "dados" else "news"]
     prompt = REVISE_PROMPT.format(problems=lines, copied=cp, draft=_json.dumps(current, ensure_ascii=False),
-                                  text=source_text[:12000])
+                                  text=source_text[:12000], min_body=limites["min_body_chars"],
+                                  max_body=limites["max_body_chars"])
     data = generate_json(SYSTEM, prompt, editorial["llm"], env=env, post=post)
     if not data or not all(k in data for k in ("title", "lead", "body_markdown", "key_points")):
         return None
@@ -190,6 +199,15 @@ def revise_news(draft: Draft, source_text: str, problems: list[str], copied: lis
 
     facts = [{"claim": str(f.get("claim", "")), "evidence": str(f.get("evidence", ""))}
              for f in data.get("facts", []) if isinstance(f, dict)] or draft.facts
+    def _campo(nome: str, atual):
+        """Um campo de significado só muda se a IA o devolver; ausente, mantém-se o do rascunho."""
+        if nome not in data:
+            return atual
+        valor = data[nome]
+        return str(valor).strip() if valor not in (None, "") else None
+
     return replace(draft, title=str(data["title"]).strip(), lead=str(data["lead"]).strip(),
                    body=str(data["body_markdown"]).strip(),
-                   key_points=[str(k).strip() for k in data["key_points"]][:5], facts=facts)
+                   key_points=[str(k).strip() for k in data["key_points"]][:5], facts=facts,
+                   period=_campo("period", draft.period), data_status=_campo("data_status", draft.data_status),
+                   event_date=_campo("event_date", draft.event_date), change=_campo("change", draft.change))
