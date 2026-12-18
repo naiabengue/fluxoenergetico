@@ -21,16 +21,17 @@
    "ultimo_periodo": null
   },
   "dados-indicadores/instituto-nacional-de-estatistica-ine-destaques": {
-   "comparacao": "A variação homóloga do IPC diminuiu 0,4 pontos percentuais face ao mês anterior.",
-   "data": "2026-12-15",
-   "estatuto": "observado",
-   "indicador": "Taxa de variação homóloga do IPC diminuiu para 3,4% em novembro",
+   "comparacao": "O crescimento do PIB em volume abrangeu todas as nove regiões NUTS II em 2025, embora com intensidades diferentes que variam entre 2,2% nos Açores e 1,0% no Alentejo.",
+   "data": "2026-12-18",
+   "estatuto": "provisório",
+   "indicador": "PIB português cresceu em todas as regiões em 2025 segundo INE",
    "periodos": [
+    "2025",
     "novembro de 2026"
    ],
    "questao_aberta": null,
-   "ultima_peca": "taxa-de-variacao-homologa-do-ipc-diminuiu-para-3-4-em-novembro",
-   "ultimo_periodo": "novembro de 2026"
+   "ultima_peca": "pib-portugues-cresceu-em-todas-as-regioes-em-2025-segundo-ine",
+   "ultimo_periodo": "2025"
   },
   "eletricidade-gas/erse-comunicados": {
    "comparacao": "A fatura média mensal para um casal sem filhos no primeiro escalão passa a ser 17,71 €, com uma variação de +0,33 €, enquanto para um casal com dois filhos no segundo escalão fixa-se em 33,23 €, com uma variação de +0,70 €.",
