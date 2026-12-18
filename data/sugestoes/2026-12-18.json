@@ -157,20 +157,34 @@
    "15b0bedadc669192da08f81520e0b7ae6ad2bfe9e45e0b7719006718c159fd85"
   ],
   "2": [
-   "0e565989ed67d3f2cd2d1c307f6d27cd20527de8551c9176e751345962ea11d1"
+   "0e565989ed67d3f2cd2d1c307f6d27cd20527de8551c9176e751345962ea11d1",
+   "9afe845df7d61f05f4d4d738d9d43f398681fb23057c4a5124d735f97122fd94"
   ],
   "3": [
-   "f82a56cb6f1e80bf47b7276389f6ee01107755b1faa52dc5852f7f905a987db7"
+   "f82a56cb6f1e80bf47b7276389f6ee01107755b1faa52dc5852f7f905a987db7",
+   "74b0c30395766f9c59a16326327fe0b4024076f73e8a5c0c6fb4b210f1444b60"
   ],
   "4": [
-   "f010a932b2f3c9173ed1186c3ad930dfd7445b8798886bf832aea9343b7bcf67"
+   "f010a932b2f3c9173ed1186c3ad930dfd7445b8798886bf832aea9343b7bcf67",
+   "301e5436fd5fbbfc857cbc0131d00fb0b02fcc4fc1472166a69f72e4bfd2dee9"
   ],
   "5": [
-   "2aec1c645fc384d6f9efa627017046f6f0c428857fb7f15dfbba9ec36c5666c6"
+   "2aec1c645fc384d6f9efa627017046f6f0c428857fb7f15dfbba9ec36c5666c6",
+   "ceab0843b5ad2d7959445d11be6fc75b64457d7bce890c5f6ff71dfb455ae84d"
   ],
   "6": [
-   "d62dfac58a11ff250a8b587617a1b87513e3fc940adfbbbec9a0558ecff68ae0"
+   "d62dfac58a11ff250a8b587617a1b87513e3fc940adfbbbec9a0558ecff68ae0",
+   "96a7ec4b1d5b8c6ae1c4f3cb29c5f9ec647e847d10fd52e3f72a9d0815cc3152"
   ]
  },
- "chosen": {}
+ "chosen": {
+  "1": {
+   "at": "2026-12-18T09:34:05.537200+00:00",
+   "status": "rever",
+   "pr": 45,
+   "title": "Bruxelas dá dois meses a Portugal para transpor regras de eficiência energética",
+   "item_id": "e6eb851ee01677d6",
+   "slug": "bruxelas-da-dois-meses-a-portugal-para-transpor-regras-de-eficiencia-energetica"
+  }
+ }
 }

@@ -64,6 +64,18 @@
    "ultima_peca": "comissao-europeia-publica-pareceres-sobre-planos-de-preparacao-para-riscos",
    "ultimo_periodo": null
   },
+  "regulacao-politica/sapo-pt": {
+   "comparacao": null,
+   "data": "2026-12-18",
+   "estatuto": null,
+   "indicador": "Bruxelas dá dois meses a Portugal para transpor regras de eficiência energética",
+   "periodos": [
+    "2024"
+   ],
+   "questao_aberta": "Fica por saber se Portugal irá transpor a diretiva no prazo de dois meses concedido por Bruxelas.",
+   "ultima_peca": "bruxelas-da-dois-meses-a-portugal-para-transpor-regras-de-eficiencia-energetica",
+   "ultimo_periodo": "2024"
+  },
   "renovaveis-transicao/comissao-europeia-dg-energia-comissao-europeia-energia-noticias": {
    "comparacao": null,
    "data": "2026-12-16",
