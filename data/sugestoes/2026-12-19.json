@@ -1,0 +1,152 @@
+{
+ "date": "2026-12-19",
+ "built_at": "2026-12-19T08:27:17.499780+00:00",
+ "emailed_at": "2026-12-19T08:41:55.602956+00:00",
+ "agenda": [
+  {
+   "assunto": "ERSE: decisão final das tarifas de eletricidade para 2027",
+   "dispara_em": "2026-12-15",
+   "estado": "agenda com data",
+   "fonte": "erse.pt — comunicados",
+   "id": "erse-tarifas-2027",
+   "nota": "A proposta é de 15/10 e a decisão é devida até 15/12. Verificar o parecer do Conselho Tarifário e reler todos os valores na decisão: a proposta não os transmite."
+  }
+ ],
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": false,
+   "item_id": "e5083d5104304f97",
+   "source_id": "apren",
+   "source_name": "APREN — notícias",
+   "url": "https://www.apren.pt/wp-content/uploads/2026/12/11122026_Boletim_Novembro_Renovaveis-garantem-77-da-eletricidade-em-Portugal-com-forte-impulso-da-energia-eolica-e-hidrica.-v1.pdf",
+   "title": "Novembro: Renováveis garantem quase 77% da eletricidade em Portugal com forte impulso da energia eólica e hídrica",
+   "title_pt": "Novembro: Renováveis garantem quase 77% da eletricidade em Portugal com forte impulso da energia eólica e hídrica",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-15T10:35:46+00:00",
+   "lang": "pt",
+   "score": 81,
+   "layer": null,
+   "text_chars": 5230,
+   "estado": "pronta",
+   "canal_descoberta": "APREN — notícias",
+   "documento": "APREN — notícias",
+   "entidade": "APREN"
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": false,
+   "item_id": "81e088da5a9f456d",
+   "source_id": "apenergia",
+   "source_name": "APE — Associação Portuguesa da Energia",
+   "url": "https://apenergia.pt/assembleia-geral-ordinaria-ape-2026/",
+   "title": "Assembleia Geral Ordinária APE 2026",
+   "title_pt": "Assembleia Geral Ordinária APE 2026",
+   "summary": "Realiza-se no próximo dia 18 de Dezembro de 2026, nas instalações da Direção-Geral de Energia e Geologia, a Assembleia Geral Ordinária da Associação Portuguesa da Energia, […] O conteúdo Assembleia Geral Ordinária APE 2026 aparece primeiro em APEnergia .",
+   "summary_pt": "Realiza-se no próximo dia 18 de Dezembro de 2026, nas instalações da Direção-Geral de Energia e Geologia, a Assembleia Geral Ordinária da Associação Portuguesa da Energia, […] O conteúdo Assembleia Geral Ordinária APE…",
+   "published": "2026-12-17T17:37:54+00:00",
+   "lang": "pt",
+   "score": 75.0,
+   "layer": null,
+   "text_chars": 869,
+   "estado": "pronta",
+   "canal_descoberta": "APE — Associação Portuguesa da Energia",
+   "documento": "APE — Associação Portuguesa da Energia",
+   "entidade": "APE"
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (184 caracteres)",
+   "recusado": {
+    "title": "Modernisation Fund disburses €2.7 billion to 10 EU Member States for clean energy investments",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "5e2d6f44e588e910",
+   "source_id": "eurostat-se",
+   "source_name": "Eurostat — Statistics Explained (novos e atualizados)",
+   "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Railway_safety_statistics_in_the_EU",
+   "title": "Railway safety statistics in the EU",
+   "title_pt": "Estatísticas de segurança ferroviária na UE",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-16T12:00:00+00:00",
+   "lang": "en",
+   "score": 80.0,
+   "layer": null,
+   "text_chars": 20000,
+   "estado": "pronta",
+   "canal_descoberta": "Eurostat — Statistics Explained (novos e atualizados)",
+   "documento": "Eurostat — Statistics Explained (novos e atualizados)",
+   "entidade": "Eurostat"
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (0 caracteres)",
+   "recusado": {
+    "title": "Vendas de produtos e prestação de serviços industriais diminuíram 2,1%, em termos nominais",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": false,
+   "item_id": "69c4640e8d55300f",
+   "source_id": "ecb-press",
+   "source_name": "Banco Central Europeu — BCE — comunicados, discursos e entrevistas",
+   "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
+   "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+   "title_pt": "Decisões tomadas pelo Conselho do Banco Central Europeu (para além das decisões de fixação de taxas de juro)",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-18T14:00:00+00:00",
+   "lang": "en",
+   "score": 95,
+   "layer": "B",
+   "text_chars": 9526,
+   "estado": "pronta",
+   "canal_descoberta": "Banco Central Europeu — BCE — comunicados, discursos e entrevistas",
+   "documento": "Banco Central Europeu — BCE — comunicados, discursos e entrevistas",
+   "entidade": "Banco Central Europeu"
+  }
+ ],
+ "hashes": {
+  "1": [
+   "2a5cadb11d1ccc62b09ac7c690427d60402db0185b0fed5d1715f7867951576d"
+  ],
+  "2": [
+   "2deba6a8ccc1a9e4e18fd9fd5b890dc749a2a865ded19610c510f47d3393b3d4"
+  ],
+  "4": [
+   "62f155cd9f7d0e153350d4d493cf286bb2583aa43c1501bc10b8c662493019e7"
+  ],
+  "6": [
+   "c7c329f250db3e9cf79759254bc37ee67b7ec0713127065b3a4846853a3881af"
+  ]
+ },
+ "chosen": {}
+}
