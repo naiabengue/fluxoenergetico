@@ -1,0 +1,140 @@
+{
+ "date": "2026-12-20",
+ "built_at": "2026-12-20T08:27:18.399476+00:00",
+ "emailed_at": "2026-12-20T08:44:59.535660+00:00",
+ "agenda": [
+  {
+   "assunto": "ERSE: decisão final das tarifas de eletricidade para 2027",
+   "dispara_em": "2026-12-15",
+   "estado": "agenda com data",
+   "fonte": "erse.pt — comunicados",
+   "id": "erse-tarifas-2027",
+   "nota": "A proposta é de 15/10 e a decisão é devida até 15/12. Verificar o parecer do Conselho Tarifário e reler todos os valores na decisão: a proposta não os transmite."
+  }
+ ],
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": false,
+   "item_id": "027b5c823867df31",
+   "source_id": "apren",
+   "source_name": "APREN — notícias",
+   "url": "https://jornaleconomico.sapo.pt/noticias/compra-de-eletricidade-a-espanha-dispara-mais-de-40/",
+   "title": "Compra de eletricidade a Espanha dispara mais de 40%",
+   "title_pt": "Compra de eletricidade a Espanha dispara mais de 40%",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-17T10:14:28+00:00",
+   "lang": "pt",
+   "score": 88,
+   "layer": null,
+   "text_chars": 4947,
+   "estado": "pronta",
+   "canal_descoberta": "APREN — notícias",
+   "documento": "sapo.pt",
+   "entidade": "APREN"
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (0 caracteres)",
+   "recusado": {
+    "title": "Preços na Produção Industrial aumentaram 10,0%",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (195 caracteres)",
+   "recusado": {
+    "title": "European Investment Bank provides €200 million to finance EAM’s electricity grid expansion",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "727b022f19fa8fcc",
+   "source_id": "ce-energia",
+   "source_name": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "url": "https://energy.ec.europa.eu/news/sustainability-certification-renewables-commission-launches-call-feedback-revision-rules-2026-12-17_en",
+   "title": "Sustainability certification for renewables: Commission launches call for feedback on revision of rules",
+   "title_pt": "Certificação de sustentabilidade para renováveis: Comissão lança consulta sobre revisão de regras",
+   "summary": "The European Commission has published a call for feedback on draft rules updating the sustainability certification of renewable fuels.",
+   "summary_pt": "A Comissão Europeia publicou uma consulta sobre as regras de atualização da certificação de sustentabilidade de combustíveis renováveis.",
+   "published": "2026-12-16T23:00:00+00:00",
+   "lang": "en",
+   "score": 83,
+   "layer": null,
+   "text_chars": 1701,
+   "estado": "pronta",
+   "canal_descoberta": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "documento": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "entidade": "Comissão Europeia (DG Energia)"
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (0 caracteres)",
+   "recusado": {
+    "title": "Vendas de produtos e prestação de serviços industriais diminuíram 2,1%, em termos nominais",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": false,
+   "item_id": "5dff65075bca4597",
+   "source_id": "ecb-wp",
+   "source_name": "Banco Central Europeu — BCE — Working Papers",
+   "url": "https://www.ecb.europa.eu//pub/pdf/scpwps/ecb.wp3319~e4e06be8d3.en.pdf",
+   "title": "Can growth stabilize debt? A fiscal theory perspective",
+   "title_pt": "Pode o crescimento estabilizar a dívida? Uma perspetiva da teoria fiscal",
+   "summary": "This paper studies monetary-fiscal interactions when the real rate exceeds trend growth (r > g) in a New Keynesian model with endogenous growth through R&D. Unfunded fiscal expansions stimulate demand, innovation and growth, creating fiscal capacity that attenuates fiscal inflation. The Taylor…",
+   "summary_pt": "Este artigo estuda interações monetário-fiscais quando a taxa real supera o crescimento em modelo novo-keynesiano com I&D.",
+   "published": "2026-12-18T10:00:00+00:00",
+   "lang": "en",
+   "score": 83,
+   "layer": "B",
+   "text_chars": 20000,
+   "estado": "pronta",
+   "canal_descoberta": "Banco Central Europeu — BCE — Working Papers",
+   "documento": "Banco Central Europeu — BCE — Working Papers",
+   "entidade": "Banco Central Europeu"
+  }
+ ],
+ "hashes": {
+  "1": [
+   "09133188a842b449e6202b58ca563cec805736264cb7b2d72472bf772ca74760"
+  ],
+  "4": [
+   "5520b0506a676a855f8dd1992ea2544efa3af633d74b09e8eaf990d61d2461b7"
+  ],
+  "6": [
+   "f808f33c2f3799229650b15004c00406b43179b250f7284c19ab0919d96aab2c"
+  ]
+ },
+ "chosen": {}
+}
