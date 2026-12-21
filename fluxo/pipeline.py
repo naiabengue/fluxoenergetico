@@ -22,7 +22,7 @@ from .scoring import score
 from .calendar_pt import is_business_day, lisbon_date
 from .store import Store
 from .validate import validate
-from .write.data_pieces import brent_fx_piece, gas_storage_piece
+from .write.data_pieces import SemComparacao, brent_fx_piece, gas_storage_piece
 from .write.news import Refused, draft_news
 
 MIN_SOURCE_CHARS = 600
@@ -44,7 +44,10 @@ def _build_piece(name: str, cfg: Config, fetcher, env: Mapping[str, str], now: d
         brent, fx = fetch_brent(fetcher, env["EIA_API_KEY"]), fetch_usd(fetcher)
         if len(brent) < 3 or len(fx) < 3:
             return None, "dados insuficientes (EIA/BCE)" + _http_errors(fetcher, "api.eia.gov") + _http_errors(fetcher, "ecb.europa.eu")
-        draft, evidence = brent_fx_piece(brent, fx)
+        try:
+            draft, evidence = brent_fx_piece(brent, fx)
+        except SemComparacao as e:
+            return None, f"sem comparação possível (EIA/BCE): {e}"
         series = {"Brent (USD/barril)": [(o.date, o.value) for o in brent]}
         return (draft, evidence, series, "USD por barril", 2, "EIA"), None
     if name == "gas_storage":
@@ -55,7 +58,10 @@ def _build_piece(name: str, cfg: Config, fetcher, env: Mapping[str, str], now: d
         if len(eu) < 2 or len(pt) < 2:
             return None, "dados insuficientes (AGSI)" + _http_errors(fetcher, "agsi.gie.eu")
         es = fetch_agsi(fetcher, key, "ES", today=now.date()) if "ES" in cfg.editorial["data_pieces"]["gas_storage"].get("countries", []) else []
-        draft, evidence = gas_storage_piece(eu, pt, es or None)
+        try:
+            draft, evidence = gas_storage_piece(eu, pt, es or None)
+        except SemComparacao as e:
+            return None, f"sem comparação possível (AGSI): {e}"
         series = {"UE": [(s.date, s.full) for s in eu], "Portugal": [(s.date, s.full) for s in pt]}
         return (draft, evidence, series, "% da capacidade", 1, "GIE AGSI+"), None
     return None, f"peça desconhecida: {name}"
