@@ -45,7 +45,7 @@ ai:
   review: pr
 score: 100
 chart: media/pib-portugues-cresceu-em-todas-as-regioes-em-2025-segundo-ine-visual.png
-image: null
+image: media/20261218-pib-portugues-cresceu-em-todas-as-regioes-em-2025-segundo-in.jpg
 ---
 
 ## O que aconteceu
