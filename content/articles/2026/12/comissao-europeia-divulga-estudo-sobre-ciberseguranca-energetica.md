@@ -44,7 +44,7 @@ ai:
   review: pr
 score: 90
 chart: null
-image: null
+image: media/20261218-comissao-europeia-divulga-estudo-sobre-ciberseguranca-energe.jpg
 ---
 
 ## O que aconteceu
