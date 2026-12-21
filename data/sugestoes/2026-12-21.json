@@ -1,0 +1,140 @@
+{
+ "date": "2026-12-21",
+ "built_at": "2026-12-21T08:27:18.257432+00:00",
+ "emailed_at": "2026-12-21T08:45:03.777167+00:00",
+ "agenda": [
+  {
+   "assunto": "ERSE: decisão final das tarifas de eletricidade para 2027",
+   "dispara_em": "2026-12-15",
+   "estado": "agenda com data",
+   "fonte": "erse.pt — comunicados",
+   "id": "erse-tarifas-2027",
+   "nota": "A proposta é de 15/10 e a decisão é devida até 15/12. Verificar o parecer do Conselho Tarifário e reler todos os valores na decisão: a proposta não os transmite."
+  }
+ ],
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": false,
+   "item_id": "e5083d5104304f97",
+   "source_id": "apren",
+   "source_name": "APREN — notícias",
+   "url": "https://www.apren.pt/wp-content/uploads/2026/12/11122026_Boletim_Novembro_Renovaveis-garantem-77-da-eletricidade-em-Portugal-com-forte-impulso-da-energia-eolica-e-hidrica.-v1.pdf",
+   "title": "Novembro: Renováveis garantem quase 77% da eletricidade em Portugal com forte impulso da energia eólica e hídrica",
+   "title_pt": "Novembro: Renováveis garantem quase 77% da eletricidade em Portugal com forte impulso da energia eólica e hídrica",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-15T10:35:46+00:00",
+   "lang": "pt",
+   "score": 81,
+   "layer": null,
+   "text_chars": 5230,
+   "estado": "pronta",
+   "canal_descoberta": "APREN — notícias",
+   "documento": "APREN — notícias",
+   "entidade": "APREN"
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (55 caracteres)",
+   "recusado": {
+    "title": "Assembleia Geral Ordinária APE 2026",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (195 caracteres)",
+   "recusado": {
+    "title": "European Investment Bank provides €200 million to finance EAM’s electricity grid expansion",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "5e2d6f44e588e910",
+   "source_id": "eurostat-se",
+   "source_name": "Eurostat — Statistics Explained (novos e atualizados)",
+   "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Railway_safety_statistics_in_the_EU",
+   "title": "Railway safety statistics in the EU",
+   "title_pt": "Estatísticas de segurança ferroviária na UE",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-16T12:00:00+00:00",
+   "lang": "en",
+   "score": 73.0,
+   "layer": null,
+   "text_chars": 20000,
+   "estado": "pronta",
+   "canal_descoberta": "Eurostat — Statistics Explained (novos e atualizados)",
+   "documento": "Eurostat — Statistics Explained (novos e atualizados)",
+   "entidade": "Eurostat"
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (0 caracteres)",
+   "recusado": {
+    "title": "Vendas de produtos e prestação de serviços industriais diminuíram 2,1%, em termos nominais",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": false,
+   "item_id": "69c4640e8d55300f",
+   "source_id": "ecb-press",
+   "source_name": "Banco Central Europeu — BCE — comunicados, discursos e entrevistas",
+   "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
+   "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+   "title_pt": "Decisões tomadas pelo Conselho do Banco Central Europeu (para além das decisões sobre taxas de juro)",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-18T14:00:00+00:00",
+   "lang": "en",
+   "score": 90,
+   "layer": "B",
+   "text_chars": 9526,
+   "estado": "pronta",
+   "canal_descoberta": "Banco Central Europeu — BCE — comunicados, discursos e entrevistas",
+   "documento": "Banco Central Europeu — BCE — comunicados, discursos e entrevistas",
+   "entidade": "Banco Central Europeu"
+  }
+ ],
+ "hashes": {
+  "1": [
+   "20c2283874300f4d0c55ae7db1fa8fc473c77e97a9ab562f35c7ec1ee599f935"
+  ],
+  "4": [
+   "89f3639e32c537c24f7edbf2ad0954258cc123bfc77b453fd1c13397ad6bb0e6"
+  ],
+  "6": [
+   "9ab1dbd0070aa113c41a339724b170befc4c61ec2f77e7bac346527950bd1b9f"
+  ]
+ },
+ "chosen": {}
+}
