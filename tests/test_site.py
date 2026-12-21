@@ -239,7 +239,7 @@ def test_escolher_page_is_built_noindex_and_outside_sitemap(project):
     html = (out / "escolher" / "index.html").read_text(encoding="utf-8")
     assert 'id="es-confirmar"' in html and "noindex" in html and "static/escolher.js" in html
     assert 'data-api="https://script.google.com/' in html and 'data-repo="naiabengue/fluxoenergetico"' in html
-    assert 'data-ate="2026-12-27"' in html
+    assert f'data-ate="{load_config(project).editorial["policy"]["review_email_until"]}"' in html
     assert "/escolher/" not in (out / "sitemap.xml").read_text(encoding="utf-8")
 
 

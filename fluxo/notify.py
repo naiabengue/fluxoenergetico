@@ -319,7 +319,7 @@ def others_section(sug: dict[str, Any] | None, links: dict[int, str]) -> tuple[s
 def choice_email(result: dict[str, Any], today: date, sug: dict[str, Any] | None, links: dict[int, str],
                  pr: dict[str, Any] | None = None, review_link: str | None = None,
                  article: dict[str, Any] | None = None, article_url: str = "") -> tuple[str, str, str]:
-    """Email que se segue a uma escolha: validar (até 27/12), publicada (depois), ou não foi possível redigir."""
+    """Email que se segue a uma escolha: validar (até 31/01), publicada (depois), ou não foi possível redigir."""
     kind = result.get("result")
     title = result.get("title") or "manchete escolhida"
     others_html, others_text = others_section(sug, links)

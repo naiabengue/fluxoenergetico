@@ -1,6 +1,6 @@
 """Emails das manchetes, comandos da escolha e Instagram depois da aprovação/publicação (03/12/2026)."""
 import json
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import pytest
 from PIL import Image
@@ -45,9 +45,10 @@ def test_suggestions_email_shows_pending_reviews_and_deadline_warning(project):
 
 def test_warning_only_in_the_last_week(project):
     ed = load_config(project).editorial
-    assert cli._warn_until(ed, date(2026, 12, 19)) is None
-    assert cli._warn_until(ed, date(2026, 12, 20)) == date(2026, 12, 27)
-    assert cli._warn_until(ed, date(2026, 12, 28)) is None
+    ate = date.fromisoformat(ed["policy"]["review_email_until"])
+    assert cli._warn_until(ed, ate - timedelta(days=8)) is None
+    assert cli._warn_until(ed, ate - timedelta(days=7)) == ate
+    assert cli._warn_until(ed, ate + timedelta(days=1)) is None
 
 
 def test_choice_emails_carry_the_other_headlines(project):
