@@ -130,11 +130,22 @@
    "20c2283874300f4d0c55ae7db1fa8fc473c77e97a9ab562f35c7ec1ee599f935"
   ],
   "4": [
-   "89f3639e32c537c24f7edbf2ad0954258cc123bfc77b453fd1c13397ad6bb0e6"
+   "89f3639e32c537c24f7edbf2ad0954258cc123bfc77b453fd1c13397ad6bb0e6",
+   "69e92e4d5a15cc9823281325a8775840d595613eacd19a186a2790530a5821e2"
   ],
   "6": [
-   "9ab1dbd0070aa113c41a339724b170befc4c61ec2f77e7bac346527950bd1b9f"
+   "9ab1dbd0070aa113c41a339724b170befc4c61ec2f77e7bac346527950bd1b9f",
+   "39b9a84d28ac4340c43217de3527924154eeae20077d6858b242defcfbad99e4"
   ]
  },
- "chosen": {}
+ "chosen": {
+  "1": {
+   "at": "2026-12-21T09:14:04.414090+00:00",
+   "status": "rever",
+   "pr": 50,
+   "title": "Renováveis asseguram 76,9% da eletricidade em Portugal Continental em novembro",
+   "item_id": "e5083d5104304f97",
+   "slug": "renovaveis-asseguram-76-9-da-eletricidade-em-portugal-continental-em-novembro"
+  }
+ }
 }
