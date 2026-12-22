@@ -47,7 +47,7 @@ ai:
   review: pr
 score: 95
 chart: media/energias-renovaveis-atingiram-26-6-do-consumo-final-bruto-na-uniao-europeia-em-2-visual.png
-image: null
+image: media/20261222-energias-renovaveis-atingiram-26-6-do-consumo-final-bruto-na.jpg
 ---
 
 ## O que aconteceu
