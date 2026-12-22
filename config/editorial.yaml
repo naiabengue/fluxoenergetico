@@ -228,12 +228,26 @@ article_types:
   mercado: ['\bbrent\b', '\bwti\b', '\bc[âa]mbio\b', '\beur/usd\b', '\bbarril\b', '\bcotaç',
             '\bcotac', '\bpreço spot', '\bpreco spot\b']
 
+# As rubricas saem pela frescura do dado, não pelo dia da semana (decisão do proprietário, 21/12/2026;
+# ver fluxo/freshness.py). check_weekdays diz em que dias se verifica a fonte; a peça só sai se a fonte
+# tiver avançado desde a última, se o dado não for mais velho do que max_data_age_days e se tiverem
+# passado min_days_between dias — sem este último, a AGSI, que atualiza todos os dias, daria uma peça
+# por dia. `weekday` fica só como reserva para configurações antigas.
 data_pieces:
   gas_storage:
-    weekday: 3                  # quinta-feira (0 = segunda)
+    weekday: 3                  # quinta-feira (0 = segunda) — reserva
+    check_weekdays: [0, 1, 2, 3, 4]
+    min_days_between: 5
+    max_data_age_days: 4
     countries: [EU, PT, ES]
   brent_fx:
-    weekday: 0                  # segunda-feira
+    weekday: 0                  # segunda-feira — reserva
+    check_weekdays: [0, 1, 2, 3, 4]
+    min_days_between: 5
+    # A série RBRTE diária da EIA chega em lotes, com cerca de seis dias de atraso: a peça de 14/12 usou o
+    # valor de terça 8/12 e a de 21/12 o de terça 15/12. Dez dias deixa passar o atraso normal da fonte e
+    # trava um dado parado.
+    max_data_age_days: 10
     days: 14
 
 # Imagem do tema no topo de cada notícia do site (mesmo modelo, cenas e verificação das imagens do Instagram;

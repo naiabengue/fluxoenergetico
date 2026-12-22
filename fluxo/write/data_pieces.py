@@ -72,7 +72,8 @@ def _variou(delta: float) -> str:
     return "subiram" if delta > 0 else ("desceram" if delta < 0 else "mantiveram-se")
 
 
-def gas_storage_piece(eu: list[Storage], pt: list[Storage], es: list[Storage] | None) -> tuple[Draft, str]:
+def gas_storage_piece(eu: list[Storage], pt: list[Storage], es: list[Storage] | None,
+                      retrieved_at: str | None = None) -> tuple[Draft, str]:
     e0, p0 = eu[0], pt[0]
     e7, p7 = _week_before(eu), _week_before(pt)
     de, dp = round(e0.full - e7.full, 2), round(p0.full - p7.full, 2)
@@ -115,12 +116,14 @@ def gas_storage_piece(eu: list[Storage], pt: list[Storage], es: list[Storage] | 
                   category="eletricidade-gas",
                   key_points=key_points, tags=["gás natural", "armazenamento", "segurança energética"],
                   sources=[{"name": "Gas Infrastructure Europe — AGSI+", "url": "https://agsi.gie.eu/",
-                            "date": e0.date}],
-                  ai={"used": False}, event_date=e0.date)
+                            "date": e0.date, "retrieved_at": retrieved_at or ""}],
+                  ai={"used": False}, event_date=e0.date,
+                  # O dia mais recente da AGSI pode ser estimativa e ser revisto nos dias seguintes.
+                  data_status="provisório")
     return draft, _evidence(values)
 
 
-def brent_fx_piece(brent: list[Obs], fx: list[Obs]) -> tuple[Draft, str]:
+def brent_fx_piece(brent: list[Obs], fx: list[Obs], retrieved_at: str | None = None) -> tuple[Draft, str]:
     b0, f0 = brent[0], fx[0]
     b7, f7 = _week_before(brent), _week_before(fx)
     window = [o.value for o in brent if date.fromisoformat(o.date) >= date.fromisoformat(b0.date) - timedelta(days=14)]
@@ -169,9 +172,10 @@ def brent_fx_piece(brent: list[Obs], fx: list[Obs]) -> tuple[Draft, str]:
                   category="combustiveis-petroleo",
                   key_points=key_points, tags=["brent", "câmbio", "petróleo"],
                   sources=[{"name": "U.S. Energy Information Administration — Brent spot",
-                            "url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm", "date": b0.date},
+                            "url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm", "date": b0.date,
+                            "retrieved_at": retrieved_at or ""},
                            {"name": "Banco Central Europeu — câmbio de referência EUR/USD",
                             "url": "https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A",
-                            "date": f0.date}],
-                  ai={"used": False}, event_date=b0.date)
+                            "date": f0.date, "retrieved_at": retrieved_at or ""}],
+                  ai={"used": False}, event_date=b0.date, data_status="observado")
     return draft, _evidence(values)
