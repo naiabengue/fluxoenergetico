@@ -90,12 +90,29 @@ def test_daily_without_llm_publishes_data_piece_only(project, fixtures, tmp_path
     env = {"EIA_API_KEY": "k", "AGSI_API_KEY": "k"}
     summary = run_daily(cfg, FakeFetcher(fixtures), MONDAY, env, tmp_path / "drafts")
     assert summary["collect"]["new"] == 3
-    assert [p["kind"] for p in summary["published"]] == ["dados"]            # segunda-feira: Brent e câmbio
+    # Desde 21/12/2026 as duas rubricas são verificadas em todos os dias úteis e saem quando a fonte
+    # avança, em vez de cada uma no seu dia da semana (fluxo/freshness.py).
+    assert [p["kind"] for p in summary["published"]] == ["dados", "dados"]
     assert summary["news"]["skipped"] == "sem IA configurada"
     arts = Store(project).published_articles()
-    assert len(arts) == 1 and arts[0]["chart"].startswith("media/")
-    assert (project / "content" / arts[0]["chart"]).exists()
+    assert len(arts) == 2 and all(a["chart"].startswith("media/") for a in arts)
+    assert all((project / "content" / a["chart"]).exists() for a in arts)
     assert len(Store(project).runs()) == 1
+
+
+def test_data_piece_does_not_repeat_itself_while_the_source_stands_still(project, fixtures, tmp_path):
+    """O defeito de 21/12/2026: a peça saía porque era o dia, não porque havia dado novo.
+
+    Segunda corrida no dia seguinte, com as mesmas fixtures: a fonte não avançou, não sai nada.
+    """
+    from datetime import timedelta
+    cfg = load_config(project)
+    _only(cfg, {"adene", "erse-comunicados"})
+    env = {"EIA_API_KEY": "k", "AGSI_API_KEY": "k"}
+    run_daily(cfg, FakeFetcher(fixtures), MONDAY, env, tmp_path / "drafts")
+    outra = run_daily(cfg, FakeFetcher(fixtures), MONDAY + timedelta(days=1), env, tmp_path / "drafts2")
+    assert outra["published"] == []
+    assert all("sem dado novo desde" in m for m in outra["data_pieces"].values()), outra["data_pieces"]
 
 
 def test_daily_with_llm_sends_news_to_review(project, fixtures, tmp_path):

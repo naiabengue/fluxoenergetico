@@ -20,6 +20,7 @@ from . import agenda
 from .publish import decide, slugify, write_article
 from .scoring import score
 from .calendar_pt import is_business_day, lisbon_date
+from . import freshness
 from .store import Store
 from .validate import validate
 from .write.data_pieces import SemComparacao, brent_fx_piece, gas_storage_piece
@@ -29,7 +30,9 @@ MIN_SOURCE_CHARS = 600
 
 
 def _due_pieces(cfg: Config, now: datetime) -> list[str]:
-    return [name for name, p in cfg.editorial.get("data_pieces", {}).items() if p.get("weekday") == now.weekday()]
+    """Rubricas a verificar hoje. Quem decide se saem é fluxo/freshness, depois de ler a fonte."""
+    return [name for name, p in cfg.editorial.get("data_pieces", {}).items()
+            if now.weekday() in freshness.due_weekdays(p)]
 
 
 def _http_errors(fetcher, host: str) -> str:
@@ -45,7 +48,7 @@ def _build_piece(name: str, cfg: Config, fetcher, env: Mapping[str, str], now: d
         if len(brent) < 3 or len(fx) < 3:
             return None, "dados insuficientes (EIA/BCE)" + _http_errors(fetcher, "api.eia.gov") + _http_errors(fetcher, "ecb.europa.eu")
         try:
-            draft, evidence = brent_fx_piece(brent, fx)
+            draft, evidence = brent_fx_piece(brent, fx, retrieved_at=now.isoformat(timespec="seconds"))
         except SemComparacao as e:
             return None, f"sem comparação possível (EIA/BCE): {e}"
         series = {"Brent (USD/barril)": [(o.date, o.value) for o in brent]}
@@ -59,7 +62,8 @@ def _build_piece(name: str, cfg: Config, fetcher, env: Mapping[str, str], now: d
             return None, "dados insuficientes (AGSI)" + _http_errors(fetcher, "agsi.gie.eu")
         es = fetch_agsi(fetcher, key, "ES", today=now.date()) if "ES" in cfg.editorial["data_pieces"]["gas_storage"].get("countries", []) else []
         try:
-            draft, evidence = gas_storage_piece(eu, pt, es or None)
+            draft, evidence = gas_storage_piece(eu, pt, es or None,
+                                               retrieved_at=now.isoformat(timespec="seconds"))
         except SemComparacao as e:
             return None, f"sem comparação possível (AGSI): {e}"
         series = {"UE": [(s.date, s.full) for s in eu], "Portugal": [(s.date, s.full) for s in pt]}
@@ -114,12 +118,21 @@ def run_daily(cfg: Config, fetcher, now: datetime, env: Mapping[str, str], draft
     published = store.published_articles()
 
     # 2. Peças de dados (sem IA)
-    for name in (_due_pieces(cfg, now) if data_pieces == "auto" else data_pieces):
+    forcadas = data_pieces != "auto"
+    for name in (_due_pieces(cfg, now) if not forcadas else data_pieces):
         built, reason = _build_piece(name, cfg, fetcher, env, now)
         if not built:
             summary["data_pieces"][name] = reason
             continue
         draft, evidence, series, ylabel, dec, src = built
+        # Sai quando a fonte avança, não porque é o dia da semana (21/12/2026). Uma rubrica pedida à mão
+        # (`--force`) passa à frente: aí quem decidiu foi uma pessoa.
+        if not forcadas:
+            pode, motivo = freshness.should_publish(ed.get("data_pieces", {}).get(name, {}),
+                                                    freshness.entry(store, name), draft.event_date, now.date())
+            if not pode:
+                summary["data_pieces"][name] = motivo
+                continue
         draft.slug = slugify(draft.title)
         rel = f"media/{now:%Y%m%d}-{name}.png"
         line_chart(series, cfg.root / "content" / rel, ylabel, dec, src)
@@ -131,6 +144,7 @@ def run_daily(cfg: Config, fetcher, now: datetime, env: Mapping[str, str], draft
             agenda.record(store, draft, now.isoformat())   # continuidade: último período desta série
         if decision == "publicar":
             write_article(draft, cfg.root, now)
+            freshness.record(store, name, draft.event_date, now.isoformat())
             summary["published"].append({"kind": "dados", "title": draft.title})
         elif decision == "rever":
             write_article(draft, drafts_dir, now)

@@ -72,7 +72,8 @@ def _variou(delta: float) -> str:
     return "subiram" if delta > 0 else ("desceram" if delta < 0 else "mantiveram-se")
 
 
-def gas_storage_piece(eu: list[Storage], pt: list[Storage], es: list[Storage] | None) -> tuple[Draft, str]:
+def gas_storage_piece(eu: list[Storage], pt: list[Storage], es: list[Storage] | None,
+                      retrieved_at: str | None = None) -> tuple[Draft, str]:
     e0, p0 = eu[0], pt[0]
     e7, p7 = _week_before(eu), _week_before(pt)
     de, dp = round(e0.full - e7.full, 2), round(p0.full - p7.full, 2)
@@ -111,15 +112,18 @@ def gas_storage_piece(eu: list[Storage], pt: list[Storage], es: list[Storage] | 
                   f"Portugal: {fmt(p0.full)}% da capacidade",
                   f"Variação na UE {_periodo(d_eu)}: {'+' if de >= 0 else '−'}{fmt(abs(de), 2)} pontos "
                   f"percentuais"]
-    draft = Draft(kind="dados", title=title, lead=lead, body="\n\n".join(body), category="eletricidade-gas",
+    draft = Draft(kind="dados", article_type="energia", title=title, lead=lead, body="\n\n".join(body),
+                  category="eletricidade-gas",
                   key_points=key_points, tags=["gás natural", "armazenamento", "segurança energética"],
                   sources=[{"name": "Gas Infrastructure Europe — AGSI+", "url": "https://agsi.gie.eu/",
-                            "date": e0.date}],
-                  ai={"used": False}, event_date=e0.date)
+                            "date": e0.date, "retrieved_at": retrieved_at or ""}],
+                  ai={"used": False}, event_date=e0.date,
+                  # O dia mais recente da AGSI pode ser estimativa e ser revisto nos dias seguintes.
+                  data_status="provisório")
     return draft, _evidence(values)
 
 
-def brent_fx_piece(brent: list[Obs], fx: list[Obs]) -> tuple[Draft, str]:
+def brent_fx_piece(brent: list[Obs], fx: list[Obs], retrieved_at: str | None = None) -> tuple[Draft, str]:
     b0, f0 = brent[0], fx[0]
     b7, f7 = _week_before(brent), _week_before(fx)
     window = [o.value for o in brent if date.fromisoformat(o.date) >= date.fromisoformat(b0.date) - timedelta(days=14)]
@@ -164,12 +168,14 @@ def brent_fx_piece(brent: list[Obs], fx: list[Obs]) -> tuple[Draft, str]:
                   f"({'+' if b_chg >= 0 else '−'}{fmt(abs(b_chg), 1)}% {_periodo(d_b)})",
                   f"EUR/USD: {fmt(f0.value, 4)} a {data_curta(f0.date)}",
                   f"Brent em euros: {fmt(b_eur, 2)} EUR/barril"]
-    draft = Draft(kind="dados", title=title, lead=lead, body="\n\n".join(body), category="combustiveis-petroleo",
+    draft = Draft(kind="dados", article_type="mercado", title=title, lead=lead, body="\n\n".join(body),
+                  category="combustiveis-petroleo",
                   key_points=key_points, tags=["brent", "câmbio", "petróleo"],
                   sources=[{"name": "U.S. Energy Information Administration — Brent spot",
-                            "url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm", "date": b0.date},
+                            "url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm", "date": b0.date,
+                            "retrieved_at": retrieved_at or ""},
                            {"name": "Banco Central Europeu — câmbio de referência EUR/USD",
                             "url": "https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A",
-                            "date": f0.date}],
-                  ai={"used": False}, event_date=b0.date)
+                            "date": f0.date, "retrieved_at": retrieved_at or ""}],
+                  ai={"used": False}, event_date=b0.date, data_status="observado")
     return draft, _evidence(values)

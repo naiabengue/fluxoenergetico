@@ -275,14 +275,37 @@ def test_draft_choice_until_deadline_goes_to_review_without_images(project, tmp_
 
 
 def test_draft_choice_after_deadline_publishes(project, tmp_path):
+    """Depois do prazo, uma peça que não é de classe obrigatória publica-se sozinha.
+
+    A peça desta fixture é de tarifas, logo `servico`: sem limpar always_review_types iria sempre a
+    revisão, e é isso que o teste seguinte verifica. Aqui interessa só o efeito da data.
+    """
     after = NOW.replace(day=28)
     cfg, store, sug, _ = _erse_sug(project, now=after)
     cfg.editorial["policy"]["review_email_until"] = "2026-12-27"   # prazo terminado nesta data
+    cfg.editorial["policy"]["always_review_types"] = []
     from conftest import FIXTURES
     f = Fetcher({ERSE_PR: (FIXTURES / "erse_tarifas.html").read_text()})
     out = draft_choice(cfg, store, f, after, {"GEMINI_API_KEY": "k"}, sug, 1, tmp_path / "d", post=_valid_llm_post)
     assert out["result"] == "publicar", out["errors"]
     assert "review: auto" in (tmp_path / "d" / out["path"]).read_text()
+
+
+def test_service_piece_still_goes_to_review_after_the_deadline(project, tmp_path):
+    """§9.5 do roteiro: a classe da peça manda sobre a data e sobre auto_publish_news.
+
+    É a regra que permite retirar review_email_until sem deixar tarifas, decisões públicas e incidentes
+    de segurança a publicar sem ninguém ler.
+    """
+    after = NOW.replace(day=28)
+    cfg, store, sug, _ = _erse_sug(project, now=after)
+    cfg.editorial["policy"]["auto_publish_news"] = True            # prazo terminado e publicação automática ligada
+    from conftest import FIXTURES
+    f = Fetcher({ERSE_PR: (FIXTURES / "erse_tarifas.html").read_text()})
+    out = draft_choice(cfg, store, f, after, {"GEMINI_API_KEY": "k"}, sug, 1, tmp_path / "d", post=_valid_llm_post)
+    assert out["result"] == "rever", out
+    assert out["article_type"] == "servico"
+    assert "tipo «servico»" in out["revisao_obrigatoria"]
 
 
 def test_draft_choice_refuses_unreadable_source_and_invented_numbers(project, tmp_path):
