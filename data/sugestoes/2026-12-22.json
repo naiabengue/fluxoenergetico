@@ -1,0 +1,152 @@
+{
+ "date": "2026-12-22",
+ "built_at": "2026-12-22T08:27:20.396851+00:00",
+ "emailed_at": "2026-12-22T08:42:22.162131+00:00",
+ "agenda": [
+  {
+   "assunto": "ERSE: decisão final das tarifas de eletricidade para 2027",
+   "dispara_em": "2026-12-15",
+   "estado": "agenda com data",
+   "fonte": "erse.pt — comunicados",
+   "id": "erse-tarifas-2027",
+   "nota": "A proposta é de 15/10 e a decisão é devida até 15/12. Verificar o parecer do Conselho Tarifário e reler todos os valores na decisão: a proposta não os transmite."
+  }
+ ],
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": false,
+   "item_id": "027b5c823867df31",
+   "source_id": "apren",
+   "source_name": "APREN — notícias",
+   "url": "https://jornaleconomico.sapo.pt/noticias/compra-de-eletricidade-a-espanha-dispara-mais-de-40/",
+   "title": "Compra de eletricidade a Espanha dispara mais de 40%",
+   "title_pt": "Compra de eletricidade a Espanha dispara mais de 40%",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-17T10:14:28+00:00",
+   "lang": "pt",
+   "score": 81,
+   "layer": null,
+   "text_chars": 4897,
+   "estado": "pronta",
+   "canal_descoberta": "APREN — notícias",
+   "documento": "sapo.pt",
+   "entidade": "APREN"
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (55 caracteres)",
+   "recusado": {
+    "title": "Assembleia Geral Ordinária APE 2026",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "2d648e83ccdf7603",
+   "source_id": "eurostat-se",
+   "source_name": "Eurostat — Statistics Explained (novos e atualizados)",
+   "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Renewable_energy_statistics",
+   "title": "Renewable energy statistics",
+   "title_pt": "Estatísticas de energia renovável",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-21T12:00:00+00:00",
+   "lang": "en",
+   "score": 95,
+   "layer": null,
+   "text_chars": 20000,
+   "estado": "pronta",
+   "canal_descoberta": "Eurostat — Statistics Explained (novos e atualizados)",
+   "documento": "Eurostat — Statistics Explained (novos e atualizados)",
+   "entidade": "Eurostat"
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "727b022f19fa8fcc",
+   "source_id": "ce-energia",
+   "source_name": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "url": "https://energy.ec.europa.eu/news/sustainability-certification-renewables-commission-launches-call-feedback-revision-rules-2026-12-17_en",
+   "title": "Sustainability certification for renewables: Commission launches call for feedback on revision of rules",
+   "title_pt": "Certificação de sustentabilidade para renováveis: Comissão lança consulta sobre revisão de regras",
+   "summary": "The European Commission has published a call for feedback on draft rules updating the sustainability certification of renewable fuels.",
+   "summary_pt": "A Comissão Europeia publicou uma consulta sobre regras para atualizar a certificação de sustentabilidade de combustíveis renováveis.",
+   "published": "2026-12-16T23:00:00+00:00",
+   "lang": "en",
+   "score": 83,
+   "layer": null,
+   "text_chars": 1701,
+   "estado": "pronta",
+   "canal_descoberta": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "documento": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "entidade": "Comissão Europeia (DG Energia)"
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (0 caracteres)",
+   "recusado": {
+    "title": "Vendas de produtos e prestação de serviços industriais diminuíram 2,1%, em termos nominais",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": false,
+   "item_id": "5dff65075bca4597",
+   "source_id": "ecb-wp",
+   "source_name": "Banco Central Europeu — BCE — Working Papers",
+   "url": "https://www.ecb.europa.eu//pub/pdf/scpwps/ecb.wp3319~e4e06be8d3.en.pdf",
+   "title": "Can growth stabilize debt? A fiscal theory perspective",
+   "title_pt": "Pode o crescimento estabilizar a dívida? Uma perspetiva da teoria fiscal",
+   "summary": "This paper studies monetary-fiscal interactions when the real rate exceeds trend growth (r > g) in a New Keynesian model with endogenous growth through R&D. Unfunded fiscal expansions stimulate demand, innovation and growth, creating fiscal capacity that attenuates fiscal inflation. The Taylor…",
+   "summary_pt": "Este artigo estuda interações monetário-fiscais num modelo com crescimento endógeno por I&D, analisando o impacto de expansões fiscais.",
+   "published": "2026-12-18T10:00:00+00:00",
+   "lang": "en",
+   "score": 76,
+   "layer": "B",
+   "text_chars": 20000,
+   "estado": "pronta",
+   "canal_descoberta": "Banco Central Europeu — BCE — Working Papers",
+   "documento": "Banco Central Europeu — BCE — Working Papers",
+   "entidade": "Banco Central Europeu"
+  }
+ ],
+ "hashes": {
+  "1": [
+   "9bff54885d6e197b70800eef9f11346c73428054645468353ea54650fe176fe4"
+  ],
+  "3": [
+   "631fe699e0e566d138104e21de6d4a6ebd84420899a10f1cc8550ed0babd133e"
+  ],
+  "4": [
+   "3e7962c963c3e4cb1f010d616c9d8f68fd2d63f72cc459aad4e3af8617684357"
+  ],
+  "6": [
+   "ff671e6c0815f8a99d5cfbdc17a473f36edf8a5348c9f7f95e893d3f62a5ece8"
+  ]
+ },
+ "chosen": {}
+}
