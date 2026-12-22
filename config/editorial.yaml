@@ -243,10 +243,14 @@ data_pieces:
   brent_fx:
     weekday: 0                  # segunda-feira — reserva
     check_weekdays: [0, 1, 2, 3, 4]
+    # Mantém a rubrica semanal seja qual for a cadência da EIA. Duas observações (8/12 e 15/12, ambas à
+    # terça) tanto servem um lote semanal como uma série diária com seis dias de atraso — não dá para
+    # distinguir. Com lote semanal, 2 seria mais rápido; com série diária, 2 dava uma peça de três em três
+    # dias. Assim que houver algumas semanas de retrieved_at a par de data_as_of, a cadência real fica
+    # visível e este número pode descer. Efeito único da transição: a peça desta semana sai a 26/12 e não
+    # a 23/12, porque a anterior saiu a 21/12 sobre um dado já velho.
     min_days_between: 5
-    # A série RBRTE diária da EIA chega em lotes, com cerca de seis dias de atraso: a peça de 14/12 usou o
-    # valor de terça 8/12 e a de 21/12 o de terça 15/12. Dez dias deixa passar o atraso normal da fonte e
-    # trava um dado parado.
+    # Dez dias deixa passar o atraso normal da fonte e trava um dado parado.
     max_data_age_days: 10
     days: 14
 
