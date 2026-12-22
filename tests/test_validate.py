@@ -1,6 +1,8 @@
 import json
 from datetime import date
 
+import pytest
+
 from fluxo.config import load_config
 from fluxo.datasets.agsi import parse_agsi
 from fluxo.datasets.ecb import parse_ecb_csv
@@ -9,7 +11,8 @@ from fluxo.extract import extract_html_text
 from fluxo.llm import generate_json
 from fluxo.models import Draft, Source
 from fluxo.validate import number_values, validate
-from fluxo.write.data_pieces import brent_fx_piece, gas_storage_piece
+from fluxo.write.data_pieces import (SemComparacao, _periodo, _week_before, brent_fx_piece,
+                                     gas_storage_piece)
 from fluxo.write.news import draft_news
 
 BODY = (
@@ -136,6 +139,59 @@ def test_brent_fx_piece_validates(project, fixtures):
     assert "63,42" in draft.title
     v = validate(draft, evidence, cfg.editorial, published=[])
     assert v.ok, v.errors
+
+
+# ------------------------------------------- peça de mercado: datas, intervalo real e sem recuo silencioso
+
+def _obs(*pares):
+    """Série em ordem decrescente, como as fontes a devolvem."""
+    from fluxo.datasets import Obs
+    return [Obs(date=d, value=v) for d, v in pares]
+
+
+def test_week_before_picks_the_closest_observation_past_seven_days():
+    s = _obs(("2026-12-15", 83.33), ("2026-12-14", 84.0), ("2026-12-09", 90.0), ("2026-12-08", 101.36))
+    assert _week_before(s).date == "2026-12-08"
+
+
+def test_week_before_refuses_a_gap_it_cannot_call_a_week():
+    """Antes devolvia em silêncio a observação mais antiga e o texto continuava a dizer «numa semana».
+
+    É o cenário da paragem de Natal: a fonte deixa de atualizar e o único ponto anterior está a semanas.
+    """
+    s = _obs(("2026-12-15", 83.33), ("2026-12-14", 84.0), ("2026-11-02", 70.0))
+    with pytest.raises(SemComparacao):
+        _week_before(s)
+
+
+def test_periodo_never_calls_a_week_what_is_not_one():
+    assert _periodo(7) == "numa semana"
+    assert _periodo(13) == "em 13 dias"
+
+
+def test_brent_title_carries_both_reference_dates_when_they_differ():
+    brent = _obs(("2026-12-15", 83.33), ("2026-12-08", 101.36))
+    fx = _obs(("2026-12-18", 1.0704), ("2026-12-11", 1.0820))
+    draft, _ = brent_fx_piece(brent, fx)
+    assert "15 dez." in draft.title and "18 dez." in draft.title
+    assert "não têm a mesma data de referência" in draft.body
+    assert "## Porque importa" not in draft.body        # secção opcional desde 03/12/2026
+    assert any("15 dez." in k for k in draft.key_points)
+
+
+def test_brent_title_shows_one_date_when_both_sources_agree():
+    brent = _obs(("2026-12-15", 83.33), ("2026-12-08", 101.36))
+    fx = _obs(("2026-12-15", 1.0704), ("2026-12-08", 1.0820))
+    draft, _ = brent_fx_piece(brent, fx)
+    assert draft.title.endswith("a 15 dez.")
+    assert "não têm a mesma data de referência" not in draft.body
+
+
+def test_brent_piece_refuses_to_publish_without_a_comparison_point():
+    brent = _obs(("2026-12-15", 83.33), ("2026-10-01", 70.0))
+    fx = _obs(("2026-12-18", 1.0704), ("2026-12-11", 1.0820))
+    with pytest.raises(SemComparacao):
+        brent_fx_piece(brent, fx)
 
 
 def test_source_label_does_not_repeat_institution():

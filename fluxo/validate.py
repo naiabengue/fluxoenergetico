@@ -11,7 +11,10 @@ from .models import Draft
 
 NUM = re.compile(r"(?<![\w.,])(\d{1,3}(?:[  .,]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?)(?![\w])")
 MONTHS_PT = ("janeiro|fevereiro|março|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro")
-DAY_OF_MONTH = re.compile(rf"^\s*(de\s+)?({MONTHS_PT})\b", re.I)
+# Abreviaturas para as datas curtas dos títulos das peças de dados («15 dez.»): sem isto, o dia era
+# lido como um número sem correspondência na fonte e a peça era recusada.
+MONTHS_ABR_PT = "jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez"
+DAY_OF_MONTH = re.compile(rf"^\s*(de\s+)?({MONTHS_PT}|{MONTHS_ABR_PT})\b", re.I)
 MULTIPLIERS = [(re.compile(r"^\s*mil\s+milh(ões|oes)"), 1e9), (re.compile(r"^\s*milh(ões|ão|oes|ao)"), 1e6),
                (re.compile(r"^\s*mil\b"), 1e3), (re.compile(r"^\s*(billion|bn)\b", re.I), 1e9),
                (re.compile(r"^\s*(million|mn)\b", re.I), 1e6)]
