@@ -1,6 +1,6 @@
 """Manchetes diárias (desenho de 30/11, revisto a 03/12/2026): só Portugal e UE, escolha pelo email."""
 import json
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import pytest
 
@@ -277,6 +277,7 @@ def test_draft_choice_until_deadline_goes_to_review_without_images(project, tmp_
 def test_draft_choice_after_deadline_publishes(project, tmp_path):
     after = NOW.replace(day=28)
     cfg, store, sug, _ = _erse_sug(project, now=after)
+    cfg.editorial["policy"]["review_email_until"] = "2026-12-27"   # prazo terminado nesta data
     from conftest import FIXTURES
     f = Fetcher({ERSE_PR: (FIXTURES / "erse_tarifas.html").read_text()})
     out = draft_choice(cfg, store, f, after, {"GEMINI_API_KEY": "k"}, sug, 1, tmp_path / "d", post=_valid_llm_post)
@@ -331,9 +332,10 @@ def test_pick_reserve_prefers_energy_and_skips_when_chosen_or_weekend(project):
     assert pick_reserve(sug, date(2026, 12, 4)) is None
 
 
-def test_needs_review_until_27_december(project):
+def test_needs_review_until_the_configured_deadline(project):
     ed = load_config(project).editorial
-    assert choose.needs_review(ed, date(2026, 12, 27)) and not choose.needs_review(ed, date(2026, 12, 28))
+    ate = date.fromisoformat(ed["policy"]["review_email_until"])
+    assert choose.needs_review(ed, ate) and not choose.needs_review(ed, ate + timedelta(days=1))
 
 
 def test_new_eu_sources_fill_the_eu_slots(project):

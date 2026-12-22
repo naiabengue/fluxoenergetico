@@ -19,7 +19,7 @@ Fontes oficiais ─► Recolha (GitHub Actions, lançada pelo relógio no Apps S
                                           recusa corrigível → a IA reescreve só isso, até 2 vezes
                                                                      │
                                  ┌───────────────────────────────────┴──────────────────────┐
-              até 27/12/2026: pull request + email de validação                depois de 27/12: publica
+              até 31/01/2027: pull request + email de validação                depois de 31/01: publica
                                  └──────────── «Aprovar» ────────────┬──────────────────────┘
                                                                      │
                             imagem do tema ─► site (GitHub Pages) ─► carrossel dessa notícia ─► Instagram

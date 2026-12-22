@@ -1,5 +1,5 @@
 """Email diário de revisão nas primeiras semanas: só quando há notícias à espera, só até à data definida."""
-from datetime import date
+from datetime import date, timedelta
 
 from fluxo.config import load_config
 from fluxo.notify import email_due, review_digest, send_email
@@ -29,9 +29,9 @@ def test_digest_is_none_without_review_prs():
 
 def test_email_only_until_end_of_review_period(project):
     ed = load_config(project).editorial
-    assert ed["policy"]["review_email_until"] == "2026-12-27"   # prolongado a 27/11 por mais um mês
-    assert email_due(ed, date(2026, 12, 27)) is True
-    assert email_due(ed, date(2026, 12, 28)) is False
+    ate = date.fromisoformat(ed["policy"]["review_email_until"])   # prorrogado a 21/12/2026 para 31/01/2027
+    assert email_due(ed, ate) is True
+    assert email_due(ed, ate + timedelta(days=1)) is False
     ed["policy"]["auto_publish_news"] = True                   # notícias já automáticas: nada para rever
     assert email_due(ed, date(2026, 11, 20)) is False
 
