@@ -118,10 +118,17 @@ policy:
   auto_publish_news: false    # Fase 1: notícias com IA vão para revisão (pull request)
   auto_publish_data: true     # peças de dados (sem IA) publicam-se sozinhas se validarem
   business_day_min_score: 50   # dias úteis em Lisboa: se nada chegar a 65, aceita até 50 (sempre com revisão)
+  # §9.5 do roteiro de reposicionamento, acatada pelo proprietário a 21/12/2026: estas peças exigem SEMPRE
+  # revisão humana — depois de review_email_until e mesmo com auto_publish_news. É a regra por classe que
+  # substitui a data; enquanto as duas existirem, aplica-se a mais exigente.
+  always_review_types: [regulacao, servico]
+  always_review_patterns: ['ataque inform', 'ciberataque', 'cibersegurança', 'ciberseguranca',
+                           'incidente de seguran', 'indisponibilidade', 'violação de dados', 'violacao de dados',
+                           'fuga de dados']
   review_email_until: "2027-01-31"   # email diário às 8h30 com as notícias por rever
-                                     # prorrogado a 21/12/2026: a §9.5 do roteiro exige revisão humana para peças
-                                     # regulatórias, decisões públicas, incidentes e números de forte impacto.
-                                     # A data cai quando existir o campo article_type que essa regra precisa.
+                                     # prorrogado a 21/12/2026 porque faltava o campo article_type de que a regra
+                                     # por classe depende. O campo existe desde 22/12: retirar a data passou a ser
+                                     # uma decisão do proprietário, não uma dependência técnica.
   # Cópia do email de revisão (além do segredo REVIEW_EMAIL_TO): o email do trabalho filtrava os avisos sem devolver erro.
   review_email_cc: ["pedrocamiloramos@gmail.com"]
   # Aprovar pelo email (docs/MANUAL.md, 1.5.3). approve_url: página do site para onde aponta o botão do email
@@ -196,6 +203,30 @@ validation:
   attribution_markers: [segundo, de acordo com, conforme, como indica, como refere, afirma, refere, indica,
                         considera, estima, aponta, sustenta, defende, nota, adverte, conclui, lê-se, citado,
                         na proposta, no comunicado, no relatório, no preâmbulo, na portaria, no diploma]
+
+# Tipo editorial da peça (roteiro, §9.3; ver fluxo/article_types.py). Decide a estrutura e, com
+# policy.always_review_types, se a peça exige revisão humana. Avaliado pela ordem de `order`, primeiro pelo
+# título e depois pelo texto todo; o que sobra é «factual». A ordem é intencional: a atualização de tarifas da
+# ERSE é regulatória e de serviço ao consumidor ao mesmo tempo, e o roteiro trata-a como serviço (§9.3 F).
+article_types:
+  order: [evento, explicador, servico, regulacao, energia, mercado]
+  evento: ['\bwebinar', '\bconferência', '\bconferencia\b', '\bseminário', '\bseminario\b', '\bworkshop',
+           '\bcolóquio', '\bcoloquio\b', '\bjornadas\b']
+  explicador: ['^\s*como\s', '^\s*o que (é|e|são|sao)\b', '^\s*porque\b', '^\s*guia\b', '\bexplicador\b',
+               '\bperguntas e respostas\b']
+  servico: ['\btarifa', '\bfatura', '\bpreço regulado', '\bpreco regulado', '\bmercado regulado',
+            '\btermo de energia\b', '\btarifário', '\btarifario\b', '\bcliente final\b',
+            '\bconsumidor dom', '\bapoio às famílias', '\bapoio as familias\b']
+  regulacao: ['\bportaria\b', '\bdecreto', '\bdiretiva\b', '\bregulamento\b', '\bdeliberação',
+              '\bdeliberacao\b', '\bdespacho\b', '\bconsulta pública', '\bconsulta publica\b',
+              '\binfração', '\binfracao\b', '\btranspor\b', '\btransposição', '\btransposicao\b',
+              '\bcoima\b', '\bsanção\b', '\bsancao\b', '\bentra em vigor\b', '\bentrou em vigor\b',
+              '\bprocedimento por\b', '\bparecer fundamentado\b']
+  energia: ['\bprodução de eletricidade', '\bproducao de eletricidade', '\bconsumo de eletricidade',
+            '\bmix elétrico', '\bmix eletrico\b', '\brenováve', '\brenovave', '\beólica\b', '\beolica\b',
+            '\bfotovoltaic', '\barmazenamento de g[áa]s\b', '\bcapacidade instalada\b']
+  mercado: ['\bbrent\b', '\bwti\b', '\bc[âa]mbio\b', '\beur/usd\b', '\bbarril\b', '\bcotaç',
+            '\bcotac', '\bpreço spot', '\bpreco spot\b']
 
 data_pieces:
   gas_storage:

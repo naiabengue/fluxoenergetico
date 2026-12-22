@@ -64,6 +64,9 @@ class Draft:
     lead: str
     body: str                     # Markdown
     category: str
+    # Tipo editorial (roteiro, §9.3; ver fluxo/article_types.py). Decide a estrutura e, por
+    # policy.always_review_types, se a peça exige revisão humana seja qual for a data (§9.5).
+    article_type: str = ""
     key_points: list[str] = field(default_factory=list)
     tags: list[str] = field(default_factory=list)
     sources: list[dict[str, str]] = field(default_factory=list)   # {name, url, date}

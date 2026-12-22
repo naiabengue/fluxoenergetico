@@ -18,6 +18,8 @@ from . import suggest
 from .calendar_pt import is_business_day, lisbon_date
 from .config import Config
 from . import agenda
+from .article_types import always_review
+from .article_types import classify as classify_article_type
 from .publish import slugify, write_article
 from .visuals import attach as attach_visual
 from .review import RE_TOKEN, token_hash
@@ -48,10 +50,22 @@ def review_until(editorial: dict[str, Any]) -> date | None:
     return date.fromisoformat(str(until)) if until else None
 
 
-def needs_review(editorial: dict[str, Any], today: date) -> bool:
-    """Até ao fim do período de validação, as notícias escolhidas vão para revisão; depois publicam-se."""
+def needs_review(editorial: dict[str, Any], today: date, draft=None) -> bool:
+    """Se a peça escolhida vai para revisão humana em vez de publicar.
+
+    Duas razões independentes, por esta ordem:
+
+    1. **A classe da peça** (§9.5 do roteiro, acatada a 21/12/2026): temas regulatórios, decisões
+       públicas e incidentes de segurança exigem sempre revisão — também depois de
+       `review_email_until` e também com `auto_publish_news`. É a regra que substitui a data.
+    2. **A data**, enquanto `review_email_until` não for retirada: até lá, tudo vai a revisão.
+    """
+    if always_review(editorial, draft):
+        return True
+    if editorial["policy"].get("auto_publish_news"):
+        return False
     until = review_until(editorial)
-    return until is not None and today <= until and not editorial["policy"].get("auto_publish_news")
+    return until is not None and today <= until
 
 
 def check_choice(sug: dict[str, Any] | None, n: int, token: str | None, today: date, link_days: int) -> dict[str, Any]:
@@ -155,7 +169,12 @@ def draft_choice(cfg: Config, store, fetcher, now: datetime, env: Mapping[str, s
     if not v.ok:
         out.update(result="recusada", errors=list(v.errors))
         return out
-    review = needs_review(ed, lisbon_date(now))
+    draft.article_type = classify_article_type(draft, ed)
+    review = needs_review(ed, lisbon_date(now), draft)
+    motivo = always_review(ed, draft)
+    if motivo:
+        out["revisao_obrigatoria"] = motivo
+    out["article_type"] = draft.article_type
     draft.ai["review"] = "pr" if review else "auto"
     # Visual informativo a partir dos valores verificados. Se a especificação não se sustentar, é descartada e a
     # peça segue sem gráfico: a falta de um visual não inviabiliza a peça, um visual inventado inviabilizaria.

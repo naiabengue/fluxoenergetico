@@ -111,7 +111,8 @@ def gas_storage_piece(eu: list[Storage], pt: list[Storage], es: list[Storage] | 
                   f"Portugal: {fmt(p0.full)}% da capacidade",
                   f"Variação na UE {_periodo(d_eu)}: {'+' if de >= 0 else '−'}{fmt(abs(de), 2)} pontos "
                   f"percentuais"]
-    draft = Draft(kind="dados", title=title, lead=lead, body="\n\n".join(body), category="eletricidade-gas",
+    draft = Draft(kind="dados", article_type="energia", title=title, lead=lead, body="\n\n".join(body),
+                  category="eletricidade-gas",
                   key_points=key_points, tags=["gás natural", "armazenamento", "segurança energética"],
                   sources=[{"name": "Gas Infrastructure Europe — AGSI+", "url": "https://agsi.gie.eu/",
                             "date": e0.date}],
@@ -164,7 +165,8 @@ def brent_fx_piece(brent: list[Obs], fx: list[Obs]) -> tuple[Draft, str]:
                   f"({'+' if b_chg >= 0 else '−'}{fmt(abs(b_chg), 1)}% {_periodo(d_b)})",
                   f"EUR/USD: {fmt(f0.value, 4)} a {data_curta(f0.date)}",
                   f"Brent em euros: {fmt(b_eur, 2)} EUR/barril"]
-    draft = Draft(kind="dados", title=title, lead=lead, body="\n\n".join(body), category="combustiveis-petroleo",
+    draft = Draft(kind="dados", article_type="mercado", title=title, lead=lead, body="\n\n".join(body),
+                  category="combustiveis-petroleo",
                   key_points=key_points, tags=["brent", "câmbio", "petróleo"],
                   sources=[{"name": "U.S. Energy Information Administration — Brent spot",
                             "url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm", "date": b0.date},
