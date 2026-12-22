@@ -136,17 +136,29 @@
  ],
  "hashes": {
   "1": [
-   "9bff54885d6e197b70800eef9f11346c73428054645468353ea54650fe176fe4"
+   "9bff54885d6e197b70800eef9f11346c73428054645468353ea54650fe176fe4",
+   "3d03029b52348b8c326a9c5f99f8729dd30f753467591a974b6713a43a76d8e2"
   ],
   "3": [
    "631fe699e0e566d138104e21de6d4a6ebd84420899a10f1cc8550ed0babd133e"
   ],
   "4": [
-   "3e7962c963c3e4cb1f010d616c9d8f68fd2d63f72cc459aad4e3af8617684357"
+   "3e7962c963c3e4cb1f010d616c9d8f68fd2d63f72cc459aad4e3af8617684357",
+   "fea3ad69222b2657cdd1ef3e5e77ce04c74f40f6f303758ec52e8f2f0d75906c"
   ],
   "6": [
-   "ff671e6c0815f8a99d5cfbdc17a473f36edf8a5348c9f7f95e893d3f62a5ece8"
+   "ff671e6c0815f8a99d5cfbdc17a473f36edf8a5348c9f7f95e893d3f62a5ece8",
+   "6a1111c28028b8ac06ea2720ff30ffcda83298aa6b9f92c15df6ed9563380b8f"
   ]
  },
- "chosen": {}
+ "chosen": {
+  "3": {
+   "at": "2026-12-22T09:35:10.835041+00:00",
+   "status": "rever",
+   "pr": 54,
+   "title": "Energias renováveis atingiram 26,6% do consumo final bruto na União Europeia em 2025",
+   "item_id": "2d648e83ccdf7603",
+   "slug": "energias-renovaveis-atingiram-26-6-do-consumo-final-bruto-na-uniao-europeia-em-2"
+  }
+ }
 }

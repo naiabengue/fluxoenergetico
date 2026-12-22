@@ -98,6 +98,18 @@
    "questao_aberta": null,
    "ultima_peca": "mecanismo-europeu-financia-oito-projetos-solares-na-finlandia-e-bulgaria",
    "ultimo_periodo": null
+  },
+  "renovaveis-transicao/eurostat-statistics-explained-novos-e-atualizados": {
+   "comparacao": "A comparação entre 2024 e 2025 no setor dos transportes é afetada pela mudança metodológica da diretiva RED II para a RED III, que alargou o âmbito de cálculo.",
+   "data": "2026-12-22",
+   "estatuto": "dados estatísticos",
+   "indicador": "Energias renováveis atingiram 26,6% do consumo final bruto na União Europeia em 2025",
+   "periodos": [
+    "2025"
+   ],
+   "questao_aberta": "Como evoluirá a capacidade de reporte dos Estados-Membros para cumprir a meta de 42,5% até 2030 face aos atuais níveis de consumo?",
+   "ultima_peca": "energias-renovaveis-atingiram-26-6-do-consumo-final-bruto-na-uniao-europeia-em-2",
+   "ultimo_periodo": "2025"
   }
  }
 }
