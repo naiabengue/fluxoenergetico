@@ -23,19 +23,34 @@ def _patterns(editorial: dict[str, Any]) -> list[tuple[str, list[re.Pattern]]]:
     return out
 
 
-def classify(draft, editorial: dict[str, Any]) -> str:
-    """Tipo da peça. Primeiro pelo título; se o título nada disser, pelo texto todo. Sobra `factual`.
+def classify_text(title: str, text: str, editorial: dict[str, Any]) -> str:
+    """Tipo a partir de um título e de um texto. Primeiro pelo título; só depois pelo texto todo.
 
     A ordem vem de `article_types.order` e é intencional: a atualização de tarifas da ERSE é ao mesmo
     tempo regulatória e de serviço ao consumidor, e o roteiro trata-a como serviço (§9.3 F), por isso
     `servico` é avaliado antes de `regulacao`.
     """
     pats = _patterns(editorial)
-    for haystack in (draft.title, "\n".join([draft.title, draft.lead, draft.body])):
+    for haystack in (title, "\n".join([title, text])):
         for name, regexes in pats:
             if any(r.search(haystack) for r in regexes):
                 return name
     return FACTUAL
+
+
+def classify(draft, editorial: dict[str, Any]) -> str:
+    """Tipo da peça escrita. É este o valor que vale — o previsto só serviu para escolher a estrutura."""
+    return classify_text(draft.title, "\n".join([draft.lead, draft.body]), editorial)
+
+
+def structure(tipo: str, editorial: dict[str, Any]) -> str:
+    """Secções que o corpo tem de ter, para este tipo (§9.3).
+
+    Sem entrada para o tipo, devolve a estrutura geral: é o comportamento anterior a 22/12/2026, quando
+    todas as peças levavam a mesma, que era o que a auditoria apontava.
+    """
+    cfg = editorial.get("article_types", {}).get("structures", {})
+    return cfg.get(tipo) or cfg.get("factual") or '"## O que aconteceu" e "## Contexto".'
 
 
 def always_review(editorial: dict[str, Any], draft) -> str | None:

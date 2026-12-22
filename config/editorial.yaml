@@ -227,6 +227,41 @@ article_types:
             '\bfotovoltaic', '\barmazenamento de g[áa]s\b', '\bcapacidade instalada\b']
   mercado: ['\bbrent\b', '\bwti\b', '\bc[âa]mbio\b', '\beur/usd\b', '\bbarril\b', '\bcotaç',
             '\bcotac', '\bpreço spot', '\bpreco spot\b']
+  # §9.3: a estrutura do corpo muda com o tipo da peça. A IA recebe só a do tipo previsto, em vez da mesma
+  # estrutura para tudo — era essa repetição que a auditoria apontava: «o texto pode parecer produzido por um
+  # único molde, mesmo quando os temas exigem tratamento distinto». Sem entrada para um tipo, usa-se a de
+  # `factual`, que é o comportamento anterior.
+  structures:
+    factual: >-
+      "## O que aconteceu" e "## O que muda agora". Em "O que aconteceu" diz quem decidiu ou foi afetado e
+      quando; em "O que muda agora" diz o efeito prático e o próximo passo conhecido, ou escreve que a fonte
+      não o indica.
+    regulacao: >-
+      "## O que foi decidido", "## Quem é abrangido e desde quando" e "## Próximos passos". Nomeia o diploma,
+      a diretiva, a decisão ou o procedimento com número e data, e diz o estado jurídico: proposta, parecer,
+      adotado, em transposição, em consulta, procedimento por infração ou decisão final. Nunca trates uma
+      proposta ou um parecer como decisão, nem herdes os valores de uma proposta como se fossem os da decisão.
+      Em "Próximos passos" indica o prazo concreto, se a fonte o der.
+    servico: >-
+      "## Quem é afetado", "## O que muda e quando" e "## O que o consumidor pode fazer". Separa a componente
+      de energia dos outros encargos da fatura. Se usares um exemplo de consumo, explicita os pressupostos; se
+      a fonte não permitir estimar o efeito na fatura, escreve isso em vez de o calculares.
+    energia: >-
+      "## Os números" e "## Contexto". Diz sempre de que falas — produção, consumo, capacidade instalada,
+      importação ou exportação — e nunca os mistures nem formes série entre eles. Indica o universo (Portugal,
+      Portugal continental, União Europeia) e decompõe por tecnologia quando a fonte o permitir. Não leias uma
+      quota mensal como tendência do ano.
+    mercado: >-
+      "## O que mostram os dados" e "## Contexto". Em cada número dá o valor, a unidade e o período de
+      comparação. Não atribuas causas ao movimento sem fonte que as sustente, e distingue variação em
+      percentagem de variação em pontos percentuais.
+    explicador: >-
+      "## A pergunta", "## Como funciona" e "## Limites e pressupostos". O título é a pergunta a que a peça
+      responde. Dá um exemplo numérico tirado da fonte, se existir, e define os termos técnicos que usares.
+    evento: >-
+      "## O que é, quando e quem organiza". Diz o estado: anunciado, a decorrer ou realizado. Se a data já
+      passou, não escrevas como se fosse agenda futura; nesse caso resume o que se sabe do que foi discutido,
+      ou escreve que a fonte não o indica.
 
 # As rubricas saem pela frescura do dado, não pelo dia da semana (decisão do proprietário, 21/12/2026;
 # ver fluxo/freshness.py). check_weekdays diz em que dias se verifica a fonte; a peça só sai se a fonte
