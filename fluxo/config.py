@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import os
+import re
 from dataclasses import dataclass, fields
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 
 import yaml
 
@@ -35,6 +37,27 @@ def _make_source(raw: dict[str, Any], defaults: dict[str, Any]) -> Source:
     return Source(**{k: v for k, v in data.items() if k in allowed})
 
 
+def _add_private(editorial: dict[str, Any], env: Mapping[str, str]) -> dict[str, Any]:
+    """Junta à configuração os valores que não podem estar num repositório público (decisão de 23/12/2026):
+    EXCLUDED_KEYWORDS (termos separados por «;» ou mudança de linha) e REVIEW_EMAIL_CC (endereços por vírgula)."""
+    termos = [t.strip() for t in re.split(r"[;\n]", env.get("EXCLUDED_KEYWORDS") or "") if t.strip()]
+    copias = [a.strip() for a in (env.get("REVIEW_EMAIL_CC") or "").split(",") if a.strip()]
+    if termos:
+        editorial["excluded_keywords"] = [*(editorial.get("excluded_keywords") or []), *termos]
+    if copias:
+        policy = editorial.setdefault("policy", {})
+        policy["review_email_cc"] = [*(policy.get("review_email_cc") or []), *copias]
+    return editorial
+
+
+def require_exclusions(cfg: Config, env: Mapping[str, str] | None = None) -> None:
+    """No GitHub Actions, para antes de escolher notícias se a lista de exclusões não chegou: sem ela, entravam
+    itens que nunca podem ser notícia e nada o assinalava. Fora do Actions (testes, uso local) não se aplica."""
+    env = os.environ if env is None else env
+    if env.get("GITHUB_ACTIONS") == "true" and not cfg.editorial.get("excluded_keywords"):
+        raise SystemExit("Falta o segredo EXCLUDED_KEYWORDS (docs/MANUAL.md, 1.3): nada foi recolhido nem redigido.")
+
+
 def load_config(root: Path | str) -> Config:
     root = Path(root)
     cfg_dir = root / "config"
@@ -47,5 +70,5 @@ def load_config(root: Path | str) -> Config:
         raise ValueError(f"ids de fonte repetidos: {sorted(dupes)}")
     return Config(root=root,
                   site=_read_yaml(cfg_dir / "site.yaml"),
-                  editorial=_read_yaml(cfg_dir / "editorial.yaml"),
+                  editorial=_add_private(_read_yaml(cfg_dir / "editorial.yaml"), os.environ),
                   sources=sources)

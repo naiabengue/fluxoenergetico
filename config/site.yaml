@@ -26,7 +26,7 @@ publisher:
 # Nota de independência mostrada no rodapé e na página «Sobre».
 disclaimer: "Publicação independente. As opiniões e análises não representam a entidade empregadora de quem nela colabora nem qualquer outra instituição."
 # Contacto apresentado ao público. Separado de `owner` (identificação): o canal mostrado ao leitor é
-# institucional, não pessoal. A cópia interna dos emails de revisão (policy.review_email_cc) não é pública
+# institucional, não pessoal. A cópia interna dos emails de revisão (segredo REVIEW_EMAIL_CC) não é pública
 # e não se mexe aqui.
 contact:
   email: "naiabengue@gmail.com"

@@ -11,7 +11,7 @@ from pathlib import Path
 
 import requests
 
-from .config import load_config
+from .config import load_config, require_exclusions
 
 
 def _now() -> datetime:
@@ -47,6 +47,7 @@ def cmd_daily(args) -> int:
     from .pipeline import run_daily
 
     cfg = load_config(args.root)
+    require_exclusions(cfg)
     pieces = args.data.split(",") if args.data else "auto"
     if args.catch_up:
         pieces = []          # tentativa extra: só notícias; as peças de dados já correram de manhã
@@ -531,6 +532,7 @@ def cmd_notify_suggestions(args) -> int:
     from .store import Store
 
     cfg = load_config(args.root)
+    require_exclusions(cfg)
     ed, policy = cfg.editorial, cfg.editorial["policy"]
     now = _now()
     today = lisbon_date(now)
@@ -599,6 +601,7 @@ def cmd_choose(args) -> int:
     from .store import Store
 
     cfg = load_config(args.root)
+    require_exclusions(cfg)
     now = _now()
     today = lisbon_date(now)
     day = args.day or today.isoformat()
@@ -708,6 +711,8 @@ def cmd_send_email(args) -> int:
     if missing := [k for k in need if not os.environ.get(k)]:
         print("Sem configuração de email (" + ", ".join(missing) + "): nada a enviar.")
         return 0
+    if not cfg.editorial["policy"].get("review_email_cc"):
+        print("::warning::Sem REVIEW_EMAIL_CC: o email segue só para o destino principal.")
     mail = json.loads(Path(args.file).read_text(encoding="utf-8"))
     to = notify.recipients(os.environ["REVIEW_EMAIL_TO"], cfg.editorial["policy"].get("review_email_cc"))
     notify.send_email(mail["subject"], mail["text"], os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"], to,

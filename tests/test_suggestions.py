@@ -80,15 +80,15 @@ def test_classify_slots_pt_eu_only(project):
     assert th["https://eia.gov/h"] is None                                # EUA: nunca é manchete
 
 
-def test_classify_excludes_general_off_topic_ense_and_dataset_notices(project):
+def test_classify_excludes_general_off_topic_excluded_and_dataset_notices(project):
     cfg = load_config(project)
     ed = cfg.editorial
     a = _item("ine-destaques", "A taxa de desemprego situou-se em 5,7%", "https://ine.pt/x")
     assert classify(a, cfg.source("ine-destaques"), ed) == Theme("economia", "pt", "A")
     waste = _item("eurostat-news", "2.3 million tonnes of textile waste generated in 2024", "https://ec.europa.eu/w")
     assert classify(waste, cfg.source("eurostat-news"), ed) is None
-    ense = _item("adene", "ENSE publica relatório sobre combustíveis em Portugal", "https://adene.pt/e")
-    assert classify(ense, cfg.source("adene"), ed) is None
+    excluido = _item("adene", "ENTEX publica relatório sobre combustíveis em Portugal", "https://adene.pt/e")
+    assert classify(excluido, cfg.source("adene"), ed) is None
     notice = _item("eurostat-data-updates", 'NRG_STK_OAM - "Dataset: updated data"', "https://ec.europa.eu/n",
                    "Oil stocks in the EU")
     assert classify(notice, cfg.source("eurostat-data-updates"), ed) is None

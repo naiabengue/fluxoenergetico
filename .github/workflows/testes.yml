@@ -16,4 +16,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      # Com o segredo, confirma-se que os termos excluídos não aparecem no site gerado.
       - run: python -m pytest -q
+        env:
+          EXCLUDED_KEYWORDS: ${{ secrets.EXCLUDED_KEYWORDS }}

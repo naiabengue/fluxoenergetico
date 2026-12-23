@@ -31,7 +31,7 @@ def _hits(text: str, keywords: list[str]) -> int:
 
 
 def excluded(text: str, keywords: list[str]) -> bool:
-    """Palavra ou expressão inteira (sem acentos, minúsculas): «ENSE» não apanha «licensed»."""
+    """Palavra ou expressão inteira (sem acentos, minúsculas): «REN» não apanha «different»."""
     norm = strip_accents(text.lower())
     return any(re.search(rf"\b{re.escape(strip_accents(k.lower()))}\b", norm) for k in keywords)
 

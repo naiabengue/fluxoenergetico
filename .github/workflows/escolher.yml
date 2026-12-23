@@ -57,6 +57,7 @@ jobs:
         name: Redigir (só texto)
         env:
           CHOICE_TOKEN: ${{ inputs.token }}
+          EXCLUDED_KEYWORDS: ${{ secrets.EXCLUDED_KEYWORDS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
@@ -103,6 +104,7 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           REVIEW_EMAIL_TO: ${{ secrets.REVIEW_EMAIL_TO }}
+          REVIEW_EMAIL_CC: ${{ secrets.REVIEW_EMAIL_CC }}
         run: python -m fluxo send-email --file out/email.json
       # A página «Escolher» mostra o resultado desta execução: falhar aqui diz-lhe que não foi possível redigir.
       - name: Resultado
