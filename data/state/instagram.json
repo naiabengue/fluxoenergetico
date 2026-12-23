@@ -109,6 +109,15 @@
   "published": "2026-11-27T09:36:31.600113+00:00",
   "slides": 6
  },
+ "concentracao-no-mercado-eletrico-europeu-e-evolucao-da-capacidade-instalada-em-2": {
+  "ai_cover": true,
+  "ai_images": 5,
+  "folder": "instagram/2026-12-23/concentracao-no-mercado-eletrico-europeu-e-evolucao-da-capacidade-instalada-em-2",
+  "image_model": "flux-1-schnell",
+  "media_id": null,
+  "prepared": "2026-12-23T10:06:03.644812+00:00",
+  "slides": 7
+ },
  "consumo-de-energia-no-transporte-rodoviario-e-aereo-na-uniao-europeia": {
   "ai_cover": true,
   "ai_images": 5,

@@ -48,7 +48,7 @@ ai:
   review: pr
 score: 95
 chart: media/concentracao-no-mercado-eletrico-europeu-e-evolucao-da-capacidade-instalada-em-2-visual.png
-image: null
+image: media/20261223-concentracao-no-mercado-eletrico-europeu-e-evolucao-da-capac.jpg
 ---
 
 ## O que aconteceu
