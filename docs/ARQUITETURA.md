@@ -14,7 +14,7 @@ Um só fornecedor (GitHub), um só idioma (Python), dados em ficheiros de texto 
 | Redação | Peças de dados: `fluxo/write/data_pieces.py` (regras). Notícias: `fluxo/write/news.py` + `fluxo/llm.py` (Gemini → compatível OpenAI → nenhum) | — |
 | Validação | `fluxo/validate.py`; numa manchete escolhida, recusa corrigível → a IA reescreve só isso até 2 vezes (`fluxo/choose.py`, `news.revise_news`, `validation.max_revisions`) | rejeições em `data/rejected/AAAA-MM.jsonl` |
 | Publicação | `fluxo/publish.py` | `content/articles/AAAA/MM/<slug>.md`, gráficos em `content/media/` |
-| Revisão humana | um pull request por manchete escolhida, `revisao/escolha-AAAA-MM-DD-K` (até 31/01/2027) | ramo do pull request |
+| Revisão humana | um pull request por manchete escolhida, `revisao/escolha-AAAA-MM-DD-K` (até 01/03/2027) | ramo do pull request |
 | Site | `fluxo/site/build.py` + Jinja2 → GitHub Pages (`publicar.yml`) | `_site/` (gerado, não versionado) |
 | Instagram | `fluxo/instagram` (legenda, imagens IA por tema em `images.py`, carrossel JPEG, API); `instagram --slug` para a notícia aprovada, `select.recovery_picks` às 9h40, `instagram-skip` para nunca publicar | `content/instagram/`, `data/state/instagram.json` |
 | Imagem de topo das notícias | `python -m fluxo article-image --slug …` (`fluxo/cli.py`) com `fluxo/instagram/images.py`, só depois de aprovar | `content/media/AAAAMMDD-<slug>.jpg`, campo `image` do artigo |
@@ -26,9 +26,9 @@ Um só fornecedor (GitHub), um só idioma (Python), dados em ficheiros de texto 
 06:15 diário ─ recolha + peças de dados (publicam-se) ──────────────────────────────┐
 08:30 email ─ notify-suggestions → data/sugestoes/AAAA-MM-DD.json → email           │
         └─ «Escolher» → /escolher/ → Apps Script → escolher.yml (redige só o texto) │
-             ├─ até 31/01: PR revisao/escolha-… + email de validação                │
+             ├─ até 01/03: PR revisao/escolha-… + email de validação                │
              │     └─ «Aprovar» → /aprovar/ → Apps Script → aprovar.yml (merge) ─┐  │
-             └─ depois de 31/01: publica se validar ─────────────────────────────┤  │
+             └─ depois de 01/03: publica se validar ─────────────────────────────┤  │
                                                                                    ▼  ▼
                          instagram.yml (slugs): article-image → site → carrossel → Instagram
 09:40 instagram.yml sem slugs: recuperação (artigos já no site sem carrossel)
@@ -43,7 +43,7 @@ Código: `fluxo/themes.py` (lugares PT/UE), `fluxo/suggest.py` (seleção, tradu
 
 1. Uma fonte em baixo nunca para a recolha das outras; a falha fica registada.
 2. `robots.txt` é respeitado em todas as páginas; as APIs oficiais de dados são usadas com chave própria.
-3. Nenhum artigo sai sem: fonte com ligação, texto da fonte recuperado (≥ 200 caracteres), todos os números presentes na fonte, nenhuma sequência de 12 palavras copiada, factos com evidência literal, título e corpo dentro dos limites, e sem repetir um artigo dos últimos 30 dias.
+3. Nenhum artigo sai sem: fonte com ligação, texto da fonte recuperado (≥ 200 caracteres), todos os números presentes na fonte, nenhuma sequência de 12 palavras copiada, factos com evidência literal, título e corpo dentro dos limites (corpo: 600 caracteres no mínimo; abaixo de 900, só com uma secção «Contexto» de pelo menos 150 — decisão de 23/12/2026), e sem repetir um artigo dos últimos 30 dias.
 4. Sem chave de IA, o sistema continua: publica peças de dados e não publica notícias.
 5. Avisos de IA no mínimo legal (AI Act, art. 50.º, n.º 4; decisão de 03/12/2026; `fluxo/labels.py`): texto revisto
    pelo Pedro (pull request aprovado) não leva aviso; texto publicado sem revisão leva uma linha curta (na linha da data
@@ -63,10 +63,11 @@ A auditoria externa «Roteiro de reposicionamento» (v1.0) foi acatada como dese
 execução e inventário técnico ficam nos documentos do Projeto (`fluxo-energetico-plano-reposicionamento-2026-12-21`
 e `fluxo-energetico-inventario-tecnico-2026-12-21`). Decisões do proprietário no mesmo dia:
 
-1. **Validação por email prorrogada até 31/01/2027** (`policy.review_email_until`). A §9.5 do roteiro exige
+1. **Validação por email prorrogada até 31/01/2027 e, a 23/12/2026, até 01/03/2027** (`policy.review_email_until`; prazo
+   provisório). A §9.5 do roteiro exige
    revisão humana para temas regulatórios, decisões públicas, incidentes de segurança e números de forte impacto
-   público. A prorrogação dá prazo para construir o campo `article_type` de que essa regra depende; a data cai
-   quando o campo existir.
+   público. Essa regra por classe (`policy.always_review_types`) está em vigor desde 22/12 e mantém-se
+   depois do prazo; até lá, todas as notícias vão a validação.
 2. **Aviso visível de IA nas imagens: recusado.** A regra 5 acima mantém-se sem alteração. A identificação passa
    a existir **só** nos metadados IPTC, pelo que as variantes responsivas AVIF/WebP previstas na §7.1 do roteiro
    **têm de preservar esses campos** — a maioria das bibliotecas de imagem, Pillow incluída, remove-os por

@@ -125,10 +125,9 @@ policy:
   always_review_patterns: ['ataque inform', 'ciberataque', 'cibersegurança', 'ciberseguranca',
                            'incidente de seguran', 'indisponibilidade', 'violação de dados', 'violacao de dados',
                            'fuga de dados']
-  review_email_until: "2027-01-31"   # email diário às 8h30 com as notícias por rever
-                                     # prorrogado a 21/12/2026 porque faltava o campo article_type de que a regra
-                                     # por classe depende. O campo existe desde 22/12: retirar a data passou a ser
-                                     # uma decisão do proprietário, não uma dependência técnica.
+  review_email_until: "2027-03-01"   # email diário às 8h30 com as notícias por rever
+                                     # prorrogado a 23/12/2026 (antes 31/01/2027), por decisão do proprietário e a
+                                     # título provisório. Depois desta data fica só a revisão por classe, acima.
   # Cópia do email de revisão (além do segredo REVIEW_EMAIL_TO): o email do trabalho filtrava os avisos sem devolver erro.
   review_email_cc: ["pedrocamiloramos@gmail.com"]
   # Aprovar pelo email (docs/MANUAL.md, 1.5.3). approve_url: página do site para onde aponta o botão do email
@@ -160,7 +159,11 @@ llm:
 
 validation:
   news:
-    min_body_chars: 900
+    # 23/12/2026: o mínimo baixou de 900 para 600, porque uma fonte curta ou tabular não dá mais sem afirmar o que
+    # ela não diz. Em troca, abaixo de context_below_chars a peça só passa com uma secção «Contexto» com texto a sério.
+    min_body_chars: 600
+    context_below_chars: 900
+    min_context_chars: 150
     max_body_chars: 6000
   data:
     min_body_chars: 350

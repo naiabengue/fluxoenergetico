@@ -1,6 +1,6 @@
 """Redigir a manchete escolhida no email (ou a da reserva do meio-dia) e registar a escolha.
 
-Até policy.review_email_until (31/01/2027) a notícia vai para validação (pedido de revisão); depois, o Pedro deixa
+Até policy.review_email_until (01/03/2027) a notícia vai para validação (pedido de revisão); depois, o Pedro deixa
 de aprovar (decisão de 03/12/2026) e a escolha basta: publica-se se passar a validação automática.
 Nunca gera imagens: a imagem do tema e o carrossel só se fazem depois de aprovada/publicada (instagram.yml).
 """

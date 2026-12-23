@@ -44,7 +44,7 @@ TEXTO DA FONTE:
 Produz um JSON com estas chaves:
 - "title": título informativo em português, 40 a 100 caracteres;
 - "lead": uma frase de 20 a 45 palavras com o essencial;
-- "body_markdown": 180 a 450 palavras em Markdown. Esta peça é do tipo «{article_type}» e as suas secções
+- "body_markdown": até 450 palavras em Markdown. {body_rules} Esta peça é do tipo «{article_type}» e as suas secções
   obrigatórias são: {structure}
   Acrescenta "## Porque importa para Portugal e a UE" APENAS se a fonte sustentar essa relevância e se a atribuíres
   expressamente a quem a afirma; na dúvida, não escrevas essa secção;
@@ -80,6 +80,16 @@ Produz um JSON com estas chaves:
   chegarem, devolve null. Uma decisão sem série estatística pede "antes_depois" ou "cronologia", nunca um gráfico;
 - "suitable": false se a fonte não tiver informação suficiente para um artigo rigoroso, senão true;
 - "reason": se "suitable" for false, uma frase curta a explicar porquê; senão null."""
+
+
+def body_rules(editorial: dict[str, Any]) -> str:
+    """Limites do corpo ditos à IA antes de escrever, lidos da mesma configuração que a validação usa."""
+    n = editorial["validation"]["news"]
+    return (f"O normal são 180 palavras ou mais ({n['context_below_chars']} caracteres no mínimo). Se a fonte for curta "
+            f"ou tabular, podes ficar entre {n['min_body_chars']} e {n['context_below_chars']} caracteres, mas então a "
+            f"peça tem de incluir \"## Contexto\" com pelo menos {n['min_context_chars']} caracteres: comparação, "
+            "período, universo ou enquadramento que estejam na fonte. Nunca acrescentes o que a fonte não diz para "
+            "chegar a um tamanho.")
 
 
 def _opt(value: Any) -> str | None:
@@ -125,7 +135,8 @@ def draft_news(item: dict[str, Any], source: Source, source_text: str, editorial
     prompt = PROMPT.format(institution=source.institution, source_name=source.name, url=item["url"],
                            published=item.get("published") or "não indicada", title=item["title"],
                            text=source_text[:12000], categories=", ".join(editorial["categories"]),
-                           article_type=previsto, structure=structure(previsto, editorial))
+                           article_type=previsto, structure=structure(previsto, editorial),
+                           body_rules=body_rules(editorial))
     data = generate_json(SYSTEM, prompt, editorial["llm"], env=env, post=post)
     if not data:
         return None
@@ -178,7 +189,7 @@ Responde com o mesmo JSON corrigido: "title", "lead", "body_markdown", "key_poin
 "claim" e "evidence"; "evidence" tem de ser um excerto LITERAL da fonte, com 6 a 30 palavras). Se um dos problemas
 for de significado, corrige também o campo respetivo e devolve-o: "period" (o período a que os dados SE REFEREM,
 como a fonte o escreve), "data_status", "event_date" (a data do ato ou da divulgação, nunca o período medido) e
-"change". O corpo tem de ter entre {min_body} e {max_body} caracteres. Regras: nenhuma sequência de 9 ou mais
+"change". O corpo tem de ter entre {min_body} e {max_body} caracteres. {body_rules} Regras: nenhuma sequência de 9 ou mais
 palavras igual à fonte (nomes longos de instituições contam: abrevia ou reformula, por exemplo «o centro de
 formação» em vez do nome completo, ou usa a sigla); cada número tem de existir na fonte com o mesmo valor."""
 
@@ -199,7 +210,7 @@ def revise_news(draft: Draft, source_text: str, problems: list[str], copied: lis
     limites = editorial["validation"]["data" if draft.kind == "dados" else "news"]
     prompt = REVISE_PROMPT.format(problems=lines, copied=cp, draft=_json.dumps(current, ensure_ascii=False),
                                   text=source_text[:12000], min_body=limites["min_body_chars"],
-                                  max_body=limites["max_body_chars"])
+                                  max_body=limites["max_body_chars"], body_rules=body_rules(editorial))
     data = generate_json(SYSTEM, prompt, editorial["llm"], env=env, post=post)
     if not data or not all(k in data for k in ("title", "lead", "body_markdown", "key_points")):
         return None
