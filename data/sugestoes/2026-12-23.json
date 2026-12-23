@@ -145,20 +145,33 @@
  ],
  "hashes": {
   "2": [
-   "bff99506fc8866f0a97363f7fd271d7b589392b8d4a209715532ccd2d71da47c"
+   "bff99506fc8866f0a97363f7fd271d7b589392b8d4a209715532ccd2d71da47c",
+   "8db1af36d7da8e1638fa1c8155a7f54a306db5608e1e143012e50f88244b876e"
   ],
   "3": [
    "fc8808467e1c58915af972abda134e10274080a16d99b58ee293f856cfddb467"
   ],
   "4": [
-   "c605924788b53c85b36e2471730b4189018a1469bccaf576521deb5ff9922a3e"
+   "c605924788b53c85b36e2471730b4189018a1469bccaf576521deb5ff9922a3e",
+   "46a0ebbb774efdc49df5dfcfa4f062d704cb1836b0283ef391ceede8fd57d0fb"
   ],
   "5": [
-   "650d2fe79072464ed711497b8ef9391e0bd3acbd2706f18cd2122b69ddcb6e17"
+   "650d2fe79072464ed711497b8ef9391e0bd3acbd2706f18cd2122b69ddcb6e17",
+   "be222e117a1f500ac7b15a2382f9ccb5b503ab1f8efc4bafc8e4dda65623a106"
   ],
   "6": [
-   "89fb4ecd3a474342fb28beaeddb8f8cb0f37c9bce835df1859e291eb15e139e0"
+   "89fb4ecd3a474342fb28beaeddb8f8cb0f37c9bce835df1859e291eb15e139e0",
+   "c108bac32f9a00c7bd38c4d59b00b8764de8ddd8776e675feeee96edcdd37adf"
   ]
  },
- "chosen": {}
+ "chosen": {
+  "3": {
+   "at": "2026-12-23T10:03:44.173577+00:00",
+   "status": "rever",
+   "pr": 57,
+   "title": "Concentração no mercado elétrico europeu e evolução da capacidade instalada em 2024",
+   "item_id": "44c77c1ec326e4c6",
+   "slug": "concentracao-no-mercado-eletrico-europeu-e-evolucao-da-capacidade-instalada-em-2"
+  }
+ }
 }

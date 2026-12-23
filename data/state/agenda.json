@@ -20,6 +20,18 @@
    "ultima_peca": "brent-a-83-33-dolares-e-euro-a-1-0704-dolares",
    "ultimo_periodo": null
   },
+  "dados-indicadores/eurostat-statistics-explained-novos-e-atualizados": {
+   "comparacao": "A concentração do mercado varia significativamente entre Estados-Membros, com o maior produtor a deter 85% no Chipre e apenas 7% na Lituânia.",
+   "data": "2026-12-23",
+   "estatuto": "observado",
+   "indicador": "Concentração no mercado elétrico europeu e evolução da capacidade instalada em 2024",
+   "periodos": [
+    "2024"
+   ],
+   "questao_aberta": "Que fatores específicos, além da metodologia, explicam a variação no número de retalhistas em países como a Chéquia?",
+   "ultima_peca": "concentracao-no-mercado-eletrico-europeu-e-evolucao-da-capacidade-instalada-em-2",
+   "ultimo_periodo": "2024"
+  },
   "dados-indicadores/instituto-nacional-de-estatistica-ine-destaques": {
    "comparacao": "O crescimento do PIB em volume abrangeu todas as nove regiões NUTS II em 2025, embora com intensidades diferentes que variam entre 2,2% nos Açores e 1,0% no Alentejo.",
    "data": "2026-12-18",
