@@ -230,6 +230,22 @@ article_types:
             '\bfotovoltaic', '\barmazenamento de g[áa]s\b', '\bcapacidade instalada\b']
   mercado: ['\bbrent\b', '\bwti\b', '\bc[âa]mbio\b', '\beur/usd\b', '\bbarril\b', '\bcotaç',
             '\bcotac', '\bpreço spot', '\bpreco spot\b']
+  # Termos em inglês, só para o título: as fontes europeias chegam em inglês e, sem isto, o tipo previsto dava
+  # «factual». Não se aplicam ao texto, onde palavras como «regulation» aparecem em quase todas as páginas do
+  # Eurostat. A peça escrita tem título em português, por isso o tipo final e a revisão obrigatória não mudam.
+  title_en:
+    evento: ['^\s*mark your calendars\b', '^\s*save the date\b']
+    explicador: ['^\s*how\s', '^\s*what (is|are)\b', '^\s*why\b', '^\s*in focus\b', '^\s*questions and answers\b']
+    servico: ['\b(retail|regulated|social|end-user) (tariff|price)', '\bsave (energy|money|you money)\b']
+    regulacao: ['\bregulations?\b', '\bdirectives?\b', '\binfringements?\b', '\bstate aid\b', '\bconsultation on\b',
+                '\bto consult on\b', '\bcall for feedback\b', '\bopinions? on\b', '\bpolitical agreement\b',
+                '\bproposes (a )?revision\b', '\bamends\b', '\bamendments?\b', '\btariff (proposal|methodology)\b',
+                '\bupdates [a-z ]*rules\b', '\bfines\b', '\bbreach\b']
+    energia: ['\brenewable energy statistics\b', '\bshare of renewable', '\bfrom renewables\b',
+              '\benergy consumption\b', '\b(electricity|gas|energy) prices?\b', '\b(electricity|gas) market indicators\b',
+              '\belectricity (production|generation)\b', '\benergy efficiency statistics\b', '\boil stocks\b',
+              '\bgas storage (levels?|statistics)\b', '\bimports of energy\b', '\binstalled capacity\b']
+    mercado: ['\b(oil|crude|spot) prices?\b', '\bexchange rates?\b']
   # §9.3: a estrutura do corpo muda com o tipo da peça. A IA recebe só a do tipo previsto, em vez da mesma
   # estrutura para tudo — era essa repetição que a auditoria apontava: «o texto pode parecer produzido por um
   # único molde, mesmo quando os temas exigem tratamento distinto». Sem entrada para um tipo, usa-se a de

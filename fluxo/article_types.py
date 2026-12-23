@@ -29,12 +29,18 @@ def classify_text(title: str, text: str, editorial: dict[str, Any]) -> str:
     A ordem vem de `article_types.order` e é intencional: a atualização de tarifas da ERSE é ao mesmo
     tempo regulatória e de serviço ao consumidor, e o roteiro trata-a como serviço (§9.3 F), por isso
     `servico` é avaliado antes de `regulacao`.
+
+    Os termos em inglês (`title_en`) contam só no título, que é o que as fontes europeias trazem.
     """
     pats = _patterns(editorial)
-    for haystack in (title, "\n".join([title, text])):
-        for name, regexes in pats:
-            if any(r.search(haystack) for r in regexes):
-                return name
+    title_en = editorial.get("article_types", {}).get("title_en", {})
+    for name, regexes in pats:
+        if any(r.search(title) for r in regexes) or any(re.search(p, title, re.I) for p in title_en.get(name, [])):
+            return name
+    haystack = "\n".join([title, text])
+    for name, regexes in pats:
+        if any(r.search(haystack) for r in regexes):
+            return name
     return FACTUAL
 
 
