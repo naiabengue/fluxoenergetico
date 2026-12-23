@@ -16,7 +16,9 @@ from fluxo.write.data_pieces import (SemComparacao, _periodo, _week_before, bren
 from fluxo.write.news import draft_news
 
 BODY = (
-    "## O que aconteceu\n\nA ERSE aprovou novas tarifas de gás natural para o mercado regulado, em vigor desde "
+    # A ligação à fonte primária vive no parágrafo onde o dado aparece pela primeira vez (§9.2, desde 23/12/2026).
+    "## O que aconteceu\n\nA [ERSE](https://www.erse.pt/x) aprovou novas tarifas de gás natural para o mercado "
+    "regulado, em vigor desde "
     "1 de outubro de 2026. A variação média para os clientes finais é de 6,4% face ao ano gás anterior.\n\n"
     "## Contexto\n\nPara um consumidor doméstico típico, com consumo anual de 1 600 kWh, a fatura sobe cerca de "
     "1,30 euros por mês. O regulador atribui a subida ao custo de compra de gás nos mercados grossistas.\n\n"

@@ -183,6 +183,9 @@ validation:
   # «Porque importa» é opcional. Se existir, tem de atribuir a relevância a quem a sustenta — um cabeçalho
   # obrigatório obrigava a produzir relevância houvesse ou não evidência (linha editorial, secção 8.3).
   relevance_heading: "Porque importa"
+  # §9.2 do roteiro: a ligação à fonte primária tem de estar no parágrafo onde o dado aparece pela primeira vez,
+  # e não apenas na lista do fim. A recusa é corrigível: a reescrita recebe o endereço e o pedido explícito.
+  require_source_link_in_body: true
   # Verificações de significado (linha editorial, secção 8.4). O número estar na fonte não torna a frase correta:
   # tem de pertencer ao mesmo indicador, período, unidade e universo.
   geo_required: true
@@ -233,10 +236,37 @@ article_types:
             '\bfotovoltaic', '\barmazenamento de g[áa]s\b', '\bcapacidade instalada\b']
   mercado: ['\bbrent\b', '\bwti\b', '\bc[âa]mbio\b', '\beur/usd\b', '\bbarril\b', '\bcotaç',
             '\bcotac', '\bpreço spot', '\bpreco spot\b']
+  # Termos em inglês, só para o título: as fontes europeias chegam em inglês e, sem isto, o tipo previsto dava
+  # «factual». Não se aplicam ao texto, onde palavras como «regulation» aparecem em quase todas as páginas do
+  # Eurostat. A peça escrita tem título em português, por isso o tipo final e a revisão obrigatória não mudam.
+  title_en:
+    evento: ['^\s*mark your calendars\b', '^\s*save the date\b']
+    explicador: ['^\s*how\s', '^\s*what (is|are)\b', '^\s*why\b', '^\s*in focus\b', '^\s*questions and answers\b']
+    servico: ['\b(retail|regulated|social|end-user) (tariff|price)', '\bsave (energy|money|you money)\b']
+    regulacao: ['\bregulations?\b', '\bdirectives?\b', '\binfringements?\b', '\bstate aid\b', '\bconsultation on\b',
+                '\bto consult on\b', '\bcall for feedback\b', '\bopinions? on\b', '\bpolitical agreement\b',
+                '\bproposes (a )?revision\b', '\bamends\b', '\bamendments?\b', '\btariff (proposal|methodology)\b',
+                '\bupdates [a-z ]*rules\b', '\bfines\b', '\bbreach\b']
+    energia: ['\brenewable energy statistics\b', '\bshare of renewable', '\bfrom renewables\b',
+              '\benergy consumption\b', '\b(electricity|gas|energy) prices?\b', '\b(electricity|gas) market indicators\b',
+              '\belectricity (production|generation)\b', '\benergy efficiency statistics\b', '\boil stocks\b',
+              '\bgas storage (levels?|statistics)\b', '\bimports of energy\b', '\binstalled capacity\b']
+    mercado: ['\b(oil|crude|spot) prices?\b', '\bexchange rates?\b']
   # §9.3: a estrutura do corpo muda com o tipo da peça. A IA recebe só a do tipo previsto, em vez da mesma
   # estrutura para tudo — era essa repetição que a auditoria apontava: «o texto pode parecer produzido por um
   # único molde, mesmo quando os temas exigem tratamento distinto». Sem entrada para um tipo, usa-se a de
   # `factual`, que é o comportamento anterior.
+  # Secções que a validação exige, por tipo. TEM DE acompanhar `structures` abaixo: o prompt pedir umas
+  # secções e a validação exigir outras dá uma peça recusada por seguir as instruções que recebeu. Usa-se o
+  # começo do cabeçalho, por isso «Quem é abrangido» casa com «Quem é abrangido e desde quando».
+  required_sections:
+    factual: ["O que aconteceu", "O que muda agora"]
+    regulacao: ["O que foi decidido", "Quem é abrangido", "Próximos passos"]
+    servico: ["Quem é afetado", "O que muda e quando", "O que o consumidor pode fazer"]
+    energia: ["Os números", "Contexto"]
+    mercado: ["O que mostram os dados", "Contexto"]
+    explicador: ["A pergunta", "Como funciona", "Limites e pressupostos"]
+    evento: ["O que é, quando e quem organiza"]
   structures:
     factual: >-
       "## O que aconteceu" e "## O que muda agora". Em "O que aconteceu" diz quem decidiu ou foi afetado e

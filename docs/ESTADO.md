@@ -2,6 +2,8 @@
 
 | Início (UTC) | Novos | Fontes com erro | Publicados | Revisão | Rejeitados | Pedidos IA |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-23T14:02 | 4 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
+| 2026-12-23T11:20 | 1 | ine-destaques, oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
 | 2026-12-23T07:55 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, apren, ren21 | 0 | 0 | 0 | 0 |
 | 2026-12-23T07:18 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
 | 2026-12-23T06:21 | 4 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
@@ -14,5 +16,3 @@
 | 2026-12-21T11:20 | 11 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
 | 2026-12-21T07:55 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, erse-comunicados, ren21 | 0 | 0 | 0 | 0 |
 | 2026-12-21T07:18 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, erse-comunicados, ren21 | 0 | 0 | 0 | 0 |
-| 2026-12-21T06:21 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, erse-comunicados, ren21 | 1 | 0 | 0 | 0 |
-| 2026-12-20T12:37 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
