@@ -46,7 +46,7 @@ ai:
   review: pr
 score: 78
 chart: null
-image: null
+image: media/20261223-precos-na-producao-industrial-em-portugal-sobem-10-0-em-nove.jpg
 ---
 
 ## O que aconteceu
