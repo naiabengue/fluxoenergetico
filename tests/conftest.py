@@ -1,3 +1,4 @@
+import os
 import shutil
 from pathlib import Path
 
@@ -5,6 +6,15 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = Path(__file__).parent / "fixtures"
+# Termos reais, só quando o segredo chega aos testes; os testes usam sempre valores inventados.
+TERMOS_REAIS = os.environ.get("EXCLUDED_KEYWORDS", "")
+
+
+@pytest.fixture(autouse=True)
+def private_values(monkeypatch):
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    monkeypatch.setenv("EXCLUDED_KEYWORDS", "ENTEX;Entidade de Exemplo")
+    monkeypatch.setenv("REVIEW_EMAIL_CC", "copia@exemplo.pt")
 
 
 @pytest.fixture

@@ -1,9 +1,12 @@
+import re
 import json
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 import yaml
 
+from conftest import TERMOS_REAIS
+from fluxo.scoring import excluded
 from fluxo.config import load_config
 from fluxo.models import Draft
 from fluxo.publish import decide, slugify, write_article
@@ -174,11 +177,14 @@ def test_publisher_identification_and_independence(project):
     publisher = load_config(project).site["publisher"]["name"]
     assert publisher in about and 'id="identificacao"' in about
     assert publisher in index and "/sobre/#identificacao" in index
+    termos = [t.strip() for t in TERMOS_REAIS.split(";") if t.strip()]
     for page in (about, index):
         assert "não representam a entidade empregadora" in page
     for page in out.rglob("*.html"):
         text = page.read_text()
-        assert "ENSE" not in text and "Entidade Nacional para o Setor" not in text
+        # Só um booleano chega ao assert: os registos do repositório são públicos e não podem mostrar os termos.
+        aparece = excluded(text, termos)
+        assert not aparece, "um termo excluído aparece no site gerado"
         assert "Pedro Camilo Ramos" not in text and "Camilo Ramos" not in text
 
 
@@ -247,11 +253,12 @@ def test_public_contact_is_institutional_everywhere(project):
     """O contacto mostrado ao leitor é o institucional; o email pessoal não sai em nenhuma página."""
     _, out = _build(project)
     contact = load_config(project).site["contact"]["email"]
-    assert "@" in contact and contact != "pedrocamiloramos@gmail.com"
+    assert "@" in contact
     pages = list(out.rglob("*.html"))
     assert pages
     for page in pages:
-        assert "pedrocamiloramos@gmail.com" not in page.read_text()
+        outros = set(re.findall(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", page.read_text())) - {contact}
+        assert not outros, f"{len(outros)} endereço(s) além do contacto institucional"
     footer = (out / "index.html").read_text()
     privacy = (out / "privacidade" / "index.html").read_text()
     article = next(out.glob("artigos/2026/11/tarifas-*/index.html")).read_text()

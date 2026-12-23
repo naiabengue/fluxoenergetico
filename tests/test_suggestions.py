@@ -80,15 +80,15 @@ def test_classify_slots_pt_eu_only(project):
     assert th["https://eia.gov/h"] is None                                # EUA: nunca é manchete
 
 
-def test_classify_excludes_general_off_topic_ense_and_dataset_notices(project):
+def test_classify_excludes_general_off_topic_excluded_and_dataset_notices(project):
     cfg = load_config(project)
     ed = cfg.editorial
     a = _item("ine-destaques", "A taxa de desemprego situou-se em 5,7%", "https://ine.pt/x")
     assert classify(a, cfg.source("ine-destaques"), ed) == Theme("economia", "pt", "A")
     waste = _item("eurostat-news", "2.3 million tonnes of textile waste generated in 2024", "https://ec.europa.eu/w")
     assert classify(waste, cfg.source("eurostat-news"), ed) is None
-    ense = _item("adene", "ENSE publica relatório sobre combustíveis em Portugal", "https://adene.pt/e")
-    assert classify(ense, cfg.source("adene"), ed) is None
+    excluido = _item("adene", "ENTEX publica relatório sobre combustíveis em Portugal", "https://adene.pt/e")
+    assert classify(excluido, cfg.source("adene"), ed) is None
     notice = _item("eurostat-data-updates", 'NRG_STK_OAM - "Dataset: updated data"', "https://ec.europa.eu/n",
                    "Oil stocks in the EU")
     assert classify(notice, cfg.source("eurostat-data-updates"), ed) is None
@@ -398,8 +398,10 @@ def _llm_sequence(*bodies_with_copy):
         calls.append(json)
         data = _json.loads(good)
         if bodies_with_copy[i]:
-            data["body_markdown"] = data["body_markdown"].replace("A ERSE explica a subida com o custo de compra de "
-                                                                  "gás nos mercados grossistas.", COPIED)
+            # A frase substituída tem de existir no corpo da fixtura: mudou com a estrutura de «servico».
+            data["body_markdown"] = data["body_markdown"].replace(
+                "Segundo a ERSE, a subida das tarifas reflete o custo de compra de gás nos mercados grossistas.",
+                COPIED)
 
         class R:
             status_code = 200

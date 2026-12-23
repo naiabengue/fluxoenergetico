@@ -87,7 +87,7 @@ CHECK_SYSTEM = (
 BANNED = re.compile(r"\b(text|letters?|words?|numbers?|digits?|signs?|signage|logos?|brands?|flags?|maps?|charts?|"
                     r"graphs?|screens?|documents?|newspapers?|persons?|people|man|men|woman|women|faces?|hands?|"
                     r"workers?|crowds?|engineers?|technicians?|operators?|employees?|staff|humans?|figures?|silhouettes?|"
-                    r"child|children|boys?|girls?|portugal|portuguese|lisbon|porto|europe|european|ense|adene|police)\b")
+                    r"child|children|boys?|girls?|portugal|portuguese|lisbon|porto|europe|european|adene|police)\b")
 PT_WORDS = re.compile(r"\b(de|da|do|das|dos|em|com|uma|um|ao|aos|para|pelo|pela|nas|nos|junto|que|e)\b")
 
 
