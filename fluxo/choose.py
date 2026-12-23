@@ -19,7 +19,6 @@ from .calendar_pt import is_business_day, lisbon_date
 from .config import Config
 from . import agenda
 from .article_types import always_review
-from .article_types import classify as classify_article_type
 from .publish import slugify, write_article
 from .visuals import attach as attach_visual
 from .review import RE_TOKEN, token_hash
@@ -169,7 +168,7 @@ def draft_choice(cfg: Config, store, fetcher, now: datetime, env: Mapping[str, s
     if not v.ok:
         out.update(result="recusada", errors=list(v.errors))
         return out
-    draft.article_type = classify_article_type(draft, ed)
+    # O tipo já vem posto por draft_news, calculado da peça escrita.
     review = needs_review(ed, lisbon_date(now), draft)
     motivo = always_review(ed, draft)
     if motivo:

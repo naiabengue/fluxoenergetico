@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 
 import requests
 
+from ..article_types import classify, classify_text, structure
 from ..llm import generate_json
 from ..models import Draft, Source
 
@@ -43,10 +44,10 @@ TEXTO DA FONTE:
 Produz um JSON com estas chaves:
 - "title": título informativo em português, 40 a 100 caracteres;
 - "lead": uma frase de 20 a 45 palavras com o essencial;
-- "body_markdown": 180 a 450 palavras em Markdown. Secções obrigatórias: "## O que aconteceu" e "## Contexto".
+- "body_markdown": 180 a 450 palavras em Markdown. Esta peça é do tipo «{article_type}» e as suas secções
+  obrigatórias são: {structure}
   Acrescenta "## Porque importa para Portugal e a UE" APENAS se a fonte sustentar essa relevância e se a atribuíres
-  expressamente a quem a afirma; na dúvida, não escrevas essa secção. Para uma decisão regulatória, a secção
-  "## O que aconteceu" diz o que muda, face a quê, para quem e a partir de quando;
+  expressamente a quem a afirma; na dúvida, não escrevas essa secção;
 - "key_points": lista de 3 a 5 frases curtas;
 - "category": uma de {categories};
 - "tags": até 5 etiquetas em minúsculas;
@@ -118,9 +119,13 @@ class Refused(Exception):
 def draft_news(item: dict[str, Any], source: Source, source_text: str, editorial: dict[str, Any],
                env: Mapping[str, str] | None = None, post: Callable = requests.post) -> Draft | None:
     """Devolve o rascunho; None se nenhum fornecedor respondeu; levanta Refused se a resposta não serve."""
+    # O tipo tem de ser conhecido ANTES de escrever, para escolher a estrutura (§9.3). Aqui só há o item e o
+    # texto da fonte, por isso é uma previsão; o tipo que fica na peça é recalculado do que a IA escreveu.
+    previsto = classify_text(item["title"], source_text[:4000], editorial)
     prompt = PROMPT.format(institution=source.institution, source_name=source.name, url=item["url"],
                            published=item.get("published") or "não indicada", title=item["title"],
-                           text=source_text[:12000], categories=", ".join(editorial["categories"]))
+                           text=source_text[:12000], categories=", ".join(editorial["categories"]),
+                           article_type=previsto, structure=structure(previsto, editorial))
     data = generate_json(SYSTEM, prompt, editorial["llm"], env=env, post=post)
     if not data:
         return None
@@ -134,22 +139,25 @@ def draft_news(item: dict[str, Any], source: Source, source_text: str, editorial
     entry = {"name": label, "url": item["url"], "date": (item.get("published") or "")[:10]}
     if channel:
         entry["channel"] = channel
-    return Draft(kind="noticia", title=str(data["title"]).strip(), lead=str(data["lead"]).strip(),
-                 body=str(data["body_markdown"]).strip(), category=str(data["category"]).strip(),
-                 key_points=[str(k).strip() for k in data["key_points"]][:5],
-                 tags=[str(t).strip().lower() for t in data.get("tags", [])][:5],
-                 sources=[entry],
-                 facts=[{"claim": str(f.get("claim", "")), "evidence": str(f.get("evidence", ""))}
-                        for f in data["facts"] if isinstance(f, dict)],
-                 ai={"used": True, "provider": data["_provider"], "model": data["_model"], "reviewed": False},
-                 event_date=data.get("event_date") or None,
-                 visual=data.get("visual") if isinstance(data.get("visual"), dict) else None,
-                 change=_opt(data.get("change")), comparison=_opt(data.get("comparacao")),
-                 not_concluded=_opt(data.get("nao_se_pode_concluir")),
-                 difference=_opt(data.get("diferenca_face_ao_publicado")),
-                 open_question=_opt(data.get("questao_aberta")),
-                 period=(str(data.get("period")).strip() or None) if data.get("period") else None,
-                 data_status=(str(data.get("data_status")).strip() or None) if data.get("data_status") else None)
+    draft = Draft(kind="noticia", title=str(data["title"]).strip(), lead=str(data["lead"]).strip(),
+                  body=str(data["body_markdown"]).strip(), category=str(data["category"]).strip(),
+                  key_points=[str(k).strip() for k in data["key_points"]][:5],
+                  tags=[str(t).strip().lower() for t in data.get("tags", [])][:5],
+                  sources=[entry],
+                  facts=[{"claim": str(f.get("claim", "")), "evidence": str(f.get("evidence", ""))}
+                         for f in data["facts"] if isinstance(f, dict)],
+                  ai={"used": True, "provider": data["_provider"], "model": data["_model"], "reviewed": False,
+                      "article_type_previsto": previsto},
+                  event_date=data.get("event_date") or None,
+                  visual=data.get("visual") if isinstance(data.get("visual"), dict) else None,
+                  change=_opt(data.get("change")), comparison=_opt(data.get("comparacao")),
+                  not_concluded=_opt(data.get("nao_se_pode_concluir")),
+                  difference=_opt(data.get("diferenca_face_ao_publicado")),
+                  open_question=_opt(data.get("questao_aberta")),
+                  period=(str(data.get("period")).strip() or None) if data.get("period") else None,
+                  data_status=(str(data.get("data_status")).strip() or None) if data.get("data_status") else None)
+    draft.article_type = classify(draft, editorial)
+    return draft
 
 
 REVISE_PROMPT = """O teu rascunho para o Fluxo Energético foi recusado pela verificação automática. Corrige SÓ o que
