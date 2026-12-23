@@ -1,4 +1,6 @@
 """Tipo editorial: classificação e revisão obrigatória por classe (roteiro, §9.3 e §9.5)."""
+import pytest
+
 from fluxo.article_types import always_review, classify, structure
 from fluxo.config import load_config
 from fluxo.models import Draft
@@ -164,9 +166,44 @@ def test_required_sections_follow_the_type_that_shaped_the_prompt(project):
     from fluxo.validate import required_sections
 
     ed = load_config(project).editorial
-    previsto = classify_text("Renewable energy statistics", "", ed)
-    d = _draft("Energias renováveis atingiram 26,6% do consumo final bruto na União Europeia em 2025")
+    previsto = classify_text("RENEWFM: 8 solar projects selected for €38.2 million in Finland and Bulgaria", "", ed)
+    d = _draft("Mecanismo europeu financia oito projetos solares na Finlândia e Bulgária",
+               body="O mecanismo apoia a produção de energia renovável.")
     d.article_type = classify(d, ed)
     d.ai = {"used": True, "article_type_previsto": previsto}
     assert (previsto, d.article_type) == ("factual", "energia")
     assert required_sections(d, ed) == ed["article_types"]["required_sections"]["factual"]
+
+
+# Títulos reais recolhidos em dezembro de 2026.
+TITULOS_EN = [
+    ("Renewable energy statistics", "energia"),
+    ("Electricity market indicators", "energia"),
+    ("EU household gas prices decrease in first half of 2026", "energia"),
+    ("ACER to consult on amendments to the electricity day-ahead capacity calculation methodology for Central Europe",
+     "regulacao"),
+    ("December infringements package: key decisions on energy", "regulacao"),
+    ("Commission approves €2 billion Belgian State aid to support offshore wind energy", "regulacao"),
+    ("ACER updates electricity rules for intraday capacity calculation in the Core region", "regulacao"),
+    ("In focus: Industrial carbon management – how it works and why we need it", "explicador"),
+    ("Commission publishes new study on cybersecurity of the gas, oil and hydrogen sectors", "factual"),
+    ("IMF Executive Board Concludes 2026 Article IV Consultation with Cambodia", "factual"),
+    ("Launch of consultation on the list of candidate PCIs and PMIs", "regulacao"),
+    ("EIB backs subsidy-free Zeevonk Phase 1 offshore wind project in the Netherlands", "factual"),
+]
+
+
+@pytest.mark.parametrize("titulo,esperado", TITULOS_EN)
+def test_english_titles_get_their_type(project, titulo, esperado):
+    from fluxo.article_types import classify_text
+
+    assert classify_text(titulo, "", load_config(project).editorial) == esperado
+
+
+def test_english_terms_do_not_count_in_the_text(project):
+    """As páginas do Eurostat citam regulamentos no corpo: isso não faz delas peças regulatórias."""
+    from fluxo.article_types import classify_text
+
+    ed = load_config(project).editorial
+    texto = "Data are collected under Regulation (EC) No 1099/2008. How is consumption measured?"
+    assert classify_text("Railway safety statistics in the EU", texto, ed) == "factual"
