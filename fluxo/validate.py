@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from typing import Any
 
+from .article_types import required_headings
 from .dedup import similarity, strip_accents
 from .models import Draft
 
@@ -237,7 +238,11 @@ def validate(draft: Draft, evidence: str, editorial: dict[str, Any], published: 
     if draft.kind == "noticia":
         # 5a. Secções obrigatórias e relevância atribuída (linha editorial, secção 8.3).
         found = [_norm_text(h) for h in headings(draft.body)]
-        for required in cfg.get("required_sections", []):
+        # As secções exigidas são as que foram pedidas à IA: as do tipo previsto, que moldou o prompt, e não as do
+        # tipo final, que pode diferir. Sem tipo (peças anteriores a 22/12/2026), vale `required_sections`.
+        tipo = (draft.ai or {}).get("article_type_previsto") or draft.article_type
+        exigidas = required_headings(tipo, editorial) if tipo else cfg.get("required_sections", [])
+        for required in exigidas:
             if not any(h.startswith(_norm_text(required)) for h in found):
                 errors.append(f"falta a secção obrigatória «{required}»")
         relevance = section_text(draft.body, cfg.get("relevance_heading", "Porque importa"))

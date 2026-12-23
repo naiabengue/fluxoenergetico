@@ -56,14 +56,15 @@ def _only(cfg, ids):
 
 
 def _valid_llm_post(url, **kw):
+    # Secções do tipo «servico», o que o prompt pede para uma peça de tarifas (article_types.structures).
     body = (
-        "## O que aconteceu\n\nO regulador aprovou novas tarifas de gás natural para o mercado regulado. A variação média "
+        "## Quem é afetado\n\nO regulador aprovou novas tarifas de gás natural para o mercado regulado. A variação média "
         "para os clientes finais é de 6,4% face ao ano gás anterior, com efeitos desde 1 de outubro de 2026.\n\n"
-        "## Contexto\n\nPara um consumidor doméstico típico, com consumo anual de 1 600 kWh, a fatura sobe cerca de 1,30 "
+        "## O que muda e quando\n\nPara um consumidor doméstico típico, com consumo anual de 1 600 kWh, a fatura sobe cerca de 1,30 "
         "euros por mês. A ERSE explica a subida com o custo de compra de gás nos mercados grossistas. O ano gás começa "
         "a 1 de outubro e termina a 30 de setembro do ano seguinte, pelo que as novas tarifas cobrem todo o inverno, "
         "a época em que o consumo doméstico de gás é mais elevado.\n\n"
-        "## Porque importa para Portugal e a UE\n\nSegundo a ERSE, a decisão abrange cerca de 30 mil clientes que "
+        "## O que o consumidor pode fazer\n\nSegundo a ERSE, a decisão abrange cerca de 30 mil clientes que "
         "continuam no mercado regulado. Os restantes consumidores têm contratos em mercado livre, com preços fixados "
         "por cada comercializador, e não são abrangidos diretamente, embora as condições grossistas também pesem nas "
         "ofertas comerciais que lhes são apresentadas ao longo do ano gás.")

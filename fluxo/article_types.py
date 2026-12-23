@@ -53,6 +53,15 @@ def structure(tipo: str, editorial: dict[str, Any]) -> str:
     return cfg.get(tipo) or cfg.get("factual") or '"## O que aconteceu" e "## Contexto".'
 
 
+def required_headings(tipo: str, editorial: dict[str, Any]) -> list[str]:
+    """Cabeçalhos obrigatórios de um tipo, lidos da própria instrução que vai no prompt.
+
+    Uma só origem: o que se pede à IA é o que a validação exige. Com duas listas, mudar uma e esquecer a
+    outra recusava todas as peças (23/12/2026).
+    """
+    return [h.strip() for h in re.findall(r'"##\s+([^"]+)"', structure(tipo, editorial))]
+
+
 def always_review(editorial: dict[str, Any], draft) -> str | None:
     """Motivo pelo qual esta peça exige revisão humana, ou None (§9.5).
 

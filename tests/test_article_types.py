@@ -1,5 +1,7 @@
 """Tipo editorial: classificação e revisão obrigatória por classe (roteiro, §9.3 e §9.5)."""
-from fluxo.article_types import always_review, classify, structure
+import pytest
+
+from fluxo.article_types import always_review, classify, required_headings, structure
 from fluxo.config import load_config
 from fluxo.models import Draft
 
@@ -120,3 +122,65 @@ def test_written_piece_decides_the_final_type(project):
     item = {"title": "ERSE atualiza tarifa", "url": "https://www.erse.pt/x", "published": "2026-12-16"}
     draft = draft_news(item, src, "Texto. " * 20, ed, env={"GEMINI_API_KEY": "k"}, post=_valid_llm_post)
     assert draft.article_type == classify(draft, ed) == "servico"
+
+
+# ------------------------------------------------- a validação exige as secções que foram pedidas à IA
+
+TIPOS = ["factual", "regulacao", "servico", "energia", "mercado", "explicador", "evento"]
+
+
+def _peca(ed, fixtures, tipo, seccoes=None, previsto=None):
+    """Peça válida da ERSE, só com os cabeçalhos trocados pelos do tipo."""
+    from tests.test_validate import BODY
+    from tests.test_validate import _draft as valida
+
+    seccoes = required_headings(tipo, ed) if seccoes is None else seccoes
+    texto = [ln for ln in BODY.splitlines() if ln.strip() and not ln.startswith("#")]
+    partes = []
+    for i, h in enumerate(seccoes):
+        partes += [f"## {h}", texto[i] if i < len(texto) else "Segundo a ERSE, a decisão mantém-se."]
+    partes += texto[len(seccoes):]
+    partes.append("O calendário tarifário mantém-se, pelo que a próxima revisão ordinária das tarifas reguladas só "
+                  "produz efeitos no início do ano gás seguinte, salvo decisão em contrário do regulador.")
+    d = valida(body="\n\n".join(partes))
+    d.article_type = tipo
+    d.ai = {**(d.ai or {}), "article_type_previsto": previsto or tipo}
+    return d
+
+
+def _valida(ed, fixtures, d):
+    from datetime import date
+
+    from fluxo.validate import validate
+    return validate(d, (fixtures / "erse_tarifas.txt").read_text(), ed, published=[], today=date(2026, 12, 23))
+
+
+def test_every_structure_in_the_config_is_covered(project):
+    """Um tipo novo na configuração tem de entrar nestes testes, e tem de nomear secções."""
+    ed = load_config(project).editorial
+    assert set(ed["article_types"]["structures"]) == set(TIPOS)
+    assert all(required_headings(t, ed) for t in TIPOS)
+
+
+@pytest.mark.parametrize("tipo", TIPOS)
+def test_piece_with_the_sections_of_its_type_passes(project, fixtures, tipo):
+    """O defeito do #56: a validação exigia «O que aconteceu» e «Contexto» a todos os tipos."""
+    ed = load_config(project).editorial
+    v = _valida(ed, fixtures, _peca(ed, fixtures, tipo))
+    assert v.ok, v.errors
+
+
+@pytest.mark.parametrize("tipo", TIPOS)
+def test_piece_missing_a_section_of_its_type_is_refused(project, fixtures, tipo):
+    ed = load_config(project).editorial
+    *resto, falta = required_headings(tipo, ed)
+    v = _valida(ed, fixtures, _peca(ed, fixtures, tipo, seccoes=resto))
+    assert f"falta a secção obrigatória «{falta}»" in v.errors, v.errors
+
+
+def test_sections_follow_the_predicted_type_when_the_final_one_differs(project, fixtures):
+    """A IA escreveu as secções que lhe foram pedidas (tipo previsto); é por essas que responde."""
+    ed = load_config(project).editorial
+    d = _peca(ed, fixtures, "servico", seccoes=required_headings("energia", ed), previsto="energia")
+    v = _valida(ed, fixtures, d)
+    assert v.ok, v.errors
