@@ -34,7 +34,9 @@ core_categories: [combustiveis-petroleo, eletricidade-gas, renovaveis-transicao,
 non_core_penalty: 10
 
 # Temas que nunca entram na recolha editorial (bloqueio; comparação por palavra inteira, sem acentos).
-excluded_keywords: ["ENSE", "Entidade Nacional para o Setor Energético", "Entidade Nacional para o Sector Energético"]
+# Os termos vêm do segredo EXCLUDED_KEYWORDS (separados por «;»), porque o repositório é público: ver fluxo/config.py.
+# Sem o segredo, os workflows que escolhem notícias param em vez de correr sem o bloqueio.
+excluded_keywords: []
 
 # Geografia: só conta Portugal ou a UE (decisão do proprietário a 03/12/2026: nada de fora da UE).
 # Os termos contam no início de uma palavra («europ» apanha «europeia» e «European»; «porto» não apanha «transporte»).
@@ -129,7 +131,8 @@ policy:
                                      # prorrogado a 23/12/2026 (antes 31/01/2027), por decisão do proprietário e a
                                      # título provisório. Depois desta data fica só a revisão por classe, acima.
   # Cópia do email de revisão (além do segredo REVIEW_EMAIL_TO): o email do trabalho filtrava os avisos sem devolver erro.
-  review_email_cc: ["pedrocamiloramos@gmail.com"]
+  # O endereço vem do segredo REVIEW_EMAIL_CC (vários: separados por vírgula), não deste ficheiro.
+  review_email_cc: []
   # Aprovar pelo email (docs/MANUAL.md, 1.5.3). approve_url: página do site para onde aponta o botão do email
   # (vazio: o email só traz ligações do GitHub). approve_api: aplicação Web do Apps Script que recebe a decisão
   # e lança o workflow «Aprovar notícia». approve_repo: repositório onde estão os pedidos de revisão.

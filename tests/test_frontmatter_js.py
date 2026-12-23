@@ -16,7 +16,7 @@ JS = Path(__file__).resolve().parents[1] / "fluxo" / "site" / "static" / "frontm
 PIECES = ["Preços", "na", "produção", "industrial", "sobem", "10,2%", "em", "outubro:", "o", "gás", "#1", "'aspas'",
           '"duplas"', "Brent", "a", "92,14", "USD", "—", "«citação»", "€", "km²", "- traço", "? pergunta", ": dois",
           "[parênteses]", "{chaves}", "&e", "*", "!", "%", "@", "`", "1.ª", "3.810", "mil", "milhões", "pés",
-          "cúbicos", "ENSE?", "não", "–", "…", "ção", "ã", "Ü", " ", "tab\tdentro", "yes", "null", "true", "0x1F",
+          "cúbicos", "SIGLA?", "não", "–", "…", "ção", "ã", "Ü", " ", "tab\tdentro", "yes", "null", "true", "0x1F",
           "2026-11-23", "~", "|", ">", ",", "a: b", "a #b", "x'y", "fim."]
 
 

@@ -110,7 +110,7 @@ def test_digest_with_approval_link():
 
 
 def test_recipients_adds_copy_without_duplicates():
-    assert notify.recipients("trabalho@ense.pt", ["pedro@gmail.com"]) == ["trabalho@ense.pt", "pedro@gmail.com"]
+    assert notify.recipients("trabalho@exemplo.pt", ["pedro@gmail.com"]) == ["trabalho@exemplo.pt", "pedro@gmail.com"]
     assert notify.recipients("a@x.pt, Pedro@gmail.com", ["pedro@gmail.com"]) == ["a@x.pt", "Pedro@gmail.com"]
     assert notify.recipients("a@x.pt", None) == ["a@x.pt"]
 
@@ -121,7 +121,6 @@ def test_cli_email_carries_button_link_and_goes_to_both_addresses(project, monke
     path = project / "config" / "editorial.yaml"
     ed = yaml.safe_load(path.read_text(encoding="utf-8"))
     ed["policy"]["approve_url"] = "https://script.example/exec"
-    ed["policy"]["review_email_cc"] = ["copia@gmail.com"]
     path.write_text(yaml.safe_dump(ed, allow_unicode=True), encoding="utf-8")
     for k, v in {"GITHUB_REPOSITORY": "o/r", "GITHUB_TOKEN": "t", "SMTP_USER": "a@gmail.com",
                  "SMTP_PASSWORD": "p", "REVIEW_EMAIL_TO": "trabalho@exemplo.pt"}.items():
@@ -138,7 +137,7 @@ def test_cli_email_carries_button_link_and_goes_to_both_addresses(project, monke
     (subject, body, _, _, to), = sent
     html = sent_kw[0]["html"]
     assert "Aprovar e publicar" in html and "Modificar" in html and "&amp;modo=editar" in html
-    assert to == ["trabalho@exemplo.pt", "copia@gmail.com"]
+    assert to == ["trabalho@exemplo.pt", "copia@exemplo.pt"]
     link = next(line.split(": ", 1)[1] for line in body.splitlines() if line.strip().startswith("Aprovar:"))
     token = link.split("t=", 1)[1].split("&", 1)[0]
     (url, data), = patched
