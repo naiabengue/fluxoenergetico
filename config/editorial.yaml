@@ -177,6 +177,9 @@ validation:
   # «Porque importa» é opcional. Se existir, tem de atribuir a relevância a quem a sustenta — um cabeçalho
   # obrigatório obrigava a produzir relevância houvesse ou não evidência (linha editorial, secção 8.3).
   relevance_heading: "Porque importa"
+  # §9.2 do roteiro: a ligação à fonte primária tem de estar no parágrafo onde o dado aparece pela primeira vez,
+  # e não apenas na lista do fim. A recusa é corrigível: a reescrita recebe o endereço e o pedido explícito.
+  require_source_link_in_body: true
   # Verificações de significado (linha editorial, secção 8.4). O número estar na fonte não torna a frase correta:
   # tem de pertencer ao mesmo indicador, período, unidade e universo.
   geo_required: true

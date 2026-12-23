@@ -46,6 +46,10 @@ Produz um JSON com estas chaves:
 - "lead": uma frase de 20 a 45 palavras com o essencial;
 - "body_markdown": 180 a 450 palavras em Markdown. Esta peça é do tipo «{article_type}» e as suas secções
   obrigatórias são: {structure}
+  No parágrafo em que apresentares o dado ou a afirmação principal PELA PRIMEIRA VEZ, liga a fonte com o nome da
+  entidade visível no texto, exatamente assim: [Nome da entidade]({url}). O endereço tem de ser esse, tal e qual, e a
+  ligação tem de estar no corpo — não basta a lista de fontes no fim. Exemplo: "Segundo os dados da
+  [U.S. Energy Information Administration (EIA)]({url}), o Brent fechou em 83,33 dólares por barril."
   Acrescenta "## Porque importa para Portugal e a UE" APENAS se a fonte sustentar essa relevância e se a atribuíres
   expressamente a quem a afirma; na dúvida, não escrevas essa secção;
 - "key_points": lista de 3 a 5 frases curtas;
@@ -180,7 +184,9 @@ for de significado, corrige também o campo respetivo e devolve-o: "period" (o p
 como a fonte o escreve), "data_status", "event_date" (a data do ato ou da divulgação, nunca o período medido) e
 "change". O corpo tem de ter entre {min_body} e {max_body} caracteres. Regras: nenhuma sequência de 9 ou mais
 palavras igual à fonte (nomes longos de instituições contam: abrevia ou reformula, por exemplo «o centro de
-formação» em vez do nome completo, ou usa a sigla); cada número tem de existir na fonte com o mesmo valor."""
+formação» em vez do nome completo, ou usa a sigla); cada número tem de existir na fonte com o mesmo valor; e o
+parágrafo onde o dado principal aparece pela primeira vez leva a ligação à fonte, com o nome da entidade visível,
+exatamente assim: [Nome da entidade]({url})."""
 
 
 def revise_news(draft: Draft, source_text: str, problems: list[str], copied: list[str], editorial: dict[str, Any],
@@ -197,7 +203,9 @@ def revise_news(draft: Draft, source_text: str, problems: list[str], copied: lis
           "palavras):\n" + "\n".join(f"- «{c}»" for c in copied) + "\n\n") if copied else ""
     import json as _json
     limites = editorial["validation"]["data" if draft.kind == "dados" else "news"]
-    prompt = REVISE_PROMPT.format(problems=lines, copied=cp, draft=_json.dumps(current, ensure_ascii=False),
+    url = (draft.sources[0].get("url") if draft.sources else "") or ""
+    prompt = REVISE_PROMPT.format(problems=lines, copied=cp, url=url,
+                                  draft=_json.dumps(current, ensure_ascii=False),
                                   text=source_text[:12000], min_body=limites["min_body_chars"],
                                   max_body=limites["max_body_chars"])
     data = generate_json(SYSTEM, prompt, editorial["llm"], env=env, post=post)

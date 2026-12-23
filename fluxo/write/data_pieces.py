@@ -13,6 +13,12 @@ MESES_ABR = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.",
              "jul.", "ago.", "set.", "out.", "nov.", "dez."]
 
 
+# Endereços das fontes primárias, usados tanto na ligação dentro do texto (§9.2) como em sources[].
+EIA_URL = "https://www.eia.gov/dnav/pet/hist/RBRTED.htm"
+BCE_URL = "https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A"
+AGSI_URL = "https://agsi.gie.eu/"
+
+
 class SemComparacao(ValueError):
     """Não há observação a uma distância aceitável para calcular a variação."""
 
@@ -85,7 +91,8 @@ def gas_storage_piece(eu: list[Storage], pt: list[Storage], es: list[Storage] | 
             f"{fmt(abs(dp), 2)} pontos.")
     body = [
         "## Nível das reservas",
-        f"Segundo a plataforma AGSI+ da Gas Infrastructure Europe, os armazenamentos subterrâneos da UE tinham "
+        f"Segundo a [plataforma AGSI+ da Gas Infrastructure Europe]({AGSI_URL}), os armazenamentos subterrâneos "
+        f"da UE tinham "
         f"{fmt(e0.stored_twh)} TWh de gás no dia {data_pt(e0.date)}, o equivalente a {fmt(e0.full, 2)}% da capacidade "
         f"útil de {fmt(e0.capacity_twh)} TWh. A {data_pt(e7.date)}, {d_eu} dias antes, o nível era de "
         f"{fmt(e7.full, 2)}%.",
@@ -115,7 +122,7 @@ def gas_storage_piece(eu: list[Storage], pt: list[Storage], es: list[Storage] | 
     draft = Draft(kind="dados", article_type="energia", title=title, lead=lead, body="\n\n".join(body),
                   category="eletricidade-gas",
                   key_points=key_points, tags=["gás natural", "armazenamento", "segurança energética"],
-                  sources=[{"name": "Gas Infrastructure Europe — AGSI+", "url": "https://agsi.gie.eu/",
+                  sources=[{"name": "Gas Infrastructure Europe — AGSI+", "url": AGSI_URL,
                             "date": e0.date, "retrieved_at": retrieved_at or ""}],
                   ai={"used": False}, event_date=e0.date,
                   # O dia mais recente da AGSI pode ser estimativa e ser revisto nos dias seguintes.
@@ -142,11 +149,12 @@ def brent_fx_piece(brent: list[Obs], fx: list[Obs], retrieved_at: str | None = N
             f"{'mais' if b_chg >= 0 else 'menos'} {fmt(abs(b_chg), 1)}% do que a {data_pt(b7.date)}.")
     body = [
         "## Petróleo",
-        f"O preço spot do Brent publicado pela EIA foi de {fmt(b0.value, 2)} dólares por barril a {data_pt(b0.date)}, "
+        f"O preço spot do Brent publicado pela [U.S. Energy Information Administration (EIA)]({EIA_URL}) foi de "
+        f"{fmt(b0.value, 2)} dólares por barril a {data_pt(b0.date)}, "
         f"contra {fmt(b7.value, 2)} dólares a {data_pt(b7.date)}. Nas duas semanas mais recentes, o preço oscilou "
         f"entre {fmt(min(window), 2)} e {fmt(max(window), 2)} dólares.",
         "## Câmbio",
-        f"O câmbio de referência do Banco Central Europeu fixou o euro em {fmt(f0.value, 4)} dólares a "
+        f"A [taxa de referência do Banco Central Europeu]({BCE_URL}) fixou o euro em {fmt(f0.value, 4)} dólares a "
         f"{data_pt(f0.date)}, uma variação de {fmt(f_chg, 1)}% face a {data_pt(f7.date)}. Em euros, o barril de "
         f"Brent custava {fmt(b_eur, 2)} euros, contra {fmt(b7_eur, 2)} euros na referência anterior.",
         "## Limites desta leitura",
@@ -172,10 +180,9 @@ def brent_fx_piece(brent: list[Obs], fx: list[Obs], retrieved_at: str | None = N
                   category="combustiveis-petroleo",
                   key_points=key_points, tags=["brent", "câmbio", "petróleo"],
                   sources=[{"name": "U.S. Energy Information Administration — Brent spot",
-                            "url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm", "date": b0.date,
+                            "url": EIA_URL, "date": b0.date,
                             "retrieved_at": retrieved_at or ""},
                            {"name": "Banco Central Europeu — câmbio de referência EUR/USD",
-                            "url": "https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A",
-                            "date": f0.date, "retrieved_at": retrieved_at or ""}],
+                            "url": BCE_URL, "date": f0.date, "retrieved_at": retrieved_at or ""}],
                   ai={"used": False}, event_date=b0.date, data_status="observado")
     return draft, _evidence(values)

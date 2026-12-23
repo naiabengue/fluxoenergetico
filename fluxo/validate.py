@@ -128,6 +128,16 @@ def _same_period(a: str | None, b: Any) -> bool:
     return not (x and y and x != y)
 
 
+def _linked_in_body(body: str, url: str) -> bool:
+    """Se o corpo tem uma ligação Markdown para este endereço (§9.2).
+
+    Tolera a barra final, que os modelos põem e tiram. O corpo é só prosa — a lista de fontes do fim vive em
+    `draft.sources` e é montada pelo renderizador —, por isso qualquer ligação encontrada aqui está dentro do texto.
+    """
+    alvo = url.rstrip("/")
+    return f"]({alvo})" in body or f"]({alvo}/)" in body
+
+
 def required_sections(draft, editorial: dict[str, Any]) -> list[str]:
     """Secções exigidas a esta peça, pelo tipo que moldou o prompt (§9.3).
 
@@ -257,6 +267,11 @@ def validate(draft: Draft, evidence: str, editorial: dict[str, Any], published: 
         for required in required_sections(draft, editorial):
             if not any(h.startswith(_norm_text(required)) for h in found):
                 errors.append(f"falta a secção obrigatória «{required}»")
+        # 5b. Fonte primária ligada dentro do texto, não só na lista do fim (roteiro, §9.2).
+        primaria = (draft.sources[0].get("url") if draft.sources else "") or ""
+        if primaria and cfg.get("require_source_link_in_body", True) and not _linked_in_body(draft.body, primaria):
+            errors.append("fonte não ligada no corpo: a ligação para o documento consultado tem de estar no "
+                          "parágrafo onde o dado aparece pela primeira vez")
         relevance = section_text(draft.body, cfg.get("relevance_heading", "Porque importa"))
         if relevance:
             markers = cfg.get("attribution_markers", [])
