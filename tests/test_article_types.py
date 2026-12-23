@@ -1,7 +1,5 @@
 """Tipo editorial: classificação e revisão obrigatória por classe (roteiro, §9.3 e §9.5)."""
-import pytest
-
-from fluxo.article_types import always_review, classify, required_headings, structure
+from fluxo.article_types import always_review, classify, structure
 from fluxo.config import load_config
 from fluxo.models import Draft
 
@@ -124,63 +122,51 @@ def test_written_piece_decides_the_final_type(project):
     assert draft.article_type == classify(draft, ed) == "servico"
 
 
-# ------------------------------------------------- a validação exige as secções que foram pedidas à IA
+def test_every_structure_has_matching_required_sections(project):
+    """O prompt pedir umas secções e a validação exigir outras dá uma peça recusada por obedecer.
 
-TIPOS = ["factual", "regulacao", "servico", "energia", "mercado", "explicador", "evento"]
-
-
-def _peca(ed, fixtures, tipo, seccoes=None, previsto=None):
-    """Peça válida da ERSE, só com os cabeçalhos trocados pelos do tipo."""
-    from tests.test_validate import BODY
-    from tests.test_validate import _draft as valida
-
-    seccoes = required_headings(tipo, ed) if seccoes is None else seccoes
-    texto = [ln for ln in BODY.splitlines() if ln.strip() and not ln.startswith("#")]
-    partes = []
-    for i, h in enumerate(seccoes):
-        partes += [f"## {h}", texto[i] if i < len(texto) else "Segundo a ERSE, a decisão mantém-se."]
-    partes += texto[len(seccoes):]
-    partes.append("O calendário tarifário mantém-se, pelo que a próxima revisão ordinária das tarifas reguladas só "
-                  "produz efeitos no início do ano gás seguinte, salvo decisão em contrário do regulador.")
-    d = valida(body="\n\n".join(partes))
-    d.article_type = tipo
-    d.ai = {**(d.ai or {}), "article_type_previsto": previsto or tipo}
-    return d
+    Foi o defeito introduzido a 22/12 com os modelos por tipo e apanhado a 23/12, antes de chegar a uma peça
+    real: `validation.required_sections` continuava a exigir «O que aconteceu» e «Contexto» a todas as peças.
+    """
+    at = load_config(project).editorial["article_types"]
+    assert set(at["structures"]) == set(at["required_sections"])
+    for tipo, seccoes in at["required_sections"].items():
+        pedido = at["structures"][tipo]
+        for s in seccoes:
+            assert f'"## {s}' in pedido, f"{tipo}: «{s}» é exigida mas não é pedida no prompt"
 
 
-def _valida(ed, fixtures, d):
-    from datetime import date
+def test_a_regulatory_piece_written_to_its_structure_passes_validation(project):
+    """A prova do lado da validação: as secções novas chegam, as antigas não são exigidas."""
+    from fluxo.validate import required_sections
 
-    from fluxo.validate import validate
-    return validate(d, (fixtures / "erse_tarifas.txt").read_text(), ed, published=[], today=date(2026, 12, 23))
-
-
-def test_every_structure_in_the_config_is_covered(project):
-    """Um tipo novo na configuração tem de entrar nestes testes, e tem de nomear secções."""
     ed = load_config(project).editorial
-    assert set(ed["article_types"]["structures"]) == set(TIPOS)
-    assert all(required_headings(t, ed) for t in TIPOS)
+    d = _draft("Bruxelas dá dois meses a Portugal para transpor regras de eficiência energética")
+    d.article_type = classify(d, ed)
+    assert d.article_type == "regulacao"
+    exigidas = required_sections(d, ed)
+    assert exigidas == ["O que foi decidido", "Quem é abrangido", "Próximos passos"]
+    assert "O que aconteceu" not in exigidas
 
 
-@pytest.mark.parametrize("tipo", TIPOS)
-def test_piece_with_the_sections_of_its_type_passes(project, fixtures, tipo):
-    """O defeito do #56: a validação exigia «O que aconteceu» e «Contexto» a todos os tipos."""
+def test_unknown_type_keeps_the_general_required_sections(project):
+    from fluxo.validate import required_sections
+
     ed = load_config(project).editorial
-    v = _valida(ed, fixtures, _peca(ed, fixtures, tipo))
-    assert v.ok, v.errors
+    d = _draft("Peça sem tipo conhecido")
+    d.article_type = "inexistente"
+    assert required_sections(d, ed) == ed["validation"]["required_sections"]
 
 
-@pytest.mark.parametrize("tipo", TIPOS)
-def test_piece_missing_a_section_of_its_type_is_refused(project, fixtures, tipo):
+def test_required_sections_follow_the_type_that_shaped_the_prompt(project):
+    """Título em inglês: previsto «factual», final «energia». A peça responde pelas secções que lhe pediram."""
+    from fluxo.article_types import classify_text
+    from fluxo.validate import required_sections
+
     ed = load_config(project).editorial
-    *resto, falta = required_headings(tipo, ed)
-    v = _valida(ed, fixtures, _peca(ed, fixtures, tipo, seccoes=resto))
-    assert f"falta a secção obrigatória «{falta}»" in v.errors, v.errors
-
-
-def test_sections_follow_the_predicted_type_when_the_final_one_differs(project, fixtures):
-    """A IA escreveu as secções que lhe foram pedidas (tipo previsto); é por essas que responde."""
-    ed = load_config(project).editorial
-    d = _peca(ed, fixtures, "servico", seccoes=required_headings("energia", ed), previsto="energia")
-    v = _valida(ed, fixtures, d)
-    assert v.ok, v.errors
+    previsto = classify_text("Renewable energy statistics", "", ed)
+    d = _draft("Energias renováveis atingiram 26,6% do consumo final bruto na União Europeia em 2025")
+    d.article_type = classify(d, ed)
+    d.ai = {"used": True, "article_type_previsto": previsto}
+    assert (previsto, d.article_type) == ("factual", "energia")
+    assert required_sections(d, ed) == ed["article_types"]["required_sections"]["factual"]

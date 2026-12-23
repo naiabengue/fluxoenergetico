@@ -6,7 +6,6 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from typing import Any
 
-from .article_types import required_headings
 from .dedup import similarity, strip_accents
 from .models import Draft
 
@@ -129,6 +128,23 @@ def _same_period(a: str | None, b: Any) -> bool:
     return not (x and y and x != y)
 
 
+def required_sections(draft, editorial: dict[str, Any]) -> list[str]:
+    """Secções exigidas a esta peça, pelo tipo que moldou o prompt (§9.3).
+
+    Conta o tipo previsto, e não o final: foi com as secções do previsto que a IA escreveu. Os dois divergem
+    muitas vezes, sobretudo com fontes em inglês, e exigir as do final recusava a peça por obedecer ao prompt.
+
+    Sem entrada para o tipo, cai na lista geral de `validation.required_sections`, que é o comportamento
+    anterior a 23/12/2026. As duas listas são configuração: a do tipo tem de acompanhar a estrutura que o
+    prompt pede, senão a peça é recusada por seguir as instruções que recebeu.
+    """
+    por_tipo = editorial.get("article_types", {}).get("required_sections", {})
+    tipo = (draft.ai or {}).get("article_type_previsto") or getattr(draft, "article_type", "") or ""
+    if tipo in por_tipo:
+        return list(por_tipo[tipo])
+    return list(editorial.get("validation", {}).get("required_sections", []))
+
+
 def _norm_text(text: str) -> str:
     return " ".join(_norm_words(text))
 
@@ -238,11 +254,7 @@ def validate(draft: Draft, evidence: str, editorial: dict[str, Any], published: 
     if draft.kind == "noticia":
         # 5a. Secções obrigatórias e relevância atribuída (linha editorial, secção 8.3).
         found = [_norm_text(h) for h in headings(draft.body)]
-        # As secções exigidas são as que foram pedidas à IA: as do tipo previsto, que moldou o prompt, e não as do
-        # tipo final, que pode diferir. Sem tipo (peças anteriores a 22/12/2026), vale `required_sections`.
-        tipo = (draft.ai or {}).get("article_type_previsto") or draft.article_type
-        exigidas = required_headings(tipo, editorial) if tipo else cfg.get("required_sections", [])
-        for required in exigidas:
+        for required in required_sections(draft, editorial):
             if not any(h.startswith(_norm_text(required)) for h in found):
                 errors.append(f"falta a secção obrigatória «{required}»")
         relevance = section_text(draft.body, cfg.get("relevance_heading", "Porque importa"))

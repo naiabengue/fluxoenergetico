@@ -172,8 +172,7 @@ validation:
   min_key_points: 3
   max_key_points: 5
   forbidden_phrases: [certamente, garantidamente, sem dúvida, vai disparar, explosão de preços, segundo fontes não identificadas, alegadamente]
-  # Só para peças sem tipo editorial (anteriores a 22/12/2026). As outras respondem pelas secções do seu tipo, lidas
-  # de article_types.structures: cada "## Secção" que lá está é pedida à IA e exigida na validação.
+  # Secções que uma notícia tem sempre. A terceira secção deixou de ser obrigatória a 03/12/2026: ver abaixo.
   required_sections: ["O que aconteceu", "Contexto"]
   # «Porque importa» é opcional. Se existir, tem de atribuir a relevância a quem a sustenta — um cabeçalho
   # obrigatório obrigava a produzir relevância houvesse ou não evidência (linha editorial, secção 8.3).
@@ -232,6 +231,17 @@ article_types:
   # estrutura para tudo — era essa repetição que a auditoria apontava: «o texto pode parecer produzido por um
   # único molde, mesmo quando os temas exigem tratamento distinto». Sem entrada para um tipo, usa-se a de
   # `factual`, que é o comportamento anterior.
+  # Secções que a validação exige, por tipo. TEM DE acompanhar `structures` abaixo: o prompt pedir umas
+  # secções e a validação exigir outras dá uma peça recusada por seguir as instruções que recebeu. Usa-se o
+  # começo do cabeçalho, por isso «Quem é abrangido» casa com «Quem é abrangido e desde quando».
+  required_sections:
+    factual: ["O que aconteceu", "O que muda agora"]
+    regulacao: ["O que foi decidido", "Quem é abrangido", "Próximos passos"]
+    servico: ["Quem é afetado", "O que muda e quando", "O que o consumidor pode fazer"]
+    energia: ["Os números", "Contexto"]
+    mercado: ["O que mostram os dados", "Contexto"]
+    explicador: ["A pergunta", "Como funciona", "Limites e pressupostos"]
+    evento: ["O que é, quando e quem organiza"]
   structures:
     factual: >-
       "## O que aconteceu" e "## O que muda agora". Em "O que aconteceu" diz quem decidiu ou foi afetado e

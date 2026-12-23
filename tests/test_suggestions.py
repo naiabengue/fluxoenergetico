@@ -398,8 +398,10 @@ def _llm_sequence(*bodies_with_copy):
         calls.append(json)
         data = _json.loads(good)
         if bodies_with_copy[i]:
-            data["body_markdown"] = data["body_markdown"].replace("A ERSE explica a subida com o custo de compra de "
-                                                                  "gás nos mercados grossistas.", COPIED)
+            # A frase substituída tem de existir no corpo da fixtura: mudou com a estrutura de «servico».
+            data["body_markdown"] = data["body_markdown"].replace(
+                "Segundo a ERSE, a subida das tarifas reflete o custo de compra de gás nos mercados grossistas.",
+                COPIED)
 
         class R:
             status_code = 200
