@@ -120,3 +120,39 @@ def test_written_piece_decides_the_final_type(project):
     item = {"title": "ERSE atualiza tarifa", "url": "https://www.erse.pt/x", "published": "2026-12-16"}
     draft = draft_news(item, src, "Texto. " * 20, ed, env={"GEMINI_API_KEY": "k"}, post=_valid_llm_post)
     assert draft.article_type == classify(draft, ed) == "servico"
+
+
+def test_every_structure_has_matching_required_sections(project):
+    """O prompt pedir umas secções e a validação exigir outras dá uma peça recusada por obedecer.
+
+    Foi o defeito introduzido a 22/12 com os modelos por tipo e apanhado a 23/12, antes de chegar a uma peça
+    real: `validation.required_sections` continuava a exigir «O que aconteceu» e «Contexto» a todas as peças.
+    """
+    at = load_config(project).editorial["article_types"]
+    assert set(at["structures"]) == set(at["required_sections"])
+    for tipo, seccoes in at["required_sections"].items():
+        pedido = at["structures"][tipo]
+        for s in seccoes:
+            assert f'"## {s}' in pedido, f"{tipo}: «{s}» é exigida mas não é pedida no prompt"
+
+
+def test_a_regulatory_piece_written_to_its_structure_passes_validation(project):
+    """A prova do lado da validação: as secções novas chegam, as antigas não são exigidas."""
+    from fluxo.validate import required_sections
+
+    ed = load_config(project).editorial
+    d = _draft("Bruxelas dá dois meses a Portugal para transpor regras de eficiência energética")
+    d.article_type = classify(d, ed)
+    assert d.article_type == "regulacao"
+    exigidas = required_sections(d, ed)
+    assert exigidas == ["O que foi decidido", "Quem é abrangido", "Próximos passos"]
+    assert "O que aconteceu" not in exigidas
+
+
+def test_unknown_type_keeps_the_general_required_sections(project):
+    from fluxo.validate import required_sections
+
+    ed = load_config(project).editorial
+    d = _draft("Peça sem tipo conhecido")
+    d.article_type = "inexistente"
+    assert required_sections(d, ed) == ed["validation"]["required_sections"]

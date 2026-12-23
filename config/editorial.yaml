@@ -231,6 +231,17 @@ article_types:
   # estrutura para tudo — era essa repetição que a auditoria apontava: «o texto pode parecer produzido por um
   # único molde, mesmo quando os temas exigem tratamento distinto». Sem entrada para um tipo, usa-se a de
   # `factual`, que é o comportamento anterior.
+  # Secções que a validação exige, por tipo. TEM DE acompanhar `structures` abaixo: o prompt pedir umas
+  # secções e a validação exigir outras dá uma peça recusada por seguir as instruções que recebeu. Usa-se o
+  # começo do cabeçalho, por isso «Quem é abrangido» casa com «Quem é abrangido e desde quando».
+  required_sections:
+    factual: ["O que aconteceu", "O que muda agora"]
+    regulacao: ["O que foi decidido", "Quem é abrangido", "Próximos passos"]
+    servico: ["Quem é afetado", "O que muda e quando", "O que o consumidor pode fazer"]
+    energia: ["Os números", "Contexto"]
+    mercado: ["O que mostram os dados", "Contexto"]
+    explicador: ["A pergunta", "Como funciona", "Limites e pressupostos"]
+    evento: ["O que é, quando e quem organiza"]
   structures:
     factual: >-
       "## O que aconteceu" e "## O que muda agora". Em "O que aconteceu" diz quem decidiu ou foi afetado e
