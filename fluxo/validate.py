@@ -225,6 +225,13 @@ def validate(draft: Draft, evidence: str, editorial: dict[str, Any], published: 
         errors.append(f"título com {len(draft.title)} caracteres (limites {cfg['title_min_chars']}–{cfg['title_max_chars']})")
     if not (kind_cfg["min_body_chars"] <= len(draft.body) <= kind_cfg["max_body_chars"]):
         errors.append(f"corpo com {len(draft.body)} caracteres (limites {kind_cfg['min_body_chars']}–{kind_cfg['max_body_chars']})")
+    # Corpo curto só com contexto (decisão de 23/12/2026): a fonte tabular dá uma peça curta, não uma lista de números.
+    elif draft.kind == "noticia" and len(draft.body) < kind_cfg.get("context_below_chars", 0):
+        contexto = len(section_text(draft.body, "Contexto") or "")
+        if contexto < kind_cfg["min_context_chars"]:
+            errors.append(f"corpo curto sem contexto: com menos de {kind_cfg['context_below_chars']} caracteres, a "
+                          f"secção «Contexto» tem de ter pelo menos {kind_cfg['min_context_chars']} (tem {contexto}), "
+                          "só com o que a fonte sustenta")
     if not draft.lead.strip():
         errors.append("falta o lead")
     if not (cfg["min_key_points"] <= len(draft.key_points) <= cfg["max_key_points"]):

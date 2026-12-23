@@ -15,6 +15,6 @@ AI_TEXT_NOTE_LONG = "Texto gerado com IA a partir da fonte indicada."
 
 
 def ai_text_unreviewed(article: dict[str, Any]) -> bool:
-    """Texto escrito com IA e publicado sem a revisão do Pedro (depois de 31/01, reserva incluída)."""
+    """Texto escrito com IA e publicado sem a revisão do Pedro (depois de 01/03, reserva incluída)."""
     ai = article.get("ai") or {}
     return bool(ai.get("used")) and ai.get("review") != "pr"
