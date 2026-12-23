@@ -156,3 +156,17 @@ def test_unknown_type_keeps_the_general_required_sections(project):
     d = _draft("Peça sem tipo conhecido")
     d.article_type = "inexistente"
     assert required_sections(d, ed) == ed["validation"]["required_sections"]
+
+
+def test_required_sections_follow_the_type_that_shaped_the_prompt(project):
+    """Título em inglês: previsto «factual», final «energia». A peça responde pelas secções que lhe pediram."""
+    from fluxo.article_types import classify_text
+    from fluxo.validate import required_sections
+
+    ed = load_config(project).editorial
+    previsto = classify_text("Renewable energy statistics", "", ed)
+    d = _draft("Energias renováveis atingiram 26,6% do consumo final bruto na União Europeia em 2025")
+    d.article_type = classify(d, ed)
+    d.ai = {"used": True, "article_type_previsto": previsto}
+    assert (previsto, d.article_type) == ("factual", "energia")
+    assert required_sections(d, ed) == ed["article_types"]["required_sections"]["factual"]
