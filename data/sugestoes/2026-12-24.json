@@ -1,0 +1,164 @@
+{
+ "date": "2026-12-24",
+ "built_at": "2026-12-24T08:27:11.763632+00:00",
+ "emailed_at": "2026-12-24T08:27:44.436195+00:00",
+ "agenda": [
+  {
+   "assunto": "ERSE: decisão final das tarifas de eletricidade para 2027",
+   "dispara_em": "2026-12-15",
+   "estado": "agenda com data",
+   "fonte": "erse.pt — comunicados",
+   "id": "erse-tarifas-2027",
+   "nota": "A proposta é de 15/10 e a decisão é devida até 15/12. Verificar o parecer do Conselho Tarifário e reler todos os valores na decisão: a proposta não os transmite."
+  }
+ ],
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (0 caracteres)",
+   "recusado": {
+    "title": "Renováveis garantiram 36,7% do consumo de energia em Portugal em 2025",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": false,
+   "item_id": "027b5c823867df31",
+   "source_id": "apren",
+   "source_name": "APREN — notícias",
+   "url": "https://jornaleconomico.sapo.pt/noticias/compra-de-eletricidade-a-espanha-dispara-mais-de-40/",
+   "title": "Compra de eletricidade a Espanha dispara mais de 40%",
+   "title_pt": "Compra de eletricidade a Espanha dispara mais de 40%",
+   "summary": "",
+   "summary_pt": "",
+   "published": "2026-12-17T10:14:28+00:00",
+   "lang": "pt",
+   "score": 81,
+   "layer": null,
+   "text_chars": 5073,
+   "estado": "pronta",
+   "canal_descoberta": "APREN — notícias",
+   "documento": "sapo.pt",
+   "entidade": "APREN"
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "0392010513c9828a",
+   "source_id": "ce-energia",
+   "source_name": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "url": "https://energy.ec.europa.eu/news/hydrogen-delegated-regulations-commission-launches-call-feedback-revised-rules-2026-12-22_en",
+   "title": "Hydrogen delegated regulations: Commission launches call for feedback on revised rules",
+   "title_pt": "Regulamentos delegados sobre o hidrogénio: Comissão lança consulta pública sobre regras revistas",
+   "summary": "The European Commission has published 2 draft delegated regulations on renewable and low-carbon hydrogen and launched a 6-week call for feedback which runs through the Christmas break.",
+   "summary_pt": "A Comissão Europeia publicou 2 projetos de regulamentos delegados sobre hidrogénio renovável e de baixo carbono e lançou uma consulta de 6 semanas.",
+   "published": "2026-12-21T23:00:00+00:00",
+   "lang": "en",
+   "score": 90,
+   "layer": null,
+   "text_chars": 2720,
+   "estado": "pronta",
+   "canal_descoberta": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "documento": "Comissão Europeia (DG Energia) — Comissão Europeia — Energia (notícias)",
+   "entidade": "Comissão Europeia (DG Energia)"
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": false,
+   "item_id": "0d2dfb24ff22f208",
+   "source_id": "acer",
+   "source_name": "Agência da UE de Cooperação dos Reguladores da Energia (ACER) — ACER — notícias",
+   "url": "https://www.acer.europa.eu/news/remit-breach-hungarian-regulator-fines-sinergy-manipulating-electricity-market",
+   "title": "REMIT breach: Hungarian regulator fines Sinergy for manipulating the electricity market",
+   "title_pt": "Violação do REMIT: regulador húngaro multa Sinergy por manipular o mercado de eletricidade",
+   "summary": "The Hungarian national regulatory authority, MEKH, has fined Sinergy Energiakereskedő Kft. (Sinergy) HUF 492 million (approximately €1.34 million) for manipulating the electricity balancing market.",
+   "summary_pt": "A MEKH multou a Sinergy em 492 milhões de HUF (cerca de 1,34 milhões de euros) por manipular o mercado de balanceamento de eletricidade.",
+   "published": "2026-12-18T09:46:00+00:00",
+   "lang": "en",
+   "score": 83,
+   "layer": null,
+   "text_chars": 2471,
+   "estado": "pronta",
+   "canal_descoberta": "Agência da UE de Cooperação dos Reguladores da Energia (ACER) — ACER — notícias",
+   "documento": "Agência da UE de Cooperação dos Reguladores da Energia (ACER) — ACER — notícias",
+   "entidade": "Agência da UE de Cooperação dos Reguladores da Energia (ACER)"
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": false,
+   "item_id": "07a07a4a63c3cf9c",
+   "source_id": "ine-destaques",
+   "source_name": "Instituto Nacional de Estatística — INE — Destaques",
+   "url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=770297496&DESTAQUESmodo=2&xlang=pt",
+   "title": "O saldo da economia portuguesa fixou-se em 2,1% do PIB",
+   "title_pt": "O saldo da economia portuguesa fixou-se em 2,1% do PIB",
+   "summary": "No 3º trimestre de 2026, a economia portuguesa registou uma capacidade de financiamento de 2,1% do Produto Interno Bruto (PIB), traduzindo uma ligeira diminuição de 0,1 pontos percentuais (p.p.) face ao trimestre anterior. O Rendimento Nacional Bruto (RNB) e o Rendimento Disponível Bruto (RDB)…",
+   "summary_pt": "No 3º trimestre de 2026, a economia portuguesa registou uma capacidade de financiamento de 2,1% do Produto Interno Bruto (PIB), traduzindo uma ligeira diminuição de 0,1 pontos percentuais (p.p.) face ao trimestre…",
+   "published": "2026-12-23T11:00:00+00:00",
+   "lang": "pt",
+   "score": 100,
+   "layer": "B",
+   "text_chars": 2287,
+   "estado": "pronta",
+   "canal_descoberta": "Instituto Nacional de Estatística — INE — Destaques",
+   "documento": "Instituto Nacional de Estatística — INE — Destaques",
+   "entidade": "Instituto Nacional de Estatística"
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": false,
+   "item_id": "5dff65075bca4597",
+   "source_id": "ecb-wp",
+   "source_name": "Banco Central Europeu — BCE — Working Papers",
+   "url": "https://www.ecb.europa.eu//pub/pdf/scpwps/ecb.wp3319~e4e06be8d3.en.pdf",
+   "title": "Can growth stabilize debt? A fiscal theory perspective",
+   "title_pt": "Pode o crescimento estabilizar a dívida? Uma perspetiva da teoria fiscal",
+   "summary": "This paper studies monetary-fiscal interactions when the real rate exceeds trend growth (r > g) in a New Keynesian model with endogenous growth through R&D. Unfunded fiscal expansions stimulate demand, innovation and growth, creating fiscal capacity that attenuates fiscal inflation. The Taylor…",
+   "summary_pt": "Este artigo estuda interações monetário-fiscais quando a taxa real excede o crescimento de tendência num modelo novo-keynesiano com I&D.",
+   "published": "2026-12-18T10:00:00+00:00",
+   "lang": "en",
+   "score": 76,
+   "layer": "B",
+   "text_chars": 20000,
+   "estado": "pronta",
+   "canal_descoberta": "Banco Central Europeu — BCE — Working Papers",
+   "documento": "Banco Central Europeu — BCE — Working Papers",
+   "entidade": "Banco Central Europeu"
+  }
+ ],
+ "hashes": {
+  "2": [
+   "5cf23c231095fccd742a20262d04bd9ec97429435040dfc6cc5a9625134f3545"
+  ],
+  "3": [
+   "5400a6d20c2c3639441556c0e643f8b2e5d1f4a7c60cf55410ba530ad327d437"
+  ],
+  "4": [
+   "7dc214904664352dc3cca1485b167c3fca150535ffd56e6566b78702bc84e26d"
+  ],
+  "5": [
+   "37ca3ff93fde30861266697c24e1b82548bd0c0934a1c559f58bef34d94c028b"
+  ],
+  "6": [
+   "49695d3d4196c0e2d981f76479a7164c26313c775552f3b3cadf54fcf62b4485"
+  ]
+ },
+ "chosen": {}
+}
