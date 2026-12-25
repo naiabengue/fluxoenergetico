@@ -153,15 +153,18 @@
   ],
   "4": [
    "7dc214904664352dc3cca1485b167c3fca150535ffd56e6566b78702bc84e26d",
-   "9e739eb0f09463749d29f47c89fec6294660bd1c2141f91f03413cfa5526ba47"
+   "9e739eb0f09463749d29f47c89fec6294660bd1c2141f91f03413cfa5526ba47",
+   "047dacc712e09d7317ad2e1f2f1b24ae86fc3789fe62f7ca15b6e13bd48c0378"
   ],
   "5": [
    "37ca3ff93fde30861266697c24e1b82548bd0c0934a1c559f58bef34d94c028b",
-   "b0c33c2f767b8bdbd8b109f23749cf97ce32f7f08eb524b347a01f2df4664454"
+   "b0c33c2f767b8bdbd8b109f23749cf97ce32f7f08eb524b347a01f2df4664454",
+   "445a76bf4cd9e8599b38067946996bcdc66b9497739a4cd5fd3ceefae10b1791"
   ],
   "6": [
    "49695d3d4196c0e2d981f76479a7164c26313c775552f3b3cadf54fcf62b4485",
-   "9af21d7bc6f3f5a66df7d2bd8a411974e938e39454f14e21506f1661c21efda4"
+   "9af21d7bc6f3f5a66df7d2bd8a411974e938e39454f14e21506f1661c21efda4",
+   "f810c1e74082fabce0d0a2b71e2dd4c1a1ecde9e7cd915e16ce01eb9aab4b5c0"
   ]
  },
  "chosen": {
@@ -172,6 +175,14 @@
    "title": "Comissão Europeia propõe revisão das regras para hidrogénio renovável e de baixo carbono",
    "item_id": "0392010513c9828a",
    "slug": null
+  },
+  "2": {
+   "at": "2026-12-25T00:34:00.504432+00:00",
+   "status": "rever",
+   "pr": 66,
+   "title": "Importações portuguesas de eletricidade a Espanha disparam mais de 40%",
+   "item_id": "027b5c823867df31",
+   "slug": "importacoes-portuguesas-de-eletricidade-a-espanha-disparam-mais-de-40"
   }
  }
 }

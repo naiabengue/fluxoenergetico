@@ -57,6 +57,18 @@
    "ultima_peca": "erse-atualiza-tarifa-de-energia-do-mercado-regulado-do-gas-em-portugal-continent",
    "ultimo_periodo": "2026-2027"
   },
+  "eletricidade-gas/sapo-pt": {
+   "comparacao": "O saldo importador aumentou 42,1% face ao período homólogo, traduzindo-se em 15.006 GWh de importações e 2.854 GWh de exportações.",
+   "data": "2026-12-25",
+   "estatuto": "observado",
+   "indicador": "Importações portuguesas de eletricidade a Espanha disparam mais de 40%",
+   "periodos": [
+    "1 de janeiro a 30 de novembro de 2026"
+   ],
+   "questao_aberta": null,
+   "ultima_peca": "importacoes-portuguesas-de-eletricidade-a-espanha-disparam-mais-de-40",
+   "ultimo_periodo": "1 de janeiro a 30 de novembro de 2026"
+  },
   "regulacao-politica/agencia-da-ue-de-cooperacao-dos-reguladores-da-energia-acer-acer-noticias": {
    "comparacao": null,
    "data": "2026-12-11",
