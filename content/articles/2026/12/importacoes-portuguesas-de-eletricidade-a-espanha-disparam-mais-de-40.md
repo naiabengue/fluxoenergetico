@@ -47,7 +47,7 @@ ai:
   review: pr
 score: 73
 chart: null
-image: null
+image: media/20261225-importacoes-portuguesas-de-eletricidade-a-espanha-disparam-m.jpg
 ---
 
 ## O que é, quando e quem organiza
