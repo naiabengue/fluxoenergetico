@@ -45,7 +45,7 @@ ai:
   review: pr
 score: 83
 chart: media/acer-aprova-regras-de-capacidade-intradiaria-para-a-regiao-core-visual.png
-image: null
+image: media/20261228-acer-aprova-regras-de-capacidade-intradiaria-para-a-regiao-c.jpg
 ---
 
 A Agência da UE de Cooperação dos Reguladores da Energia ([ACER](https://www.acer.europa.eu/news/acer-updates-electricity-rules-intraday-capacity-calculation-core-region)) aprovou alterações à metodologia de cálculo da capacidade intradiária para a região de cálculo de capacidade Core, na sequência de um recurso apresentado pelos reguladores nacionais da região ao abrigo do Regulamento relativo ao Cálculo da Capacidade e à Gestão do Congestionamento.

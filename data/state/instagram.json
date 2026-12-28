@@ -29,6 +29,15 @@
   "published": "2026-11-30T09:36:56.195631+00:00",
   "slides": 6
  },
+ "acer-aprova-regras-de-capacidade-intradiaria-para-a-regiao-core": {
+  "ai_cover": true,
+  "ai_images": 5,
+  "folder": "instagram/2026-12-28/acer-aprova-regras-de-capacidade-intradiaria-para-a-regiao-core",
+  "image_model": "flux-1-schnell",
+  "media_id": null,
+  "prepared": "2026-12-28T12:04:53.593476+00:00",
+  "slides": 7
+ },
  "acer-vai-consultar-mercado-sobre-metodologia-de-capacidade-na-europa-central": {
   "decided": "2026-12-15T11:57:10.465285+00:00",
   "skip": "visual de dados por resolver"
