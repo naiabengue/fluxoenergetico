@@ -12,12 +12,12 @@
  "linhas": {
   "combustiveis-petroleo/u-s-energy-information-administration-brent-spot": {
    "comparacao": null,
-   "data": "2026-12-21",
-   "estatuto": null,
-   "indicador": "Brent a 83,33 dólares e euro a 1,0704 dólares",
+   "data": "2026-12-28",
+   "estatuto": "observado",
+   "indicador": "Brent a 93,05 dólares (22 dez.) e euro a 1,0695 dólares (24 dez.)",
    "periodos": [],
    "questao_aberta": null,
-   "ultima_peca": "brent-a-83-33-dolares-e-euro-a-1-0704-dolares",
+   "ultima_peca": "brent-a-93-05-dolares-22-dez-e-euro-a-1-0695-dolares-24-dez",
    "ultimo_periodo": null
   },
   "dados-indicadores/eurostat-statistics-explained-novos-e-atualizados": {
