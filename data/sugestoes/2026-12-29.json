@@ -1,0 +1,98 @@
+{
+ "date": "2026-12-29",
+ "built_at": "2026-12-29T08:27:09.094943+00:00",
+ "emailed_at": "2026-12-29T08:27:25.494526+00:00",
+ "agenda": [
+  {
+   "assunto": "ERSE: decisão final das tarifas de eletricidade para 2027",
+   "dispara_em": "2026-12-15",
+   "estado": "agenda com data",
+   "fonte": "erse.pt — comunicados",
+   "id": "erse-tarifas-2027",
+   "nota": "A proposta é de 15/10 e a decisão é devida até 15/12. Verificar o parecer do Conselho Tarifário e reler todos os valores na decisão: a proposta não os transmite."
+  }
+ ],
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (0 caracteres)",
+   "recusado": {
+    "title": "Renováveis garantiram 36,7% do consumo de energia em Portugal em 2025",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-CANDIDATO",
+   "motivo": "sem candidato elegível nos últimos dias"
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (200 caracteres)",
+   "recusado": {
+    "title": "Natural gas market indicators",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": true,
+   "codigo_motivo": "SEM-CANDIDATO",
+   "motivo": "sem candidato elegível nos últimos dias"
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": false,
+   "item_id": "209b6006d171af26",
+   "source_id": "ine-destaques",
+   "source_name": "Instituto Nacional de Estatística — INE — Destaques",
+   "url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=771956259&DESTAQUESmodo=2&xlang=pt",
+   "title": "Produtividade dos recursos aumenta 3,0% em 2025 e atinge novo máximo da série",
+   "title_pt": "Produtividade dos recursos aumenta 3,0% em 2025 e atinge novo máximo da série",
+   "summary": "De acordo com os resultados provisórios, em 2025, a produtividade dos recursos aumentou 3,0%, atingindo o valor mais elevado da série, num contexto de redução de 1,1% do Consumo Interno de Materiais (DMC) e de crescimento real do Produto Interno Bruto (PIB) de 1,9%. Este desempenho configura uma…",
+   "summary_pt": "De acordo com os resultados provisórios, em 2025, a produtividade dos recursos aumentou 3,0%, atingindo o valor mais elevado da série, num contexto de redução de 1,1% do Consumo Interno de Materiais (DMC) e de…",
+   "published": "2026-12-22T11:00:00+00:00",
+   "lang": "pt",
+   "score": 88,
+   "layer": "B",
+   "text_chars": 20000,
+   "estado": "pronta",
+   "canal_descoberta": "Instituto Nacional de Estatística — INE — Destaques",
+   "documento": "Instituto Nacional de Estatística — INE — Destaques",
+   "entidade": "Instituto Nacional de Estatística"
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": true,
+   "codigo_motivo": "SEM-CANDIDATO",
+   "motivo": "sem candidato elegível nos últimos dias"
+  }
+ ],
+ "hashes": {
+  "5": [
+   "3ede7f971bfc8f79260dac1d97d00dca65b80137ac3411ba07d71aff0874630c"
+  ]
+ },
+ "chosen": {}
+}
