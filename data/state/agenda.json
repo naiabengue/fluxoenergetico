@@ -3,10 +3,12 @@
   {
    "assunto": "ERSE: decisão final das tarifas de eletricidade para 2027",
    "dispara_em": "2026-12-15",
-   "estado": "aberto",
+   "estado": "fechado",
+   "fechado_em": "2026-12-30",
    "fonte": "erse.pt — comunicados",
    "id": "erse-tarifas-2027",
-   "nota": "A proposta é de 15/10 e a decisão é devida até 15/12. Verificar o parecer do Conselho Tarifário e reler todos os valores na decisão: a proposta não os transmite."
+   "nota": "A proposta é de 15/10 e a decisão é devida até 15/12. Verificar o parecer do Conselho Tarifário e reler todos os valores na decisão: a proposta não os transmite.",
+   "resultado": "peça eletricidade-no-mercado-regulado-sobe-1-9-em-janeiro-de-2027"
   }
  ],
  "linhas": {
@@ -46,16 +48,17 @@
    "ultimo_periodo": "2025"
   },
   "eletricidade-gas/erse-comunicados": {
-   "comparacao": "A fatura média mensal para um casal sem filhos no primeiro escalão passa a ser 17,71 €, com uma variação de +0,33 €, enquanto para um casal com dois filhos no segundo escalão fixa-se em 33,23 €, com uma variação de +0,70 €.",
-   "data": "2026-12-16",
-   "estatuto": "estimativa",
-   "indicador": "ERSE atualiza tarifa de energia do mercado regulado do gás em Portugal continental",
+   "comparacao": "Variação média de 1,9% entre dezembro de 2026 e janeiro de 2027 e de 4,2% face ao preço médio de 2026.",
+   "data": "2026-12-30",
+   "estatuto": "definitivo",
+   "indicador": "Eletricidade no mercado regulado sobe 1,9% em janeiro de 2027",
    "periodos": [
-    "2026-2027"
+    "2026-2027",
+    "2027"
    ],
    "questao_aberta": null,
-   "ultima_peca": "erse-atualiza-tarifa-de-energia-do-mercado-regulado-do-gas-em-portugal-continent",
-   "ultimo_periodo": "2026-2027"
+   "ultima_peca": "eletricidade-no-mercado-regulado-sobe-1-9-em-janeiro-de-2027",
+   "ultimo_periodo": "2027"
   },
   "eletricidade-gas/sapo-pt": {
    "comparacao": "O saldo importador aumentou 42,1% face ao período homólogo, traduzindo-se em 15.006 GWh de importações e 2.854 GWh de exportações.",
