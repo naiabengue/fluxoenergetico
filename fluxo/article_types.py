@@ -30,6 +30,9 @@ def classify_text(title: str, text: str, editorial: dict[str, Any]) -> str:
     tempo regulatória e de serviço ao consumidor, e o roteiro trata-a como serviço (§9.3 F), por isso
     `servico` é avaliado antes de `regulacao`.
 
+    Os tipos em `title_only` nunca se decidem pelo texto: uma declaração feita «numa conferência» não torna
+    evento uma notícia sobre importações de eletricidade (peça de 28/12/2026).
+
     Os termos em inglês (`title_en`) contam só no título, que é o que as fontes europeias trazem.
     """
     pats = _patterns(editorial)
@@ -38,7 +41,10 @@ def classify_text(title: str, text: str, editorial: dict[str, Any]) -> str:
         if any(r.search(title) for r in regexes) or any(re.search(p, title, re.I) for p in title_en.get(name, [])):
             return name
     haystack = "\n".join([title, text])
+    title_only = set(editorial.get("article_types", {}).get("title_only", []))
     for name, regexes in pats:
+        if name in title_only:
+            continue
         if any(r.search(haystack) for r in regexes):
             return name
     return FACTUAL

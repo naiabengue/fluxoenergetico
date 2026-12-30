@@ -219,6 +219,7 @@ validation:
 # ERSE é regulatória e de serviço ao consumidor ao mesmo tempo, e o roteiro trata-a como serviço (§9.3 F).
 article_types:
   order: [evento, explicador, servico, regulacao, energia, mercado]
+  title_only: [evento, explicador]   # só contam no título: «conferência» no meio do texto não faz um evento
   evento: ['\bwebinar', '\bconferência', '\bconferencia\b', '\bseminário', '\bseminario\b', '\bworkshop',
            '\bcolóquio', '\bcoloquio\b', '\bjornadas\b']
   explicador: ['^\s*como\s', '^\s*o que (é|e|são|sao)\b', '^\s*porque\b', '^\s*guia\b', '\bexplicador\b',
@@ -233,7 +234,8 @@ article_types:
               '\bprocedimento por\b', '\bparecer fundamentado\b']
   energia: ['\bprodução de eletricidade', '\bproducao de eletricidade', '\bconsumo de eletricidade',
             '\bmix elétrico', '\bmix eletrico\b', '\brenováve', '\brenovave', '\beólica\b', '\beolica\b',
-            '\bfotovoltaic', '\barmazenamento de g[áa]s\b', '\bcapacidade instalada\b']
+            '\bfotovoltaic', '\barmazenamento de g[áa]s\b', '\bcapacidade instalada\b',
+            '\b(compra|importaç|importac|exportaç|exportac|saldo importador|trocas).{0,40}\beletricidade\b']
   mercado: ['\bbrent\b', '\bwti\b', '\bc[âa]mbio\b', '\beur/usd\b', '\bbarril\b', '\bcotaç',
             '\bcotac', '\bpreço spot', '\bpreco spot\b']
   # Termos em inglês, só para o título: as fontes europeias chegam em inglês e, sem isto, o tipo previsto dava
