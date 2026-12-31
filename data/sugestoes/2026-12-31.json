@@ -1,0 +1,104 @@
+{
+ "date": "2026-12-31",
+ "built_at": "2026-12-31T08:27:08.920909+00:00",
+ "emailed_at": "2026-12-31T08:27:17.824317+00:00",
+ "agenda": [
+  {
+   "assunto": "ERSE: decisão final das tarifas de eletricidade para 2027",
+   "dispara_em": "2026-12-15",
+   "estado": "agenda com data",
+   "fonte": "erse.pt — comunicados",
+   "id": "erse-tarifas-2027",
+   "nota": "A proposta é de 15/10 e a decisão é devida até 15/12. Verificar o parecer do Conselho Tarifário e reler todos os valores na decisão: a proposta não os transmite."
+  }
+ ],
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": false,
+   "item_id": "9652f231e9c470a5",
+   "source_id": "ine-destaques",
+   "source_name": "Instituto Nacional de Estatística — INE — Destaques",
+   "url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=770571324&DESTAQUESmodo=2&xlang=pt",
+   "title": "Taxa de variação homóloga do IPC terá diminuído para 3,0%",
+   "title_pt": "Taxa de variação homóloga do IPC terá diminuído para 3,0%",
+   "summary": "Tendo por base a informação já apurada, a taxa de variação homóloga do Índice de Preços no Consumidor (IPC) terá diminuído para 3,0% em dezembro de 2026, taxa inferior em 0,4 pontos percentuais (p.p.) à observada no mês anterior. Esta desaceleração é explicada essencialmente pela diminuição do…",
+   "summary_pt": "Tendo por base a informação já apurada, a taxa de variação homóloga do Índice de Preços no Consumidor (IPC) terá diminuído para 3,0% em dezembro de 2026, taxa inferior em 0,4 pontos percentuais (p.p.) à observada no mês…",
+   "published": "2026-12-30T11:00:00+00:00",
+   "lang": "pt",
+   "score": 90,
+   "layer": null,
+   "text_chars": 1440,
+   "estado": "pronta",
+   "canal_descoberta": "Instituto Nacional de Estatística — INE — Destaques",
+   "documento": "Instituto Nacional de Estatística — INE — Destaques",
+   "entidade": "Instituto Nacional de Estatística"
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (378 caracteres)",
+   "recusado": {
+    "title": "Boletim das energias Renováveis | 28 de dezembro a 3 de janeiro",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": true,
+   "codigo_motivo": "SEM-CANDIDATO",
+   "motivo": "sem candidato elegível nos últimos dias"
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": true,
+   "codigo_motivo": "SEM-CANDIDATO",
+   "motivo": "sem candidato elegível nos últimos dias"
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "FORA-ÂMBITO",
+   "motivo": "economia geral sem mecanismo energético documentado",
+   "recusado": {
+    "title": "Vendas no Comércio desaceleraram para 0,5%",
+    "codigos": [
+     "FORA-ÂMBITO"
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": true,
+   "codigo_motivo": "FORA-ÂMBITO",
+   "motivo": "economia geral sem mecanismo energético documentado",
+   "recusado": {
+    "title": "Ample reserves for whom? The role of foreign banks in U.S. Monetary policy implementation",
+    "codigos": [
+     "FORA-ÂMBITO"
+    ]
+   }
+  }
+ ],
+ "hashes": {
+  "1": [
+   "f95745ff6f4e1f3116cbcd09f7e2899499b36acef566bfe8a75433da3167e65c"
+  ]
+ },
+ "chosen": {}
+}
