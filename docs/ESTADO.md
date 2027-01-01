@@ -2,6 +2,7 @@
 
 | Início (UTC) | Novos | Fontes com erro | Publicados | Revisão | Rejeitados | Pedidos IA |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2027-01-01T07:18 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
 | 2027-01-01T06:21 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
 | 2026-12-31T14:43 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
 | 2026-12-31T11:20 | 1 | ine-destaques, oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21, gie, liquidgaseurope, acer | 0 | 0 | 0 | 0 |
@@ -15,4 +16,3 @@
 | 2026-12-30T06:22 | 0 | ine-destaques, oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21, gie, liquidgaseurope, acer | 0 | 0 | 0 | 0 |
 | 2026-12-29T15:14 | 1 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
 | 2026-12-29T11:20 | 3 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
-| 2026-12-29T07:55 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
