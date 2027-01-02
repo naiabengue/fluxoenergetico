@@ -1,0 +1,85 @@
+{
+ "date": "2027-01-02",
+ "built_at": "2027-01-02T08:27:02.565012+00:00",
+ "emailed_at": "2027-01-02T08:27:11.993957+00:00",
+ "agenda": [
+  {
+   "assunto": "ERSE: decisão final das tarifas de eletricidade para 2027",
+   "dispara_em": "2026-12-15",
+   "estado": "agenda com data",
+   "fonte": "erse.pt — comunicados",
+   "id": "erse-tarifas-2027",
+   "nota": "A proposta é de 15/10 e a decisão é devida até 15/12. Verificar o parecer do Conselho Tarifário e reler todos os valores na decisão: a proposta não os transmite."
+  }
+ ],
+ "slots": [
+  {
+   "n": 1,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-EVIDÊNCIA",
+   "motivo": "texto da fonte insuficiente (378 caracteres)",
+   "recusado": {
+    "title": "Boletim das energias Renováveis | 28 de dezembro a 3 de janeiro",
+    "codigos": [
+     "SEM-EVIDÊNCIA"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "theme": "energia-pt",
+   "label": "Energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "SEM-CANDIDATO",
+   "motivo": "sem candidato elegível nos últimos dias"
+  },
+  {
+   "n": 3,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": true,
+   "codigo_motivo": "SEM-CANDIDATO",
+   "motivo": "sem candidato elegível nos últimos dias"
+  },
+  {
+   "n": 4,
+   "theme": "energia-ue",
+   "label": "Energia · UE",
+   "empty": true,
+   "codigo_motivo": "SEM-CANDIDATO",
+   "motivo": "sem candidato elegível nos últimos dias"
+  },
+  {
+   "n": 5,
+   "theme": "economia-pt",
+   "label": "Economia da energia · Portugal",
+   "empty": true,
+   "codigo_motivo": "FORA-ÂMBITO",
+   "motivo": "economia geral sem mecanismo energético documentado",
+   "recusado": {
+    "title": "Vendas no Comércio desaceleraram para 0,5%",
+    "codigos": [
+     "FORA-ÂMBITO"
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "theme": "economia-ue",
+   "label": "Economia da energia · UE",
+   "empty": true,
+   "codigo_motivo": "FORA-ÂMBITO",
+   "motivo": "economia geral sem mecanismo energético documentado",
+   "recusado": {
+    "title": "Ample reserves for whom? The role of foreign banks in U.S. Monetary policy implementation",
+    "codigos": [
+     "FORA-ÂMBITO"
+    ]
+   }
+  }
+ ],
+ "hashes": {},
+ "chosen": {}
+}
