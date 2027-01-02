@@ -2,6 +2,7 @@
 
 | Início (UTC) | Novos | Fontes com erro | Publicados | Revisão | Rejeitados | Pedidos IA |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2027-01-02T06:21 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
 | 2027-01-01T15:09 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
 | 2027-01-01T11:20 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
 | 2027-01-01T07:55 | 0 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
@@ -15,4 +16,3 @@
 | 2026-12-30T14:31 | 1 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
 | 2026-12-30T11:20 | 4 | oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21 | 0 | 0 | 0 | 0 |
 | 2026-12-30T07:56 | 0 | ine-destaques, oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21, gie, liquidgaseurope, acer | 0 | 0 | 0 | 0 |
-| 2026-12-30T07:18 | 0 | ine-destaques, oecd-news, eib-press, eib-publications, oecd-reports, iea-news, irena, ren21, acer | 0 | 0 | 0 | 0 |
